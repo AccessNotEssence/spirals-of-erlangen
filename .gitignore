@@ -1,0 +1,15 @@
+# Agda build artifacts
+*.agdai
+agda/_build/
+
+# Arend build artifacts
+arend/bin/
+.arend/
+
+# Lean 4 / Lake build artifacts
+lean/.lake/
+.lake/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

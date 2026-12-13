@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.svg text eol=lf
+*.agda text eol=lf
+*.ard text eol=lf
+*.lean text eol=lf

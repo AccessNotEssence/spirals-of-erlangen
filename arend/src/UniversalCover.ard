@@ -1,0 +1,148 @@
+-- | Universal Covering Helix of the Circle S^1 in Homotopy Type Theory.
+--   Historical lineage:
+--   * Henri Poincare (1895, Analysis Situs: fundamental group & covering spaces)
+--   * Dan Licata & Mike Shulman (2013, "Calculating the Fundamental Group of the Circle in HoTT")
+--
+--   Topologically, unrolling the circle S^1 into an infinite helix produces the universal
+--   covering space E -> S^1 with discrete fiber Z (turns of the spiral) and contractible
+--   total space E, yielding the winding-number classification Omega(S^1) = Z.
+
+\import HoTTFoundation
+
+-- ============================================================================
+-- 1. Higher Inductive Circle S^1 and Helical Fiber Family `code : S^1 -> Set`
+-- ============================================================================
+
+\data Sphere1
+  | base1
+  | loop : base1 = base1
+
+\func ploop : base1 = base1 => path loop
+
+\func OmegaS1 => base1 = base1
+
+-- | Universal cover fiber family: each loop around S^1 shifts the helical sheet by isuc.
+\func code (x : Sphere1) : \Set0
+  | base1 => Int
+  | loop i => iso isuc ipred ipred_isuc isuc_ipred i
+
+\func transport_code_ploop (n : Int) : transport code ploop n = isuc n => idp
+
+\func transport_code_inv_ploop (n : Int) : transport code (inv ploop) n = ipred n =>
+  inv (ipred_isuc (transport code (inv ploop) n))
+  *> pmap ipred (transport_inv_cancel code ploop n)
+
+-- ============================================================================
+-- 2. Winding Map Z -> Omega(S^1) and Encode-Decode Isomorphism Omega(S^1) = Z
+-- ============================================================================
+
+\func encode (x : Sphere1) (p : base1 = x) : code x => transport code p (pos 0)
+
+\func wind (n : Int) : OmegaS1
+  | pos 0 => idp
+  | pos (suc m) => wind (pos m) *> ploop
+  | neg (suc m) => wind (neg m) *> inv ploop
+
+\func wind_isuc (n : Int) : wind (isuc n) = wind n *> ploop
+  | pos m => idp
+  | neg (suc m) =>
+      inv (*>_idp (wind (neg m)))
+      *> pmap (wind (neg m) *>) (inv (inv_*> ploop))
+      *> inv (*>-assoc (wind (neg m)) (inv ploop) ploop)
+
+\func wind_ipred_ploop (n : Int) : wind (ipred n) *> ploop = wind n =>
+  inv (wind_isuc (ipred n)) *> pmap wind (isuc_ipred n)
+
+\func decode_loop_coh : transport (\lam x => code x -> base1 = x) ploop wind = wind =>
+  funExt (\lam (n : Int) =>
+    transport_Pi code (\lam x => base1 = x) ploop wind n
+    *> transport_path_right ploop (wind (transport code (inv ploop) n))
+    *> pmap (__ *> ploop) (pmap wind (transport_code_inv_ploop n))
+    *> wind_ipred_ploop n)
+
+\func decode (x : Sphere1) : code x -> base1 = x \elim x
+  | base1 => wind
+  | loop => pathOver decode_loop_coh
+
+\func encode_decode {x : Sphere1} (p : base1 = x) : decode x (encode x p) = p \elim p
+  | idp => idp
+
+\func encode_wind (n : Int) : encode base1 (wind n) = n
+  | pos 0 => idp
+  | pos (suc m) =>
+      transport_*> code (wind (pos m)) ploop (pos 0)
+      *> pmap isuc (encode_wind (pos m))
+  | neg (suc m) =>
+      transport_*> code (wind (neg m)) (inv ploop) (pos 0)
+      *> transport_code_inv_ploop (encode base1 (wind (neg m)))
+      *> pmap ipred (encode_wind (neg m))
+
+\func decode_encode (x : Sphere1) (c : code x) : encode x (decode x c) = c \elim x
+  | base1 => encode_wind c
+
+-- | Theorem (Poincare-Licata-Shulman Winding Number Classification): Omega(S^1) = Z.
+\func Loop_S1_Equiv : QEquiv {OmegaS1} {Int} (encode base1) \cowith
+  | ret => wind
+  | ret_f => encode_decode
+  | f_sec => encode_wind
+
+\func FundamentalGroup_S1 : OmegaS1 = Int => QEquiv-to-= Loop_S1_Equiv
+
+-- ============================================================================
+-- 3. Total Space of the Universal Covering Helix & Deck Transformations
+-- ============================================================================
+
+\func UniversalHelix => \Sigma (x : Sphere1) (code x)
+
+\func mkHelix (x : Sphere1) (c : code x) : UniversalHelix => (x, c)
+
+\func helixOrigin : UniversalHelix => (base1, pos 0)
+
+\func helixProj (p : UniversalHelix) : Sphere1 => p.1
+
+\func liftHelixPath {x : Sphere1} (q : base1 = x) : helixOrigin = mkHelix x (encode x q) \elim q
+  | idp => idp
+
+-- | Theorem (Contractibility of the Universal Covering Helix):
+--   Unrolling S^1 into an infinite helix kills all non-trivial loops; every point
+--   connects canonically to helixOrigin along the lifted spiral path.
+\func universalHelixContr (p : UniversalHelix) : helixOrigin = p \elim p
+  | (x, c) => liftHelixPath (decode x c) *> pmap (mkHelix x) (decode_encode x c)
+
+-- | Deck transformation advancing one full turn up the universal helix.
+\func helixTurn (p : UniversalHelix) : UniversalHelix =>
+  mkHelix p.1 (encode p.1 (ploop *> decode p.1 p.2))
+
+\func helixUnturn (p : UniversalHelix) : UniversalHelix =>
+  mkHelix p.1 (encode p.1 (inv ploop *> decode p.1 p.2))
+
+\func helixTurn_preserves_proj (p : UniversalHelix) : helixProj (helixTurn p) = helixProj p => idp
+
+\func helixTurn_origin : helixTurn helixOrigin = mkHelix base1 (pos 1) => idp
+
+\func helixUnturn_turn (p : UniversalHelix) : helixUnturn (helixTurn p) = p \elim p
+  | (x, c) =>
+    \let | q => decode x c
+         | step1 : decode x (encode x (ploop *> q)) = ploop *> q => encode_decode (ploop *> q)
+         | step2 : inv ploop *> (ploop *> q) = q =>
+             inv (*>-assoc (inv ploop) ploop q)
+             *> pmap (__ *> q) (inv_*> ploop)
+             *> idp_*> q
+    \in pmap (\lam r => mkHelix x (encode x r)) (pmap (inv ploop *>) step1 *> step2)
+        *> pmap (mkHelix x) (decode_encode x c)
+
+\func helixTurn_unturn (p : UniversalHelix) : helixTurn (helixUnturn p) = p \elim p
+  | (x, c) =>
+    \let | q => decode x c
+         | step1 : decode x (encode x (inv ploop *> q)) = inv ploop *> q => encode_decode (inv ploop *> q)
+         | step2 : ploop *> (inv ploop *> q) = q =>
+             inv (*>-assoc ploop (inv ploop) q)
+             *> pmap (__ *> q) (*>_inv ploop)
+             *> idp_*> q
+    \in pmap (\lam r => mkHelix x (encode x r)) (pmap (ploop *>) step1 *> step2)
+        *> pmap (mkHelix x) (decode_encode x c)
+
+\func helixTurn_equiv : QEquiv {UniversalHelix} {UniversalHelix} helixTurn \cowith
+  | ret => helixUnturn
+  | ret_f => helixUnturn_turn
+  | f_sec => helixTurn_unturn

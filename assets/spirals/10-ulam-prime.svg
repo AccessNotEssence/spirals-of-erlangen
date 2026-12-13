@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480">
+<defs>
+  <radialGradient id="bg-10" cx="32%" cy="50%" r="65%">
+    <stop offset="0%" stop-color="#0f172a"/>
+    <stop offset="100%" stop-color="#050811"/>
+  </radialGradient>
+  <filter id="glow-10" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="2.6" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="stage-clip-10"><rect x="22" y="22" width="488" height="436" rx="14"/></clipPath>
+  <style>
+    .spiral-draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw-10 7s ease-in-out infinite; }
+    .pulse-node { animation: pulse-10 2.8s ease-in-out infinite; }
+    @keyframes draw-10 { 0% { stroke-dashoffset: 1000; opacity: 0.35; } 62% { stroke-dashoffset: 0; opacity: 1; } 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.45; } }
+    @keyframes pulse-10 { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  </style>
+</defs>
+<rect width="840" height="480" rx="18" fill="url(#bg-10)" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="22" y="22" width="488" height="436" rx="14" fill="#070b15" stroke="#172033" stroke-width="1"/>
+<g clip-path="url(#stage-clip-10)">
+<path d="M 266.0 242.0 L 289.0 242.0 L 289.0 219.0 L 266.0 219.0 L 243.0 219.0 L 243.0 242.0 L 243.0 265.0 L 266.0 265.0 L 289.0 265.0 L 312.0 265.0 L 312.0 242.0 L 312.0 219.0 L 312.0 196.0 L 289.0 196.0 L 266.0 196.0 L 243.0 196.0 L 220.0 196.0 L 220.0 219.0 L 220.0 242.0 L 220.0 265.0 L 220.0 288.0 L 243.0 288.0 L 266.0 288.0 L 289.0 288.0 L 312.0 288.0 L 335.0 288.0 L 335.0 265.0 L 335.0 242.0 L 335.0 219.0 L 335.0 196.0 L 335.0 173.0 L 312.0 173.0 L 289.0 173.0 L 266.0 173.0 L 243.0 173.0 L 220.0 173.0 L 197.0 173.0 L 197.0 196.0 L 197.0 219.0 L 197.0 242.0 L 197.0 265.0 L 197.0 288.0 L 197.0 311.0 L 220.0 311.0 L 243.0 311.0 L 266.0 311.0 L 289.0 311.0 L 312.0 311.0 L 335.0 311.0 L 358.0 311.0 L 358.0 288.0 L 358.0 265.0 L 358.0 242.0 L 358.0 219.0 L 358.0 196.0 L 358.0 173.0 L 358.0 150.0 L 335.0 150.0 L 312.0 150.0 L 289.0 150.0 L 266.0 150.0 L 243.0 150.0 L 220.0 150.0 L 197.0 150.0 L 174.0 150.0 L 174.0 173.0 L 174.0 196.0 L 174.0 219.0 L 174.0 242.0 L 174.0 265.0 L 174.0 288.0 L 174.0 311.0 L 174.0 334.0 L 197.0 334.0 L 220.0 334.0 L 243.0 334.0 L 266.0 334.0 L 289.0 334.0 L 312.0 334.0 L 335.0 334.0 L 358.0 334.0 L 381.0 334.0 L 381.0 311.0 L 381.0 288.0 L 381.0 265.0 L 381.0 242.0 L 381.0 219.0 L 381.0 196.0 L 381.0 173.0 L 381.0 150.0 L 381.0 127.0 L 358.0 127.0 L 335.0 127.0 L 312.0 127.0 L 289.0 127.0 L 266.0 127.0 L 243.0 127.0 L 220.0 127.0 L 197.0 127.0 L 174.0 127.0 L 151.0 127.0 L 151.0 150.0 L 151.0 173.0 L 151.0 196.0 L 151.0 219.0 L 151.0 242.0 L 151.0 265.0 L 151.0 288.0 L 151.0 311.0 L 151.0 334.0 L 151.0 357.0 L 174.0 357.0 L 197.0 357.0 L 220.0 357.0 L 243.0 357.0 L 266.0 357.0 L 289.0 357.0 L 312.0 357.0 L 335.0 357.0 L 358.0 357.0 L 381.0 357.0 L 404.0 357.0 L 404.0 334.0 L 404.0 311.0 L 404.0 288.0 L 404.0 265.0 L 404.0 242.0 L 404.0 219.0 L 404.0 196.0 L 404.0 173.0 L 404.0 150.0 L 404.0 127.0 L 404.0 104.0 L 381.0 104.0 L 358.0 104.0 L 335.0 104.0 L 312.0 104.0 L 289.0 104.0 L 266.0 104.0 L 243.0 104.0 L 220.0 104.0 L 197.0 104.0 L 174.0 104.0 L 151.0 104.0 L 128.0 104.0 L 128.0 127.0 L 128.0 150.0 L 128.0 173.0 L 128.0 196.0 L 128.0 219.0 L 128.0 242.0 L 128.0 265.0 L 128.0 288.0 L 128.0 311.0 L 128.0 334.0 L 128.0 357.0 L 128.0 380.0 L 151.0 380.0 L 174.0 380.0 L 197.0 380.0 L 220.0 380.0 L 243.0 380.0 L 266.0 380.0 L 289.0 380.0 L 312.0 380.0 L 335.0 380.0 L 358.0 380.0 L 381.0 380.0 L 404.0 380.0 L 427.0 380.0 L 427.0 357.0 L 427.0 334.0 L 427.0 311.0 L 427.0 288.0 L 427.0 265.0 L 427.0 242.0 L 427.0 219.0 L 427.0 196.0 L 427.0 173.0 L 427.0 150.0 L 427.0 127.0 L 427.0 104.0 L 427.0 81.0 L 404.0 81.0 L 381.0 81.0 L 358.0 81.0 L 335.0 81.0 L 312.0 81.0 L 289.0 81.0 L 266.0 81.0 L 243.0 81.0 L 220.0 81.0 L 197.0 81.0 L 174.0 81.0 L 151.0 81.0 L 128.0 81.0" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+<circle cx="266.0" cy="242.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="289.0" cy="242.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="289.0" cy="219.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="266.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="219.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="243.0" cy="242.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="265.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="266.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="289.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="242.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="312.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="196.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="289.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="220.0" cy="196.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="220.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="220.0" cy="242.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="220.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="220.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="288.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="289.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="242.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="219.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="335.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="173.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="312.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="289.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="220.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="173.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="197.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="242.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="265.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="197.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="311.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="220.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="289.0" cy="311.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="312.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="242.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="358.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="150.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="289.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="150.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="243.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="220.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="196.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="174.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="242.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="288.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="174.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="334.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="197.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="220.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="289.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="334.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="335.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="311.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="381.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="242.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="173.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="381.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="289.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="127.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="220.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="127.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="151.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="173.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="151.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="242.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="265.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="151.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="311.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="151.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="357.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="220.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="289.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="242.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="404.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="150.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="404.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="104.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="289.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="104.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="243.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="220.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="127.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="173.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="196.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="128.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="242.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="128.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="311.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="380.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="151.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="174.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="220.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="380.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="289.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="380.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="381.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="380.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="357.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="334.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="311.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="427.0" cy="288.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="265.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="242.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="219.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="196.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="173.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="427.0" cy="150.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="127.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="427.0" cy="104.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="427.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="404.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="381.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="358.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="335.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="312.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="289.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="266.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="243.0" cy="81.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="220.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="197.0" cy="81.0" r="5.0" stroke="#fbbf24" fill="#fbbf24" class="pulse-node" fill-opacity="0.88"/>
+<circle cx="174.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="151.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<circle cx="128.0" cy="81.0" r="1.6" stroke="#334155" fill="#334155" />
+<text x="46" y="440" fill="#fbbf24" font-size="10.5" font-family="monospace">Primes verified via Agda isPrimeNat on 14×14 spiral</text>
+</g>
+<rect x="526" y="22" width="292" height="436" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
+<rect x="526" y="22" width="292" height="5" rx="2.5" fill="#fbbf24"/>
+<rect x="544" y="42" width="172" height="24" rx="12" fill="#451a03" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1"/>
+<text x="556" y="58" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="0.6" font-family="'Segoe UI', system-ui, sans-serif">Vol. I · Planar · #10</text>
+<text x="544.0" y="92.0" fill="#f8fafc" font-size="17.5" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">Ulam Prime Spiral</text>
+<text x="544" y="146.0" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1.1" font-family="'Segoe UI', sans-serif">DISCOVERED BY</text>
+<text x="544.0" y="163.0" fill="#cbd5e1" font-size="12" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">Stanisław Ulam (1963)</text>
+<rect x="544" y="186.0" width="256" height="44" rx="8" fill="#060913" stroke="#1e293b" stroke-width="1"/>
+<text x="554" y="201.0" fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1" font-family="monospace">CANONICAL EQUATION</text>
+<text x="554" y="219.0" fill="#fbbf24" font-size="11.5" font-weight="600" font-family="'Consolas', 'Courier New', monospace">ℕ ≅ ℤ²  square spiral, primes cluster on 4n² + bn + c</text>
+<text x="544" y="248.0" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1.1" font-family="'Segoe UI', sans-serif">HISTORICAL FOOTNOTE</text>
+<text x="544.0" y="265.0" fill="#94a3b8" font-size="11.4" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">Doodled by Stanisław Ulam during a 1963</text>
+<text x="544.0" y="280.5" fill="#94a3b8" font-size="11.4" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">scientific talk and computed on MANIAC</text>
+<text x="544.0" y="296.0" fill="#94a3b8" font-size="11.4" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">II, revealing striking diagonal</text>
+<text x="544.0" y="311.5" fill="#94a3b8" font-size="11.4" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">alignments of primes along quadratic</text>
+<text x="544.0" y="327.0" fill="#94a3b8" font-size="11.4" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">polynomials.</text>
+<line x1="544" y1="422" x2="800" y2="422" stroke="#1e293b" stroke-width="1"/>
+<circle cx="551" cy="438" r="3.5" fill="#22c55e"/>
+<text x="561" y="442" fill="#94a3b8" font-size="10.2" font-family="'Consolas', monospace">Agda 2.8 · Arend 1.10 · Lean 4.8</text>
+</svg>

@@ -1,0 +1,67 @@
+-- | Synthetic Hopf Fibration and S^3 Helical Phase Action in Homotopy Type Theory.
+--   Historical lineage:
+--   * Heinz Hopf (1931, "Uber die Abbildungen der dreidimensionalen Sphare auf die Kugelflache")
+--   * Guillaume Brunerie / HoTT Book (2013, Section 8.5: The Hopf Fibration via S^1 H-space).
+--   Exhibit #20: The circle S^1 carries a coherent H-space phase rotation `circleMult`,
+--   which clutches S^1 fibers over Susp(S^1) ~ S^2 into the 3-sphere S^3.
+
+\import HoTTFoundation
+\import UniversalCover
+
+-- ============================================================================
+-- 1. Coherent H-Space Phase Rotation on the Circle S^1
+-- ============================================================================
+
+\func circleRot (y : Sphere1) : y = y \elim y
+  | base1 => ploop
+  | loop => pathOver transport_Endo_loop
+  \where {
+    \func transport_Endo {A : \Type} {a b : A} (p : a = b) (q : a = a)
+      : transport (\lam x => x = x) p q = inv p *> (q *> p) \elim p
+      | idp => inv (idp_*> q)
+
+    \func transport_Endo_loop : transport (\lam x => x = x) ploop ploop = ploop =>
+      transport_Endo ploop ploop
+      *> inv (*>-assoc (inv ploop) ploop ploop)
+      *> pmap (__ *> ploop) (inv_*> ploop)
+      *> idp_*> ploop
+  }
+
+\func circleMult (x y : Sphere1) : Sphere1 \elim x
+  | base1 => y
+  | loop i => circleRot y @ i
+
+-- | Left and right unit laws of S^1 H-space phase multiplication.
+\func circleMult_unit_left (y : Sphere1) : circleMult base1 y = y => idp
+
+\func circleMult_unit_right (x : Sphere1) : circleMult x base1 = x
+  | base1 => idp
+  | loop i => idp
+
+-- | Phase inversion on S^1.
+\func circleInv (x : Sphere1) : Sphere1
+  | base1 => base1
+  | loop i => inv ploop @ i
+
+-- ============================================================================
+-- 2. Suspension S^2 = Susp(S^1) and Fiberwise Helical Winding
+-- ============================================================================
+
+\data SuspS1
+  | northPole
+  | southPole
+  | meridian Sphere1 I \with {
+    | _, left => northPole
+    | _, right => southPole
+  }
+
+-- | Helical fiber loop of integer frequency omega inside the S^1 Hopf fiber.
+\func fiberHelixLoop (omega : Int) : base1 = base1 => wind omega
+
+-- | Theorem: Winding frequency `omega` in the Hopf S^1 fiber carries exact topological charge `omega`.
+\func hopfFiberCharge (omega : Int) : encode base1 (fiberHelixLoop omega) = omega =>
+  encode_wind omega
+
+-- | Theorem: Phase-multiplying the basepoint along a `p`-wound spiral loop reproduces the `p`-wound loop.
+\func circleMult_winding (p : Int) : pmap (\lam x => circleMult x base1) (wind p) = wind p =>
+  path (\lam j => path (\lam i => circleMult_unit_right (wind p @ i) @ j))

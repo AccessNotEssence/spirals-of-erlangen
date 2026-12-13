@@ -1,0 +1,110 @@
+-- | (p, q)-Toroidal Spirals and Torus Knot Homotopy Classes on T^2.
+--   Historical lineage: Henri Poincare (1895), Wilhelm Wirtinger (1905), Max Dehn (1910).
+--   Exhibit #16 & Vol. VI Theorem IV: Closed toroidal spirals winding p times poloidally
+--   and q times toroidally are classified up to homotopy by (p, q) in pi_1(T^2) = Z x Z.
+
+\import HoTTFoundation
+\import UniversalCover
+
+-- ============================================================================
+-- 1. Higher Inductive 2-Torus T^2 and Equivalence T^2 ~ S^1 x S^1
+-- ============================================================================
+
+\data Torus
+  | tbase
+  | line1 I \with {
+    | left => tbase
+    | right => tbase
+  }
+  | line2 I \with {
+    | left => tbase
+    | right => tbase
+  }
+  | face I I \with {
+    | left, j => line2 j
+    | right, j => line2 j
+    | i, left => line1 i
+    | i, right => line1 i
+  }
+
+\func OmegaTorus => tbase = tbase
+
+\func torusToCircles (t : Torus) : \Sigma Sphere1 Sphere1
+  | tbase => (base1, base1)
+  | line1 i => (loop i, base1)
+  | line2 j => (base1, loop j)
+  | face i j => (loop i, loop j)
+
+\func circlesToTorus (xy : \Sigma Sphere1 Sphere1) : Torus =>
+  circlesToTorus2 xy.1 xy.2
+  \where {
+    \func circlesToTorus2 (x y : Sphere1) : Torus
+      | base1, base1 => tbase
+      | base1, loop j => line2 j
+      | loop i, base1 => line1 i
+      | loop i, loop j => face i j
+  }
+
+\func torus_circles_ret (t : Torus) : circlesToTorus (torusToCircles t) = t
+  | tbase => idp
+  | line1 i => idp
+  | line2 j => idp
+  | face i j => idp
+
+\func circles_torus_sec2 (x y : Sphere1) : torusToCircles (circlesToTorus.circlesToTorus2 x y) = (x, y)
+  | base1, base1 => idp
+  | base1, loop j => idp
+  | loop i, base1 => idp
+  | loop i, loop j => idp
+
+\func circles_torus_sec (xy : \Sigma Sphere1 Sphere1) : torusToCircles (circlesToTorus xy) = xy =>
+  circles_torus_sec2 xy.1 xy.2
+
+\func Torus_S1xS1_Equiv : QEquiv {Torus} {\Sigma Sphere1 Sphere1} torusToCircles \cowith
+  | ret => circlesToTorus
+  | ret_f => torus_circles_ret
+  | f_sec => circles_torus_sec
+
+-- ============================================================================
+-- 2. (p, q)-Toroidal Spiral Loops and Exact Bidegree Classification
+-- ============================================================================
+
+-- | Simultaneous (p, q)-toroidal spiral winding p times around the first circle
+--   and q times around the second circle on T^2.
+\func torusSpiralLoop (p q : Int) : OmegaTorus =>
+  path (\lam i => circlesToTorus.circlesToTorus2 (wind p @ i) (wind q @ i))
+
+\func torusMeridianGen : OmegaTorus => path line1
+
+\func torusLongitudeGen : OmegaTorus => path line2
+
+-- | Bidegree invariant Omega(T^2) -> Z x Z extracting (p, q) winding numbers.
+\func torusBidegree (l : OmegaTorus) : \Sigma Int Int =>
+  (encode base1 (path (\lam i => (torusToCircles (l @ i)).1)),
+   encode base1 (path (\lam i => (torusToCircles (l @ i)).2)))
+
+\func torusMeridian_bidegree : torusBidegree torusMeridianGen = (pos 1, pos 0) => idp
+
+\func torusLongitude_bidegree : torusBidegree torusLongitudeGen = (pos 0, pos 1) => idp
+
+-- | Theorem (Exact Bidegree Recovery for (p, q)-Toroidal Spirals):
+--   For every pair of integers (p, q), the toroidal spiral loop has bidegree (p, q)!
+\func torusSpiral_bidegree (p q : Int) : torusBidegree (torusSpiralLoop p q) = (p, q) =>
+  \let | path1 : path (\lam i => (torusToCircles (circlesToTorus.circlesToTorus2 (wind p @ i) (wind q @ i))).1) = wind p =>
+           path (\lam j => path (\lam i => (circles_torus_sec2 (wind p @ i) (wind q @ i) @ j).1))
+       | path2 : path (\lam i => (torusToCircles (circlesToTorus.circlesToTorus2 (wind p @ i) (wind q @ i))).2) = wind q =>
+           path (\lam j => path (\lam i => (circles_torus_sec2 (wind p @ i) (wind q @ i) @ j).2))
+       | eq1 : encode base1 (path (\lam i => (torusToCircles (torusSpiralLoop p q @ i)).1)) = p =>
+           pmap (encode base1) path1 *> encode_wind p
+       | eq2 : encode base1 (path (\lam i => (torusToCircles (torusSpiralLoop p q @ i)).2)) = q =>
+           pmap (encode base1) path2 *> encode_wind q
+  \in pmap2 (\lam a b => (a, b)) eq1 eq2
+
+-- | Full equivalence Omega(S^1 x S^1) ~ Z x Z on the product torus model.
+\func ProductTorusLoopEquiv : QEquiv {(base1, base1) = {\Sigma Sphere1 Sphere1} (base1, base1)} {\Sigma Int Int}
+  (\lam l => (encode base1 (pmap (\lam s => s.1) l), encode base1 (pmap (\lam s => s.2) l))) \cowith
+  | ret pq => path (\lam i => (wind pq.1 @ i, wind pq.2 @ i))
+  | ret_f l =>
+      path (\lam j => path (\lam i => (encode_decode (pmap (\lam s => s.1) l) @ j @ i,
+                                       encode_decode (pmap (\lam s => s.2) l) @ j @ i)))
+  | f_sec pq => pmap2 (\lam a b => (a, b)) (encode_wind pq.1) (encode_wind pq.2)

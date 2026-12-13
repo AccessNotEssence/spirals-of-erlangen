@@ -1,0 +1,20 @@
+name: "Lean 4.8 (Mathlib Analysis)"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-lean4-mathlib:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Lean 4.8 + Mathlib Spiral & Relativity Theorems
+        uses: leanprover/lean-action@v1
+        with:
+          project-root: lean
+          run-tests: false
+          run-linter: false

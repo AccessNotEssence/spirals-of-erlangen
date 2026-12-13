@@ -1,0 +1,116 @@
+-- | Pure Homotopy Type Theory Foundation on Arend 1.10 Built-in Prelude.
+--   Zero external dependencies: constructs the path groupoid, dependent transport laws,
+--   function extensionality, quasi-equivalences, univalence via `iso`, and abstract symmetry groups.
+
+-- ============================================================================
+-- 1. Path Groupoid Algebra
+-- ============================================================================
+
+\func pmap {A B : \Type} (f : A -> B) {a a' : A} (p : a = a') : f a = f a' =>
+  path (\lam i => f (p @ i))
+
+\func pmap2 {A B C : \Type} (f : A -> B -> C) {a a' : A} (p : a = a') {b b' : B} (q : b = b') : f a b = f a' b' =>
+  path (\lam i => f (p @ i) (q @ i))
+
+\func funExt {A : \Type} {B : A -> \Type} {f g : \Pi (a : A) -> B a}
+  (h : \Pi (a : A) -> f a = g a) : f = g =>
+  path (\lam i a => h a @ i)
+
+\func transport {A : \Type} (B : A -> \Type) {a a' : A} (p : a = a') (b : B a) : B a' =>
+  coe (\lam i => B (p @ i)) b right
+
+\func inv {A : \Type} {a a' : A} (p : a = a') : a' = a \elim p
+  | idp => idp
+
+\func \infixr 9 *> {A : \Type} {a a' a'' : A} (p : a = a') (q : a' = a'') : a = a'' \elim q
+  | idp => p
+
+\func idp_*> {A : \Type} {a a' : A} (p : a = a') : idp *> p = p \elim p
+  | idp => idp
+
+\func *>_idp {A : \Type} {a a' : A} (p : a = a') : p *> idp = p => idp
+
+\func inv_*> {A : \Type} {a a' : A} (p : a = a') : inv p *> p = idp \elim p
+  | idp => idp
+
+\func *>_inv {A : \Type} {a a' : A} (p : a = a') : p *> inv p = idp \elim p
+  | idp => idp
+
+\func *>-assoc {A : \Type} {a1 a2 a3 a4 : A} (p : a1 = a2) (q : a2 = a3) (r : a3 = a4)
+  : (p *> q) *> r = p *> (q *> r) \elim r
+  | idp => idp
+
+\func transport_*> {A : \Type} (B : A -> \Type) {a1 a2 a3 : A} (p : a1 = a2) (q : a2 = a3) (x : B a1)
+  : transport B (p *> q) x = transport B q (transport B p x) \elim q
+  | idp => idp
+
+\func transport_inv_cancel {A : \Type} (B : A -> \Type) {a1 a2 : A} (p : a1 = a2) (y : B a2)
+  : transport B p (transport B (inv p) y) = y \elim p
+  | idp => idp
+
+\func transport_Pi {X : \Type} (A B : X -> \Type) {x1 x2 : X} (p : x1 = x2) (f : A x1 -> B x1) (y : A x2)
+  : transport (\lam x => A x -> B x) p f y = transport B p (f (transport A (inv p) y)) \elim p
+  | idp => idp
+
+\func transport_path_right {X : \Type} {x0 x1 x2 : X} (p : x1 = x2) (q : x0 = x1)
+  : transport (\lam x => x0 = x) p q = q *> p \elim p
+  | idp => idp
+
+\func pathOver {B : I -> \Type} {b : B left} {b' : B right}
+  (q : coe B b right = b') : Path B b b' =>
+  transport (\lam y => Path B b y) q (path (coe B b))
+
+-- ============================================================================
+-- 2. Quasi-Equivalences & Univalence via Arend's Interval `iso`
+-- ============================================================================
+
+\record QEquiv {A B : \Type} (f : A -> B)
+  | ret : B -> A
+  | ret_f (a : A) : ret (f a) = a
+  | f_sec (b : B) : f (ret b) = b
+
+\func QEquiv-to-= {A B : \Type} (e : QEquiv {A} {B}) : A = B =>
+  path (iso e.f e.ret e.ret_f e.f_sec)
+
+\func prodPathEquiv {A B : \Type} (u v : \Sigma A B)
+  : QEquiv {u = v} {\Sigma (u.1 = v.1) (u.2 = v.2)} \cowith
+  | f p => (pmap (\lam s => s.1) p, pmap (\lam s => s.2) p)
+  | ret pq => path (\lam i => (pq.1 @ i, pq.2 @ i))
+  | ret_f p => idp
+  | f_sec pq => idp
+
+-- ============================================================================
+-- 3. Integer Helical Sheet Successor & Predecessor (Z Automorphism)
+-- ============================================================================
+
+\func isuc (x : Int) : Int
+  | pos n => pos (suc n)
+  | neg (suc n) => neg n
+
+\func ipred (x : Int) : Int
+  | pos 0 => neg 1
+  | pos (suc n) => pos n
+  | neg n => neg (suc n)
+
+\func ipred_isuc (x : Int) : ipred (isuc x) = x
+  | pos n => idp
+  | neg (suc n) => idp
+
+\func isuc_ipred (x : Int) : isuc (ipred x) = x
+  | pos 0 => idp
+  | pos (suc n) => idp
+  | neg n => idp
+
+-- ============================================================================
+-- 4. Abstract Symmetry Group for One-Parameter Spiral Flows
+-- ============================================================================
+
+\class SymGroup (E : \Type)
+  | ide : E
+  | \infixl 7 * : E -> E -> E
+  | inverse : E -> E
+  | ide-left (x : E) : ide * x = x
+  | ide-right (x : E) : x * ide = x
+  | *-assoc (x y z : E) : (x * y) * z = x * (y * z)
+  | inverse-left (x : E) : inverse x * x = ide
+  | inverse-right (x : E) : x * inverse x = ide

@@ -1,0 +1,661 @@
+{-# OPTIONS --safe --without-K #-}
+
+-- | Single-Source-of-Truth Museum SVG Generator (100% Pure --safe Agda).
+--   Computes all 24 animated spiral exhibit SVGs + 00-unification-map.svg directly
+--   from the formal exhibit catalog and constructive mathematical definitions.
+
+module Render.GenerateAll where
+
+open import Core.Prelude
+open import Agda.Builtin.String using (primShowNat)
+open import Vol1Planar
+open import Vol2Space
+open import Vol3HigherDim
+open import Vol4InfiniteDim
+open import Vol5GodelCTC
+open import Vol6Unification
+open import Render.SvgEngine
+
+-- ============================================================================
+-- Helper Geometry Combinators
+-- ============================================================================
+
+polarPt : Float → Float → Pt2
+polarPt r θ = (r *f primFloatCos θ , r *f primFloatSin θ)
+
+sumPt2Acc : Float → Float → List Pt2 → Pt2
+sumPt2Acc ax ay []         = (ax , ay)
+sumPt2Acc ax ay (p ∷ rest) = sumPt2Acc (ax +f fst p) (ay +f snd p) rest
+
+sumPt2 : List Pt2 → Pt2
+sumPt2 = sumPt2Acc 0.0 0.0
+
+-- Midpoint quadrature for Fresnel Clothoid integrals C(s), S(s)
+fresnelPt : Float → Float → Pt2
+fresnelPt scale s =
+  let n   = 70
+      nF  = primNatToFloat n
+      ds  = s /f nF
+      scalePair : Pt2 → Pt2
+      scalePair p = (scale *f fst p , scale *f snd p)
+      pts = mapList
+              (λ k →
+                let u  = (primNatToFloat k +f 0.5) *f ds
+                    φ  = 1.57079632679 *f (u *f u)
+                in (primFloatCos φ *f ds , primFloatSin φ *f ds))
+              (sampleIndices (n - 1))
+  in scalePair (sumPt2 pts)
+
+-- ============================================================================
+-- Vol. I Exhibits (01 - 11)
+-- ============================================================================
+
+svg01-Archimedean : String
+svg01-Archimedean =
+  let d = pointsToPathD (sampleCurve 320 0.0 (6.0 *f πF) (λ θ → polarPt (4.0 +f (9.1 *f θ)) θ))
+      -- Constant turn-spacing markers along +x axis at θ = 2π, 4π, 6π
+      r1 = fmtF (stageCX +f (4.0 +f (9.1 *f τF)))
+      r2 = fmtF (stageCX +f (4.0 +f (9.1 *f (2.0 *f τF))))
+      r3 = fmtF (stageCX +f (4.0 +f (9.1 *f (3.0 *f τF))))
+      cy = fmtF stageCY
+      ticks = concatStr
+        ( "<circle cx=\"" ++s r1 ++s "\" cy=\"" ++s cy ++s "\" r=\"3\" fill=\"#38bdf8\"/>\n"
+        ∷ "<circle cx=\"" ++s r2 ++s "\" cy=\"" ++s cy ++s "\" r=\"3\" fill=\"#38bdf8\"/>\n"
+        ∷ "<circle cx=\"" ++s r3 ++s "\" cy=\"" ++s cy ++s "\" r=\"3\" fill=\"#38bdf8\"/>\n"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#64748b\" font-size=\"10.5\" font-family=\"monospace\">Δr = 2πb (constant turn separation)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta01-Archimedean vol1Palette polarGrid2D
+       (ticks ++s animatedCurveSVG d "#fbbf24" "glow-01" "6.5s")
+
+svg02-Fermat : String
+svg02-Fermat =
+  let armPos = pointsToPathD (sampleCurve 300 0.0 (7.0 *f πF) (λ θ → polarPt (36.5 *f primFloatSqrt θ) θ))
+      armNeg = pointsToPathD (sampleCurve 300 0.0 (7.0 *f πF) (λ θ → polarPt (negF (36.5 *f primFloatSqrt θ)) θ))
+      body   = concatStr
+        ( staticSubCurveSVG armNeg "#38bdf8" "stroke-width=\"2.2\" stroke-opacity=\"0.82\" stroke-dasharray=\"5 3\""
+        ∷ animatedCurveSVG armPos "#fbbf24" "glow-02" "7s"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"monospace\">Dual branches: +a√θ (gold) &amp; -a√θ (cyan)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta02-Fermat vol1Palette polarGrid2D body
+
+svg03-Hyperbolic : String
+svg03-Hyperbolic =
+  let a    = 130.0
+      asymY = stageCY -f a
+      d    = pointsToPathD (sampleCurve 340 0.72 (9.5 *f πF) (λ θ → polarPt (a /f θ) θ))
+      asym = concatStr
+        ( svgLine 44.0 asymY 488.0 asymY "#38bdf8" "stroke-width=\"1.4\" stroke-dasharray=\"6 4\""
+        ∷ "<text x=\"50\" y=\"" ++s fmtF (asymY -f 7.0) ++s "\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"monospace\">asymptote y = a (lim r·sin θ = a)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta03-Hyperbolic vol1Palette polarGrid2D
+       (asym ++s animatedCurveSVG d "#fbbf24" "glow-03" "6.5s")
+
+svg04-Lituus : String
+svg04-Lituus =
+  let d = pointsToPathD (sampleCurve 340 0.36 (9.0 *f πF) (λ θ → polarPt (112.0 /f primFloatSqrt θ) θ))
+      note = concatStr
+        ( svgLine stageCX stageCY 495.0 stageCY "#38bdf8" "stroke-width=\"1.5\" stroke-dasharray=\"6 4\""
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"monospace\">polar-axis asymptote y → 0 as θ → 0⁺ (r²θ = a²)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta04-Lituus vol1Palette polarGrid2D
+       (note ++s animatedCurveSVG d "#fbbf24" "glow-04" "6.5s")
+
+svg05-Logarithmic : String
+svg05-Logarithmic =
+  let d = pointsToPathD (sampleCurve 340 0.0 (7.5 *f πF) (λ θ → polarPt (4.6 *f primFloatExp (0.155 *f θ)) θ))
+      rays = "<text x=\"46\" y=\"440\" fill=\"#64748b\" font-size=\"10.5\" font-family=\"monospace\">Eadem mutata resurgo — scaling ≡ rotation</text>\n"
+  in renderExhibitCard meta05-Logarithmic vol1Palette polarGrid2D
+       (rays ++s animatedCurveSVG d "#fbbf24" "glow-05" "6.5s")
+
+svg06-Golden : String
+svg06-Golden =
+  -- Golden growth rate b = (2/π) ln φ ≈ 0.3063489
+  let b    = 0.30634896
+      d    = pointsToPathD (sampleCurve 320 0.0 (5.5 *f πF) (λ θ → polarPt (3.2 *f primFloatExp (b *f θ)) θ))
+      -- Quarter-turn golden radii markers θ = k·π/2
+      qPts = mapList
+               (λ k →
+                 let θ = primNatToFloat k *f (0.5 *f πF)
+                     (sx , sy) = toScreen (polarPt (3.2 *f primFloatExp (b *f θ)) θ)
+                 in svgCircle sx sy 3.6 "#38bdf8" "#070b15" "stroke-width=\"1.8\"")
+               (sampleIndices 11)
+      lbl  = "<text x=\"46\" y=\"440\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"monospace\">Quarter-turn nodes scale by φ = (1+√5)/2 ≈ 1.618</text>\n"
+  in renderExhibitCard meta06-Golden vol1Palette polarGrid2D
+       (animatedCurveSVG d "#fbbf24" "glow-06" "6.5s" ++s concatStr qPts ++s lbl)
+
+svg07-Clothoid : String
+svg07-Clothoid =
+  let sc         = 185.0
+      d          = pointsToPathD (sampleCurve 320 -3.1 3.1 (fresnelPt sc))
+      (fx1 , fy1) = toScreen (sc *f 0.5 , sc *f 0.5)
+      (fx2 , fy2) = toScreen (negF (sc *f 0.5) , negF (sc *f 0.5))
+      foci = concatStr
+        ( svgCircle fx1 fy1 5.0 "#38bdf8" "none" "stroke-width=\"1.5\" stroke-dasharray=\"2 2\""
+        ∷ svgCircle fx2 fy2 5.0 "#38bdf8" "none" "stroke-width=\"1.5\" stroke-dasharray=\"2 2\""
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"monospace\">Cornu foci ±(C(∞), S(∞)) — curvature κ(s) = a·s</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta07-Clothoid vol1Palette polarGrid2D
+       (foci ++s animatedCurveSVG d "#fbbf24" "glow-07" "7.5s")
+
+svg08-Cotes : String
+svg08-Cotes =
+  -- Three regimes of Cotes's inverse-cube central force orbits:
+  -- 1) 1/r = cosh(kθ)/a  (Poinsot/Cotes bounded petal)
+  -- 2) 1/r = sinh(kθ)/a  (Cotes hyperbolic-sine spiral)
+  -- 3) 1/r = exp(kθ)/a   (critical logarithmic spiral separator)
+  let dSinh = pointsToPathD (sampleCurve 280 0.38 (5.0 *f πF) (λ θ → polarPt (68.0 /f primFloatSinh (0.32 *f θ)) θ))
+      dCosh = pointsToPathD (sampleCurve 260 -7.0 7.0 (λ θ → polarPt (155.0 /f primFloatCosh (0.42 *f θ)) θ))
+      dCrit = pointsToPathD (sampleCurve 240 -2.2 (4.5 *f πF) (λ θ → polarPt (72.0 *f primFloatExp (negF (0.32 *f θ))) θ))
+      body  = concatStr
+        ( staticSubCurveSVG dCosh "#38bdf8" "stroke-width=\"1.7\" stroke-opacity=\"0.72\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG dCrit "#a78bfa" "stroke-width=\"1.5\" stroke-opacity=\"0.65\""
+        ∷ animatedCurveSVG dSinh "#fbbf24" "glow-08" "6.5s"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#94a3b8\" font-size=\"10.2\" font-family=\"monospace\">3 Binet regimes: sinh (gold), cosh (cyan), exp (violet)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta08-Cotes vol1Palette polarGrid2D body
+
+-- Theodorus helper: step through n = 1..17 exact Pythagorean right triangles
+private
+  theodorusVertices : Nat → Nat → Float → List Pt2
+  theodorusVertices zero    _ _ = []
+  theodorusVertices (suc f) n θ =
+    let r   = 41.0 *f primFloatSqrt (primNatToFloat n)
+        pt  = toScreen (polarPt r θ)
+        dθ  = primFloatATan2 1.0 (primFloatSqrt (primNatToFloat n))
+    in pt ∷ theodorusVertices f (suc n) (θ +f dθ)
+
+svg09-Theodorus : String
+svg09-Theodorus =
+  let pts   = theodorusVertices 17 1 0.0
+      pathD = pointsToPathD (toScreen (0.0 , 0.0) ∷ pts)
+      spokes = concatStr (mapList
+                 (λ p → svgLine stageCX stageCY (fst p) (snd p) "#38bdf8" "stroke-width=\"1.1\" stroke-opacity=\"0.48\"")
+                 pts)
+      dots   = concatStr (mapList
+                 (λ p → svgCircle (fst p) (snd p) 3.4 "#fbbf24" "#0f172a" "stroke-width=\"1.6\"")
+                 pts)
+      lbl    = "<text x=\"46\" y=\"440\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"monospace\">17 unit-leg right triangles: r_n = √1, √2, …, √17</text>\n"
+  in renderExhibitCard meta09-Theodorus vol1Palette polarGrid2D
+       (spokes ++s animatedCurveSVG pathD "#fbbf24" "glow-09" "7s" ++s dots ++s lbl)
+
+-- Ulam spiral lattice generator: walks 1..225 on a 15x15 integer spiral grid
+private
+  -- Encode 4 lattice directions by Nat dir ∈ {0:right, 1:up, 2:left, 3:down}
+  turnDir : Nat → Nat
+  turnDir 0 = 1
+  turnDir 1 = 2
+  turnDir 2 = 3
+  turnDir _ = 0
+
+  dirDelta : Nat → Pt2
+  dirDelta 0 = ( 1.0 ,  0.0)
+  dirDelta 1 = ( 0.0 ,  1.0)
+  dirDelta 2 = (-1.0 ,  0.0)
+  dirDelta _ = ( 0.0 , -1.0)
+
+  ulamWalk : Nat → Nat → Float → Float → Nat → Nat → Nat → Nat → List (Nat × Pt2)
+  ulamWalk zero    _ _ _ _   _      _      _    = []
+  ulamWalk (suc f) n x y dir segLen remLen legs with remLen == 1 | legs == 1
+  ... | true  | true  =
+    (n , toScreen (x *f 23.0 , y *f 23.0)) ∷
+      ulamWalk f (suc n) (x +f fst (dirDelta dir)) (y +f snd (dirDelta dir)) (turnDir dir) (suc segLen) (suc segLen) 0
+  ... | true  | false =
+    (n , toScreen (x *f 23.0 , y *f 23.0)) ∷
+      ulamWalk f (suc n) (x +f fst (dirDelta dir)) (y +f snd (dirDelta dir)) (turnDir dir) segLen segLen 1
+  ... | false | _     =
+    (n , toScreen (x *f 23.0 , y *f 23.0)) ∷
+      ulamWalk f (suc n) (x +f fst (dirDelta dir)) (y +f snd (dirDelta dir)) dir segLen (remLen - 1) legs
+
+svg10-Ulam : String
+svg10-Ulam =
+  let cells = ulamWalk 196 1 0.0 0.0 0 1 1 0
+      gridPath = pointsToPathD (mapList snd cells)
+      nodes = concatStr (mapList
+                (λ (np : Nat × Pt2) →
+                  let n  = fst np
+                      px = fst (snd np)
+                      py = snd (snd np)
+                  in if isPrimeNat n
+                     then svgCircle px py 5.0 "#fbbf24" "#fbbf24" "class=\"pulse-node\" fill-opacity=\"0.88\""
+                     else svgCircle px py 1.6 "#334155" "#334155" "")
+                cells)
+      lbl = "<text x=\"46\" y=\"440\" fill=\"#fbbf24\" font-size=\"10.5\" font-family=\"monospace\">Primes verified via Agda isPrimeNat on 14×14 spiral</text>\n"
+  in renderExhibitCard meta10-Ulam vol1Palette ""
+       (staticSubCurveSVG gridPath "#1e293b" "stroke-width=\"1.2\"" ++s nodes ++s lbl)
+
+svg11-Smith : String
+svg11-Smith =
+  let R₀ = 166.0
+      -- Constant-resistance circles: center (r/(r+1) R₀, 0), radius R₀/(r+1)
+      rCircle : Float → String
+      rCircle r =
+        let rad = R₀ /f (r +f 1.0)
+            cx  = stageCX +f ((r /f (r +f 1.0)) *f R₀)
+        in svgCircle cx stageCY rad "#1e3a5f" "none" "stroke-width=\"1.1\""
+      smithGrid = concatStr
+        ( svgCircle stageCX stageCY R₀ "#38bdf8" "none" "stroke-width=\"1.5\" stroke-opacity=\"0.7\""
+        ∷ rCircle 0.33 ∷ rCircle 1.0 ∷ rCircle 3.0
+        ∷ svgLine (stageCX -f R₀) stageCY (stageCX +f R₀) stageCY "#1e3a5f" "stroke-width=\"1.1\""
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"monospace\">|Γ| &lt; 1 unit disk (Re z &gt; 0) — lossy match spiral</text>\n"
+        ∷ [] )
+      d = pointsToPathD (sampleCurve 320 0.0 (6.5 *f πF)
+            (λ t → polarPt (R₀ *f (0.94 *f primFloatExp (negF (0.125 *f t)))) (0.6 +f t)))
+  in renderExhibitCard meta11-Smith vol1Palette smithGrid
+       (animatedCurveSVG d "#fbbf24" "glow-11" "6.5s")
+
+-- ============================================================================
+-- Vol. II Exhibits (12 - 18): 3D Space Spirals & Helices
+-- ============================================================================
+
+svg12-Helix : String
+svg12-Helix =
+  let R = 95.0
+      d = pointsToPathD (sampleCurve 340 (negF (4.2 *f πF)) (4.2 *f πF)
+            (λ t → iso3D (R *f primFloatCos t , (R *f primFloatSin t , 10.5 *f t))))
+      topRing = pointsToPathD (sampleCurve 80 0.0 τF
+                  (λ t → iso3D (R *f primFloatCos t , (R *f primFloatSin t , 10.5 *f (4.2 *f πF)))))
+      botRing = pointsToPathD (sampleCurve 80 0.0 τF
+                  (λ t → iso3D (R *f primFloatCos t , (R *f primFloatSin t , negF (10.5 *f (4.2 *f πF))))))
+      body = concatStr
+        ( staticSubCurveSVG topRing "#1e3a5f" "stroke-width=\"1\" stroke-dasharray=\"3 3\""
+        ∷ staticSubCurveSVG botRing "#1e3a5f" "stroke-width=\"1\" stroke-dasharray=\"3 3\""
+        ∷ animatedCurveSVG d "#22d3ee" "glow-12" "7s"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#22d3ee\" font-size=\"10.5\" font-family=\"monospace\">Constant κ = R/(R²+h²) , constant τ = h/(R²+h²)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta12-Helix vol2Palette axesGrid3D body
+
+svg13-Lancret : String
+svg13-Lancret =
+  -- Generalized helix on a parabolic/varying-radius cylinder with τ/κ = const
+  let d = pointsToPathD (sampleCurve 340 0.4 (7.2 *f πF)
+            (λ t →
+              let r = 18.0 +f (5.4 *f t)
+                  z = -135.0 +f (12.2 *f t)
+              in iso3D (r *f primFloatCos t , (0.62 *f (r *f primFloatSin t) , z))))
+      lbl = "<text x=\"46\" y=\"440\" fill=\"#a78bfa\" font-size=\"10.5\" font-family=\"monospace\">Variable κ(s), constant inclination ⟨T(s), u⟩ = cos α</text>\n"
+  in renderExhibitCard meta13-Lancret vol2Palette axesGrid3D
+       (animatedCurveSVG d "#22d3ee" "glow-13" "7s" ++s lbl)
+
+svg14-Loxodrome : String
+svg14-Loxodrome =
+  let R = 142.0
+      k = 0.115
+      d = pointsToPathD (sampleCurve 400 (negF (7.5 *f πF)) (7.5 *f πF)
+            (λ θ →
+              let u = k *f θ
+              in iso3D (R *f (sechF u *f primFloatCos θ) ,
+                       (R *f (sechF u *f primFloatSin θ) ,
+                        R *f primFloatTanh u))))
+      eqRing  = pointsToPathD (sampleCurve 90 0.0 τF (λ φ → iso3D (R *f primFloatCos φ , (R *f primFloatSin φ , 0.0))))
+      mer1    = pointsToPathD (sampleCurve 90 0.0 τF (λ φ → iso3D (R *f primFloatCos φ , (0.0 , R *f primFloatSin φ))))
+      mer2    = pointsToPathD (sampleCurve 90 0.0 τF (λ φ → iso3D (0.0 , (R *f primFloatCos φ , R *f primFloatSin φ))))
+      body = concatStr
+        ( staticSubCurveSVG eqRing "#1e3a5f" "stroke-width=\"1.2\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG mer1   "#172554" "stroke-width=\"1\""
+        ∷ staticSubCurveSVG mer2   "#172554" "stroke-width=\"1\""
+        ∷ animatedCurveSVG d "#22d3ee" "glow-14" "8s"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#22d3ee\" font-size=\"10.5\" font-family=\"monospace\">Constant compass bearing on S² (stereographic → log spiral)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta14-Loxodrome vol2Palette axesGrid3D body
+
+svg15-Conical : String
+svg15-Conical =
+  let d = pointsToPathD (sampleCurve 340 0.0 (7.5 *f πF)
+            (λ θ →
+              let r = 5.2 *f θ
+              in iso3D (r *f primFloatCos θ , (r *f primFloatSin θ , -130.0 +f (2.15 *f r)))))
+      shadow = pointsToPathD (sampleCurve 220 0.0 (7.5 *f πF)
+                 (λ θ →
+                   let r = 5.2 *f θ
+                   in iso3D (r *f primFloatCos θ , (r *f primFloatSin θ , -130.0))))
+      rim = pointsToPathD (sampleCurve 90 0.0 τF
+              (λ φ →
+                let r = 5.2 *f (7.5 *f πF)
+                in iso3D (r *f primFloatCos φ , (r *f primFloatSin φ , -130.0 +f (2.15 *f r)))))
+      body = concatStr
+        ( staticSubCurveSVG shadow "#a78bfa" "stroke-width=\"1.2\" stroke-opacity=\"0.42\" stroke-dasharray=\"3 3\""
+        ∷ staticSubCurveSVG rim    "#1e3a5f" "stroke-width=\"1\" stroke-dasharray=\"4 3\""
+        ∷ animatedCurveSVG d "#22d3ee" "glow-15" "7s"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#a78bfa\" font-size=\"10.5\" font-family=\"monospace\">Cone x²+y² = z²/c² with planar spiral shadow below</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta15-Conical vol2Palette axesGrid3D body
+
+svg16-TorusKnot : String
+svg16-TorusKnot =
+  let R = 108.0
+      r = 42.0
+      -- (p, q) = (2, 7) toroidal knot on T^2
+      d = pointsToPathD (sampleCurve 420 0.0 τF
+            (λ t →
+              let ρ = R +f (r *f primFloatCos (7.0 *f t))
+                  z = r *f primFloatSin (7.0 *f t)
+              in iso3D (ρ *f primFloatCos (2.0 *f t) , (ρ *f primFloatSin (2.0 *f t) , z))))
+      outerT = pointsToPathD (sampleCurve 90 0.0 τF (λ φ → iso3D ((R +f r) *f primFloatCos φ , ((R +f r) *f primFloatSin φ , 0.0))))
+      innerT = pointsToPathD (sampleCurve 90 0.0 τF (λ φ → iso3D ((R -f r) *f primFloatCos φ , ((R -f r) *f primFloatSin φ , 0.0))))
+      body = concatStr
+        ( staticSubCurveSVG outerT "#1e293b" "stroke-width=\"1\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG innerT "#1e293b" "stroke-width=\"1\" stroke-dasharray=\"4 3\""
+        ∷ animatedCurveSVG d "#22d3ee" "glow-16" "8s"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#22d3ee\" font-size=\"10.5\" font-family=\"monospace\">(p, q) = (2, 7) torus knot in π₁(T²) ≅ ℤ × ℤ</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta16-TorusKnot vol2Palette axesGrid3D body
+
+svg17-DNA : String
+svg17-DNA =
+  let R   = 82.0
+      Δφ  = 2.44   -- Asymmetric B-DNA groove offset (~140° minor / ~220° major groove)
+      t₀  = negF (3.2 *f πF)
+      t₁  = 3.2 *f πF
+      ptS1 : Float → Pt2
+      ptS1 t = iso3D (R *f primFloatCos t , (R *f primFloatSin t , 14.2 *f t))
+      ptS2 : Float → Pt2
+      ptS2 t = iso3D (R *f primFloatCos (t +f Δφ) , (R *f primFloatSin (t +f Δφ) , 14.2 *f t))
+      d1 = pointsToPathD (sampleCurve 280 t₀ t₁ ptS1)
+      d2 = pointsToPathD (sampleCurve 280 t₀ t₁ ptS2)
+      rungs = concatStr (mapList
+                (λ k →
+                  let t = t₀ +f ((primNatToFloat k /f 22.0) *f (t₁ -f t₀))
+                      (x₁ , y₁) = toScreen (ptS1 t)
+                      (x₂ , y₂) = toScreen (ptS2 t)
+                  in svgLine x₁ y₁ x₂ y₂ "#fbbf24" "stroke-width=\"1.6\" stroke-opacity=\"0.65\"")
+                (sampleIndices 22))
+      body = concatStr
+        ( rungs
+        ∷ staticSubCurveSVG d2 "#a78bfa" "stroke-width=\"2.4\" stroke-opacity=\"0.9\""
+        ∷ animatedCurveSVG d1 "#22d3ee" "glow-17" "7s"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#a78bfa\" font-size=\"10.5\" font-family=\"monospace\">Asymmetric Δφ ≈ 140°: major &amp; minor grooves + base rungs</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta17-DNA vol2Palette axesGrid3D body
+
+svg18-Superhelix : String
+svg18-Superhelix =
+  let R  = 96.0
+      h  = 14.0
+      a  = 21.0
+      ω  = 11.0
+      t₀ = negF (2.8 *f πF)
+      t₁ = 2.8 *f πF
+      -- Moving Frenet normal N = (-cos t, -sin t, 0) & binormal B ≈ (sin t, -cos t, R/L)
+      superPt : Float → Pt2
+      superPt t =
+        let c  = primFloatCos t
+            s  = primFloatSin t
+            cw = primFloatCos (ω *f t)
+            sw = primFloatSin (ω *f t)
+            x  = (R *f c) +f (a *f ((negF c *f cw) +f (0.22 *f (s *f sw))))
+            y  = (R *f s) +f (a *f ((negF s *f cw) -f (0.22 *f (c *f sw))))
+            z  = (h *f t) +f (a *f (0.95 *f sw))
+        in iso3D (x , (y , z))
+      backboneD = pointsToPathD (sampleCurve 180 t₀ t₁ (λ t → iso3D (R *f primFloatCos t , (R *f primFloatSin t , h *f t))))
+      superD    = pointsToPathD (sampleCurve 460 t₀ t₁ superPt)
+  in renderExhibitCard meta18-Superhelix vol2Palette axesGrid3D
+       (staticSubCurveSVG backboneD "#a78bfa" "stroke-width=\"1.3\" stroke-opacity=\"0.5\" stroke-dasharray=\"4 3\""
+        ++s animatedCurveSVG superD "#22d3ee" "glow-18" "8s"
+        ++s "<text x=\"46\" y=\"440\" fill=\"#22d3ee\" font-size=\"10.5\" font-family=\"monospace\">Coiled-coil secondary helix along Frenet (N, B) tube</text>\n")
+
+-- ============================================================================
+-- Vol. III Exhibits (19 - 20): Higher-Dimensional Spirals (R^4 & S^3)
+-- ============================================================================
+
+svg19-LieMulti : String
+svg19-LieMulti =
+  -- Damped 4D Lie orbit exp(tA)v in R^4 with two incommensurate-like frequencies (ω₁=1, ω₂=3.6)
+  let orbit4D : Float → Pt2
+      orbit4D t =
+        let r₁ = 155.0 *f primFloatExp (negF (0.042 *f t))
+            r₂ = 110.0 *f primFloatExp (negF (0.035 *f t))
+            p4 = ( (r₁ *f primFloatCos t , r₁ *f primFloatSin t)
+                 , (r₂ *f primFloatCos (3.6 *f t) , 0.35 *f primFloatSin (3.6 *f t)) )
+        in stereo4D 1.35 p4
+      d = pointsToPathD (sampleCurve 440 0.0 (9.0 *f πF) orbit4D)
+      lbl = "<text x=\"46\" y=\"440\" fill=\"#c084fc\" font-size=\"10.5\" font-family=\"monospace\">ℝ⁴ → ℝ² projection of exp(tA)v across 2 eigenplanes</text>\n"
+  in renderExhibitCard meta19-LieMulti vol3Palette polarGrid2D
+       (animatedCurveSVG d "#c084fc" "glow-19" "8s" ++s lbl)
+
+svg20-Hopf : String
+svg20-Hopf =
+  -- Stereographic projection of Villarceau-linked Hopf spiral trajectories on S^3 ⊂ C^2
+  let hopfCurve : Float → Float → Float → Float → Pt2
+      hopfCurve η ω₁ ω₂ φ₀ =
+        let cη = primFloatCos η
+            sη = primFloatSin η
+        in stereo4D 1.45
+             ( (115.0 *f (cη *f primFloatCos ω₁) , 115.0 *f (cη *f primFloatSin ω₁))
+             , (115.0 *f (sη *f primFloatCos (ω₂ +f φ₀)) , 0.52 *f (sη *f primFloatSin (ω₂ +f φ₀))) )
+      dMain = pointsToPathD (sampleCurve 440 0.0 τF (λ t → hopfCurve 0.72 (3.0 *f t) (5.0 *f t) 0.0))
+      dSub1 = pointsToPathD (sampleCurve 340 0.0 τF (λ t → hopfCurve 0.95 (2.0 *f t) (3.0 *f t) 1.05))
+      dSub2 = pointsToPathD (sampleCurve 340 0.0 τF (λ t → hopfCurve 0.50 (4.0 *f t) (3.0 *f t) 2.10))
+      body = concatStr
+        ( staticSubCurveSVG dSub1 "#f472b6" "stroke-width=\"1.5\" stroke-opacity=\"0.62\""
+        ∷ staticSubCurveSVG dSub2 "#38bdf8" "stroke-width=\"1.3\" stroke-opacity=\"0.48\""
+        ∷ animatedCurveSVG dMain "#c084fc" "glow-20" "8s"
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#f472b6\" font-size=\"10.5\" font-family=\"monospace\">Stereographic S³ → ℝ³ projection of Hopf torus fibers</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta20-Hopf vol3Palette axesGrid3D body
+
+-- ============================================================================
+-- Vol. IV Exhibits (21 - 23): Infinite-Dimensional Hilbert Space Spirals
+-- ============================================================================
+
+svg21-Schoenberg : String
+svg21-Schoenberg =
+  -- Spectral Bochner projection of an infinite-dimensional screw line f(t) = ⊕ (1/k) e^{i k t}
+  let screwPt : Float → Pt2
+      screwPt t =
+        let x = (95.0 *f primFloatCos t) +f (38.0 *f primFloatCos (2.0 *f t)) +f (18.0 *f primFloatCos (3.0 *f t))
+            y = (95.0 *f primFloatSin t) +f (38.0 *f primFloatSin (2.0 *f t)) +f (18.0 *f primFloatSin (3.0 *f t))
+            z = -125.0 +f ((22.0 *f t) +f (20.0 *f primFloatSin (4.0 *f t)))
+        in iso3D (x , (y , z))
+      d = pointsToPathD (sampleCurve 380 0.0 (3.6 *f πF) screwPt)
+      -- Two shifted chords [t₁, s₁] and [t₁+h, s₁+h] illustrating ||f(t+h)-f(s+h)|| = ||f(t)-f(s)||
+      (ax , ay) = toScreen (screwPt 1.1)
+      (bx , by) = toScreen (screwPt 2.9)
+      (cx , cy) = toScreen (screwPt 5.6)
+      (dx , dy) = toScreen (screwPt 7.4)
+      chords = concatStr
+        ( svgLine ax ay bx by "#fbbf24" "stroke-width=\"2\" stroke-dasharray=\"5 3\""
+        ∷ svgLine cx cy dx dy "#fbbf24" "stroke-width=\"2\" stroke-dasharray=\"5 3\""
+        ∷ svgCircle ax ay 3.5 "#fbbf24" "#fbbf24" ""
+        ∷ svgCircle bx by 3.5 "#fbbf24" "#fbbf24" ""
+        ∷ svgCircle cx cy 3.5 "#fbbf24" "#fbbf24" ""
+        ∷ svgCircle dx dy 3.5 "#fbbf24" "#fbbf24" ""
+        ∷ "<text x=\"46\" y=\"440\" fill=\"#fbbf24\" font-size=\"10.5\" font-family=\"monospace\">Equal shifted chords: ‖f(t+h)-f(s+h)‖_ℋ = ‖f(t)-f(s)‖_ℋ</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta21-Schoenberg vol4Palette axesGrid3D
+       (animatedCurveSVG d "#34d399" "glow-21" "7.5s" ++s chords)
+
+svg22-Brownian : String
+svg22-Brownian =
+  -- Karhunen-Loeve multi-harmonic Wiener / fractional Brownian helix in L^2(Omega)
+  let wienerKL : Float → Float → Pt2
+      wienerKL H t =
+        let w1 = 1.0
+            w2 = primFloatPow 3.0 (negF (H +f 0.5))
+            w3 = primFloatPow 5.0 (negF (H +f 0.5))
+            w4 = primFloatPow 9.0 (negF (H +f 0.5))
+            w5 = primFloatPow 15.0 (negF (H +f 0.5))
+            x  = 112.0 *f ((w1 *f primFloatCos t) +f (w2 *f primFloatCos (3.0 *f t)) +f (w4 *f primFloatCos (9.0 *f t)))
+            y  = 112.0 *f ((w1 *f primFloatSin t) +f (w3 *f primFloatSin (5.0 *f t)) +f (w5 *f primFloatSin (15.0 *f t)))
+            z  = -125.0 +f (38.0 *f t)
+        in iso3D (x , (y , z))
+      dHalf   = pointsToPathD (sampleCurve 440 0.0 (2.1 *f πF) (wienerKL 0.5))
+      dSmooth = pointsToPathD (sampleCurve 260 0.0 (2.1 *f πF) (wienerKL 0.88))
+  in renderExhibitCard meta22-Brownian vol4Palette axesGrid3D
+       (staticSubCurveSVG dSmooth "#60a5fa" "stroke-width=\"1.6\" stroke-opacity=\"0.65\""
+        ++s animatedCurveSVG dHalf "#34d399" "glow-22" "8s"
+        ++s "<text x=\"46\" y=\"440\" fill=\"#34d399\" font-size=\"10.5\" font-family=\"monospace\">Wiener H=1/2 right-angle helix (green) vs H=0.88 (blue)</text>\n")
+
+svg23-Quantum : String
+svg23-Quantum =
+  -- Multi-mode Schrodinger unitary evolution |ψ(t)⟩ = ∑ c_n e^{-i E_n t}|n⟩ on the l^2 sphere
+  let qPt : Float → Pt2
+      qPt t =
+        let x = (86.0 *f primFloatCos (1.0 *f t)) +f (52.0 *f primFloatCos (2.414 *f t)) +f (28.0 *f primFloatCos (4.732 *f t))
+            y = (86.0 *f primFloatSin (1.0 *f t)) +f (52.0 *f primFloatSin (2.414 *f t)) +f (28.0 *f primFloatSin (4.732 *f t))
+        in (x , y)
+      d = pointsToPathD (sampleCurve 460 0.0 (7.0 *f πF) qPt)
+      hilbertSphere = svgCircle stageCX stageCY 166.0 "#60a5fa" "none" "stroke-width=\"1.2\" stroke-dasharray=\"5 3\" stroke-opacity=\"0.6\""
+      lbl = "<text x=\"46\" y=\"440\" fill=\"#34d399\" font-size=\"10.5\" font-family=\"monospace\">Quasi-periodic unitary orbit on Hilbert sphere ‖ψ(t)‖ = 1</text>\n"
+  in renderExhibitCard meta23-Quantum vol4Palette polarGrid2D
+       (hilbertSphere ++s animatedCurveSVG d "#34d399" "glow-23" "8.5s" ++s lbl)
+
+-- ============================================================================
+-- Vol. V Exhibit (24): Kurt Godel's Rotating Spacetime & Closed Timelike Curve
+-- ============================================================================
+
+private
+  -- Render a small 3D-projected future light cone at azimuthal angle φ and radius R
+  -- with outward azimuthal tilt angle `tilt` (0 = upright causal, > π/4 = CTC tipping!)
+  renderLightCone : Float → Float → Float → String → String
+  renderLightCone R φ tilt color =
+    let cx3  = R *f primFloatCos φ
+        cy3  = R *f primFloatSin φ
+        -- Unit azimuthal tangent (-sin φ, cos φ, 0)
+        tx   = negF (primFloatSin φ)
+        ty   = primFloatCos φ
+        h    = 26.0
+        w    = 13.0
+        -- Cone axis tilted toward +φ direction by `tilt`
+        ax   = h *f (primFloatSin tilt *f tx)
+        ay   = h *f (primFloatSin tilt *f ty)
+        az   = h *f primFloatCos tilt
+        -- Opening rim points (± perpendicular to axis in (φ, t) plane)
+        rx1  = ax +f (w *f (primFloatCos tilt *f tx))
+        ry1  = ay +f (w *f (primFloatCos tilt *f ty))
+        rz1  = az -f (w *f primFloatSin tilt)
+        rx2  = ax -f (w *f (primFloatCos tilt *f tx))
+        ry2  = ay -f (w *f (primFloatCos tilt *f ty))
+        rz2  = az +f (w *f primFloatSin tilt)
+        (ox , oy)   = toScreen (iso3D (cx3 , (cy3 , -45.0)))
+        (p1x , p1y) = toScreen (iso3D (cx3 +f rx1 , (cy3 +f ry1 , -45.0 +f rz1)))
+        (p2x , p2y) = toScreen (iso3D (cx3 +f rx2 , (cy3 +f ry2 , -45.0 +f rz2)))
+        mx          = 0.5 *f (p1x +f p2x)
+        my          = 0.5 *f (p1y +f p2y)
+    in concatStr
+         ( "<polygon points=\"" ++s fmtF ox ++s "," ++s fmtF oy ++s " "
+           ++s fmtF p1x ++s "," ++s fmtF p1y ++s " "
+           ++s fmtF p2x ++s "," ++s fmtF p2y ++s "\" fill=\"" ++s color ++s "\" fill-opacity=\"0.22\" stroke=\"" ++s color ++s "\" stroke-width=\"1.2\"/>\n"
+         ∷ svgCircle mx my 4.5 color "none" "stroke-width=\"1\" stroke-opacity=\"0.75\""
+         ∷ [] )
+
+svg24-GodelCTC : String
+svg24-GodelCTC =
+  let -- Subcritical ring r < r_c (R = 54, upright causal cones)
+      subRingD  = pointsToPathD (sampleCurve 90 0.0 τF (λ φ → iso3D (54.0 *f primFloatCos φ , (54.0 *f primFloatSin φ , -45.0))))
+      -- Critical null horizon r = r_c = (2/ω)ln(1+√2) (R = 102, 45° null cones)
+      critRingD = pointsToPathD (sampleCurve 110 0.0 τF (λ φ → iso3D (102.0 *f primFloatCos φ , (102.0 *f primFloatSin φ , -45.0))))
+      -- Supercritical Closed Timelike Curve r > r_c (R = 154, g_φφ < 0!)
+      ctcRingD  = pointsToPathD (sampleCurve 160 0.0 τF (λ φ → iso3D (154.0 *f primFloatCos φ , (154.0 *f primFloatSin φ , -45.0))))
+      -- Unrolled causal helix rising into coordinate time above the spacetime slice
+      helixD    = pointsToPathD (sampleCurve 220 0.0 (3.5 *f πF)
+                    (λ φ → iso3D (92.0 *f primFloatCos φ , (92.0 *f primFloatSin φ , -35.0 +f (16.5 *f φ)))))
+      subCones  = concatStr (mapList (λ k → renderLightCone 54.0  (primNatToFloat k *f (0.5 *f πF)) 0.18 "#38bdf8") (sampleIndices 3))
+      ctcCones  = concatStr (mapList (λ k → renderLightCone 154.0 (primNatToFloat k *f (0.25 *f πF)) 1.18 "#f43f5e") (sampleIndices 7))
+      body = concatStr
+        ( staticSubCurveSVG subRingD  "#38bdf8" "stroke-width=\"1.3\" stroke-opacity=\"0.55\""
+        ∷ staticSubCurveSVG critRingD "#fbbf24" "stroke-width=\"1.6\" stroke-dasharray=\"6 4\""
+        ∷ staticSubCurveSVG helixD    "#a78bfa" "stroke-width=\"1.5\" stroke-opacity=\"0.65\" stroke-dasharray=\"4 3\""
+        ∷ subCones
+        ∷ ctcCones
+        ∷ animatedCurveSVG ctcRingD "#f43f5e" "glow-24" "5.5s"
+        ∷ "<text x=\"42\" y=\"52\" fill=\"#a78bfa\" font-size=\"10.2\" font-family=\"monospace\">Unrolled causal helix (cover)</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#fbbf24\" font-size=\"10.2\" font-family=\"monospace\">Gold dashed: r = r_c = (2/ω)ln(1+√2) (g_φφ = 0)</text>\n"
+        ∷ "<text x=\"42\" y=\"442\" fill=\"#f43f5e\" font-size=\"10.5\" font-weight=\"700\" font-family=\"monospace\">Crimson loop: r &gt; r_c Closed Timelike Curve (ds² &lt; 0)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta24-GodelCTC vol5Palette axesGrid3D body
+
+-- ============================================================================
+-- Masterpiece #00: Grand Unification & Dualities Architectural Map (960 x 500)
+-- ============================================================================
+
+private
+  miniGlyphPath : Float → Float → Float → String
+  miniGlyphPath cx cy scale =
+    pointsToPathD
+      (mapList
+        (λ k →
+          let θ = primNatToFloat k *f 0.22
+              r = scale *f primFloatExp (0.11 *f θ)
+          in (cx +f (r *f primFloatCos θ) , cy -f (r *f primFloatSin θ)))
+        (sampleIndices 48))
+
+  realmBox : Float → Float → String → String → String → String → String
+  realmBox x y color vol title sub =
+    concatStr
+      ( "<rect x=\"" ++s fmtF x ++s "\" y=\"" ++s fmtF y ++s "\" width=\"248\" height=\"108\" rx=\"12\" fill=\"#0b1222\" stroke=\"" ++s color ++s "\" stroke-opacity=\"0.65\" stroke-width=\"1.4\"/>\n"
+      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 24.0) ++s "\" fill=\"" ++s color ++s "\" font-size=\"11\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape vol ++s "</text>\n"
+      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 46.0) ++s "\" fill=\"#f8fafc\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape title ++s "</text>\n"
+      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 66.0) ++s "\" fill=\"#94a3b8\" font-size=\"10.8\" font-family=\"'Consolas', monospace\">" ++s xmlEscape sub ++s "</text>\n"
+      ∷ "<path d=\"" ++s miniGlyphPath (x +f 214.0) (y +f 74.0) 1.5 ++s "\" fill=\"none\" stroke=\"" ++s color ++s "\" stroke-width=\"1.6\" stroke-opacity=\"0.85\"/>\n"
+      ∷ [] )
+
+svg00-UnificationMap : String
+svg00-UnificationMap =
+  concatStr
+    ( "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 500\" width=\"960\" height=\"500\">\n"
+    ∷ "<defs>\n"
+    ∷ "  <radialGradient id=\"u-bg\" cx=\"50%\" cy=\"48%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#111c38\"/><stop offset=\"100%\" stop-color=\"#050811\"/></radialGradient>\n"
+    ∷ "  <style>\n"
+    ∷ "    .bridge-flow { stroke-dasharray: 8 6; animation: march 18s linear infinite; }\n"
+    ∷ "    @keyframes march { to { stroke-dashoffset: -280; } }\n"
+    ∷ "  </style>\n"
+    ∷ "</defs>\n"
+    ∷ "<rect width=\"960\" height=\"500\" rx=\"18\" fill=\"url(#u-bg)\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n"
+    -- Header
+    ∷ "<text x=\"480\" y=\"38\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"19\" font-weight=\"700\" font-family=\"'Segoe UI', system-ui, sans-serif\">GRAND UNIFICATION OF MATHEMATICAL SPIRALS (VOL. I – VI)</text>\n"
+    ∷ "<text x=\"480\" y=\"59\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11.5\" font-family=\"'Consolas', monospace\">Erlangen Program (Klein 1872) × Lie 1-Parameter Orbits exp(tA)v × Universal Cover ℝ → S¹ × Bochner Harmonic Analysis</text>\n"
+    -- Central Unifying Spine
+    ∷ "<rect x=\"336\" y=\"192\" width=\"288\" height=\"118\" rx=\"16\" fill=\"#131c36\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
+    ∷ "<text x=\"480\" y=\"219\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1\" font-family=\"sans-serif\">VOL. VI · UNIFYING BACKBONE</text>\n"
+    ∷ "<text x=\"480\" y=\"244\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"15\" font-weight=\"700\" font-family=\"'Consolas', monospace\">γ(t) = exp(tA) · v₀ ,  p : ℝ → S¹</text>\n"
+    ∷ "<text x=\"480\" y=\"268\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"11\" font-family=\"sans-serif\">Arend: Ω(S¹)=ℤ, Ω(T²)=ℤ²  |  Agda &amp; Lean: Group Flows</text>\n"
+    ∷ "<text x=\"480\" y=\"290\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"'Consolas', monospace\">Horizon: GL₁ characters e^(iωt) &amp; Ulam L-functions</text>\n"
+    -- Animated Bridge Arcs
+    ∷ "<path class=\"bridge-flow\" d=\"M 284 138 C 330 138, 345 190, 370 192\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 676 138 C 630 138, 615 190, 590 192\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 284 120 C 480 68, 480 68, 676 120\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n"
+    ∷ "<text x=\"480\" y=\"96\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"11\" font-weight=\"600\" font-family=\"monospace\">Halley Stereographic Bridge (S² Loxodrome → 2D Log Spiral ↔ Möbius–Smith)</text>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 284 374 C 335 374, 355 315, 385 310\" fill=\"none\" stroke=\"#c084fc\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 676 374 C 625 374, 605 315, 575 310\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 480 310 L 480 348\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2\"/>\n"
+    -- Five Volume Realm Cards
+    ∷ realmBox 36.0  84.0  "#fbbf24" "VOL. I · PLANAR & COMPLEX (#01–11)" "2D Sim(2), Cesàro & Möbius" "Inversion r↔1/r · κ(s)=as^m"
+    ∷ realmBox 676.0 84.0  "#22d3ee" "VOL. II · 3D SPACE (#12–18)" "SE(3) Screws, S² & T² Knots" "Frenet κ,τ · Lancret · DNA"
+    ∷ realmBox 36.0  348.0 "#c084fc" "VOL. III · HIGHER-DIM (#19–20)" "SO(2k) Orbits & S³ Hopf" "Clifford Torus · S¹→S³→S²"
+    ∷ realmBox 356.0 348.0 "#34d399" "VOL. IV · INFINITE-DIM (#21–23)" "Hilbert U(ℋ) Screw Lines" "Schoenberg · Wiener · Stone"
+    ∷ realmBox 676.0 348.0 "#f43f5e" "VOL. V · LORENTZIAN (#24)" "Gödel Rotating Universe" "r > r_c ⇒ g_φφ < 0 (CTCs)"
+    ∷ "</svg>\n"
+    ∷ [] )
+
+-- ============================================================================
+-- Exported Master Asset Bundle: (filename × svgMarkup)
+-- ============================================================================
+
+allSvgFiles : List (String × String)
+allSvgFiles =
+    ("00-unification-map.svg"    , svg00-UnificationMap)
+  ∷ ("01-archimedean.svg"        , svg01-Archimedean)
+  ∷ ("02-fermat.svg"             , svg02-Fermat)
+  ∷ ("03-hyperbolic.svg"         , svg03-Hyperbolic)
+  ∷ ("04-lituus.svg"             , svg04-Lituus)
+  ∷ ("05-logarithmic.svg"        , svg05-Logarithmic)
+  ∷ ("06-golden-fibonacci.svg"   , svg06-Golden)
+  ∷ ("07-euler-clothoid.svg"     , svg07-Clothoid)
+  ∷ ("08-cotes.svg"              , svg08-Cotes)
+  ∷ ("09-theodorus.svg"          , svg09-Theodorus)
+  ∷ ("10-ulam-prime.svg"         , svg10-Ulam)
+  ∷ ("11-mobius-smith.svg"       , svg11-Smith)
+  ∷ ("12-circular-helix.svg"     , svg12-Helix)
+  ∷ ("13-lancret-helix.svg"      , svg13-Lancret)
+  ∷ ("14-spherical-loxodrome.svg", svg14-Loxodrome)
+  ∷ ("15-conical-spiral.svg"     , svg15-Conical)
+  ∷ ("16-toroidal-knot.svg"      , svg16-TorusKnot)
+  ∷ ("17-dna-double-helix.svg"   , svg17-DNA)
+  ∷ ("18-superhelix.svg"         , svg18-Superhelix)
+  ∷ ("19-lie-multifrequency.svg" , svg19-LieMulti)
+  ∷ ("20-hopf-fibration.svg"     , svg20-Hopf)
+  ∷ ("21-hilbert-schoenberg.svg" , svg21-Schoenberg)
+  ∷ ("22-brownian-helix.svg"     , svg22-Brownian)
+  ∷ ("23-quantum-unitary.svg"    , svg23-Quantum)
+  ∷ ("24-godel-ctc.svg"          , svg24-GodelCTC)
+  ∷ []

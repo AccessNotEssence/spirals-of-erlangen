@@ -1,0 +1,14 @@
+-- | Root verification module for the Arend 1.10 (HoTT) formalization of
+--   the Encyclopedia of Mathematical Spirals.
+--
+--   1. HoTTFoundation : Path groupoid, dependent transport, univalence via `iso`, symmetry groups
+--   2. UniversalCover : Universal covering helix R -> S^1, contractibility, deck shifts, pi_1(S^1) = Z
+--   3. TorusWinding   : (p, q)-toroidal spirals, exact bidegree recovery, pi_1(T^2) = Z x Z
+--   4. HopfSpiral     : Coherent S^1 H-space phase multiplication & Hopf fiber topological charge
+--   5. IsometricHelix : Erlangen-Lie 1-parameter orbits & von Neumann-Schoenberg screw lines
+
+\import HoTTFoundation
+\import UniversalCover
+\import TorusWinding
+\import HopfSpiral
+\import IsometricHelix

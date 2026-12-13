@@ -1,0 +1,28 @@
+name: "Arend 1.10 (HoTT Topology)"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-arend-hott:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Download Arend 1.10 CLI Verifier
+        run: |
+          curl -fsSL -o /tmp/Arend.jar https://github.com/JetBrains/Arend/releases/download/v1.10/Arend.jar
+
+      - name: Typecheck Arend 1.10 HoTT Spiral Topology
+        run: |
+          java -jar /tmp/Arend.jar --version || true
+          java -jar /tmp/Arend.jar arend

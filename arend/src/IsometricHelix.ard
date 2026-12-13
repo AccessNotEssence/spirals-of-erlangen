@@ -1,0 +1,58 @@
+-- | Abstract One-Parameter Group Flows and von Neumann-Schoenberg Isometric Helices.
+--   Historical lineage:
+--   * Felix Klein (1872, Erlangen Program) & Sophus Lie (1870s): spirals as 1-parameter orbits.
+--   * Andrey Kolmogorov (1940), John von Neumann & Isaac Jacob Schoenberg (1941):
+--     "Fourier Integrals and Metric Geometry", characterizing screw lines (helices) in
+--     Hilbert spaces by shift-invariant chord lengths ||f(t+h) - f(s+h)|| = ||f(t) - f(s)||.
+
+\import HoTTFoundation
+
+-- | A 1-parameter group action of a symmetry parameter group T on space X.
+\class OneParamFlow (T : SymGroup) (X : \Type)
+  | act : T.E -> X -> X
+  | act-ide (x : X) : act T.ide x = x
+  | act-mul (t s : T.E) (x : X) : act (t T.* s) x = act t (act s x)
+
+-- | Orbit curve gamma_{x0}(t) = act(t, x0) traced by seed point x0.
+\func flowOrbit (F : OneParamFlow) (x0 : F.X) (t : F.T.E) : F.X => F.act t x0
+
+-- | Theorem (Erlangen-Lie Orbit Evolution Law):
+--   Advancing parameter by t * s equals acting by symmetry t on the point at parameter s.
+\func flowOrbit_evolution (F : OneParamFlow) (x0 : F.X) (t s : F.T.E)
+  : flowOrbit F x0 (t F.T.* s) = F.act t (flowOrbit F x0 s) =>
+  F.act-mul t s x0
+
+\func flowOrbit_origin (F : OneParamFlow) (x0 : F.X)
+  : flowOrbit F x0 F.T.ide = x0 =>
+  F.act-ide x0
+
+-- | Reversibility of group orbits: acting by t^-1 undoes acting by t.
+\func flowAct_cancel (F : OneParamFlow) (t : F.T.E) (x : F.X)
+  : F.act (F.T.inverse t) (F.act t x) = x =>
+  inv (F.act-mul (F.T.inverse t) t x)
+  *> pmap (\lam e => F.act e x) (F.T.inverse-left t)
+  *> F.act-ide x
+
+-- | An isometric 1-parameter flow preserving a generalized chord / metric-interval function.
+--   Polymorphic over target R so it unifies positive-definite Hilbert spaces (Vol. IV)
+--   with indefinite Lorentzian Killing isometries in Godel spacetime (Vol. V).
+\class IsometricFlow \extends OneParamFlow
+  | R : \Type
+  | chord : X -> X -> R
+  | chord-isometry (h : T.E) (x y : X) : chord (act h x) (act h y) = chord x y
+
+-- | Definition of a Schoenberg Screw Line (Helix):
+--   left-translating both parameter arguments by h leaves the chord strictly invariant.
+\record SchoenbergScrewLine (T : SymGroup) (X R : \Type) (chord : X -> X -> R)
+  | curve : T.E -> X
+  | shift-invariant (h t s : T.E) : chord (curve (h T.* t)) (curve (h T.* s)) = chord (curve t) (curve s)
+
+-- | Theorem (von Neumann-Schoenberg Unification Principle):
+--   Every orbit of an IsometricFlow (Euclidean SE(n), infinite-dimensional unitary U(H),
+--   or Lorentzian Killing isometry) is automatically a Schoenberg screw line!
+\func orbitToScrewLine (F : IsometricFlow) (x0 : F.X) : SchoenbergScrewLine F.T F.X F.R F.chord \cowith
+  | curve t => flowOrbit F x0 t
+  | shift-invariant h t s =>
+      pmap (\lam u => F.chord u (F.act (h F.T.* s) x0)) (F.act-mul h t x0)
+      *> pmap (\lam v => F.chord (F.act h (F.act t x0)) v) (F.act-mul h s x0)
+      *> F.chord-isometry h (F.act t x0) (F.act s x0)

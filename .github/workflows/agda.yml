@@ -1,0 +1,39 @@
+name: "Agda 2.8 (--safe & SVG Engine)"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-agda-and-svgs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Agda 2.8.0 official release binary
+        run: |
+          curl -fsSL -o /tmp/agda.tar.xz https://github.com/agda/agda/releases/download/v2.8.0/Agda-v2.8.0-linux.tar.xz
+          mkdir -p /tmp/agda-dist "$HOME/.local/bin"
+          tar -xJf /tmp/agda.tar.xz -C /tmp/agda-dist
+          AGDA_BIN="$(find /tmp/agda-dist -type f -name agda | head -n 1)"
+          chmod +x "$AGDA_BIN"
+          AGDA_DIR="$(dirname "$AGDA_BIN")"
+          echo "$AGDA_DIR" >> "$GITHUB_PATH"
+
+      - name: Typecheck Vol. I-VI under --safe --without-K & compile JS SVG engine
+        working-directory: agda
+        run: |
+          agda --version
+          agda --js --js-cjs --compile-dir=_build src/MathSpirals.agda
+
+      - name: Execute Agda-compiled SVG engine & validate all 25 animated SVGs
+        run: |
+          node agda/emit-svgs.js
+          test "$(ls -1 assets/spirals/*.svg | wc -l)" -eq 25
