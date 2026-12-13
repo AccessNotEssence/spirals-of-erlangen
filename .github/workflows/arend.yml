@@ -23,6 +23,6 @@ jobs:
           curl -fsSL -o /tmp/Arend.jar https://github.com/JetBrains/Arend/releases/download/v1.10/Arend.jar
 
       - name: Typecheck Arend 1.10 HoTT Spiral Topology
+        working-directory: arend
         run: |
-          java -jar /tmp/Arend.jar --version || true
-          java -jar /tmp/Arend.jar arend
+          java -jar /tmp/Arend.jar arend.yaml

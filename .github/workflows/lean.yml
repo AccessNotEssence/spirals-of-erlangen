@@ -12,9 +12,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify Lean 4.8 + Mathlib Spiral & Relativity Theorems
-        uses: leanprover/lean-action@v1
+      - name: Install Elan & Lean 4.8.0 toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.8.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Mathlib precompiled oleans & packages
+        uses: actions/cache@v4
         with:
-          project-root: lean
-          run-tests: false
-          run-linter: false
+          path: |
+            ~/.cache/mathlib
+            lean/.lake
+          key: lean4-v4.8.0-mathlib-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+
+      - name: Fetch Mathlib cache & build Lean 4 formalization
+        working-directory: lean
+        run: |
+          lake --version
+          lake exe cache get
+          lake build

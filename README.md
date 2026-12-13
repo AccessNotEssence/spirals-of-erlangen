@@ -1,8 +1,8 @@
 <div align="center">
 
-# Encyclopedia of Mathematical Spirals
+# Spirals of Erlangen
 
-### *Classical Geometry, Homotopy Topology, Infinite-Dimensional Hilbert Helices & Gödel's Rotating Spacetime*
+### *A Formal Atlas of Mathematical Spirals: Classical Geometry, Homotopy Topology, Hilbert Helices & Gödel's Rotating Spacetime*
 
 [![Agda 2.8 (--safe & SVG Engine)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml)
 [![Arend 1.10 (HoTT Topology)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml)
@@ -556,11 +556,11 @@ agda --js --js-cjs --compile-dir=_build src/MathSpirals.agda
 node emit-svgs.js
 
 # 2. Arend 1.10: Verify Homotopy Type Theory spiral topology (< 1 second)
-cd ..
-java -jar Arend.jar arend
+cd ../arend
+java -jar Arend.jar arend.yaml
 
 # 3. Lean 4.8 + Mathlib: Fetch precompiled Mathlib cache & verify real-analysis / Gödel CTC theorems
-cd lean
+cd ../lean
 lake exe cache get
 lake build
 ```
