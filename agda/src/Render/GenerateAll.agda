@@ -583,16 +583,16 @@ private
   realmBox x y color vol title sub =
     concatStr
       ( "<rect x=\"" ++s fmtF x ++s "\" y=\"" ++s fmtF y ++s "\" width=\"248\" height=\"108\" rx=\"12\" fill=\"#0b1222\" stroke=\"" ++s color ++s "\" stroke-opacity=\"0.65\" stroke-width=\"1.4\"/>\n"
-      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 24.0) ++s "\" fill=\"" ++s color ++s "\" font-size=\"11\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape vol ++s "</text>\n"
-      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 46.0) ++s "\" fill=\"#f8fafc\" font-size=\"13.5\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape title ++s "</text>\n"
-      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 66.0) ++s "\" fill=\"#94a3b8\" font-size=\"10.8\" font-family=\"'Consolas', monospace\">" ++s xmlEscape sub ++s "</text>\n"
+      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 24.0) ++s "\" fill=\"" ++s color ++s "\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape vol ++s "</text>\n"
+      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 46.0) ++s "\" fill=\"#f8fafc\" font-size=\"13.2\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape title ++s "</text>\n"
+      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 68.0) ++s "\" fill=\"#94a3b8\" font-size=\"10.4\" font-family=\"'Consolas', monospace\">" ++s xmlEscape sub ++s "</text>\n"
       ∷ "<path d=\"" ++s miniGlyphPath (x +f 214.0) (y +f 74.0) 1.5 ++s "\" fill=\"none\" stroke=\"" ++s color ++s "\" stroke-width=\"1.6\" stroke-opacity=\"0.85\"/>\n"
       ∷ [] )
 
 svg00-UnificationMap : String
 svg00-UnificationMap =
   concatStr
-    ( "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 500\" width=\"960\" height=\"500\">\n"
+    ( "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 520\" width=\"960\" height=\"520\">\n"
     ∷ "<defs>\n"
     ∷ "  <radialGradient id=\"u-bg\" cx=\"50%\" cy=\"48%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#111c38\"/><stop offset=\"100%\" stop-color=\"#050811\"/></radialGradient>\n"
     ∷ "  <style>\n"
@@ -600,30 +600,33 @@ svg00-UnificationMap =
     ∷ "    @keyframes march { to { stroke-dashoffset: -280; } }\n"
     ∷ "  </style>\n"
     ∷ "</defs>\n"
-    ∷ "<rect width=\"960\" height=\"500\" rx=\"18\" fill=\"url(#u-bg)\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n"
+    ∷ "<rect width=\"960\" height=\"520\" rx=\"18\" fill=\"url(#u-bg)\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n"
     -- Header
-    ∷ "<text x=\"480\" y=\"38\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"19\" font-weight=\"700\" font-family=\"'Segoe UI', system-ui, sans-serif\">GRAND UNIFICATION OF MATHEMATICAL SPIRALS (VOL. I – VI)</text>\n"
-    ∷ "<text x=\"480\" y=\"59\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11.5\" font-family=\"'Consolas', monospace\">Erlangen Program (Klein 1872) × Lie 1-Parameter Orbits exp(tA)v × Universal Cover ℝ → S¹ × Bochner Harmonic Analysis</text>\n"
-    -- Central Unifying Spine
-    ∷ "<rect x=\"336\" y=\"192\" width=\"288\" height=\"118\" rx=\"16\" fill=\"#131c36\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
-    ∷ "<text x=\"480\" y=\"219\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1\" font-family=\"sans-serif\">VOL. VI · UNIFYING BACKBONE</text>\n"
-    ∷ "<text x=\"480\" y=\"244\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"15\" font-weight=\"700\" font-family=\"'Consolas', monospace\">γ(t) = exp(tA) · v₀ ,  p : ℝ → S¹</text>\n"
-    ∷ "<text x=\"480\" y=\"268\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"11\" font-family=\"sans-serif\">Arend: Ω(S¹)=ℤ, Ω(T²)=ℤ²  |  Agda &amp; Lean: Group Flows</text>\n"
-    ∷ "<text x=\"480\" y=\"290\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10.5\" font-family=\"'Consolas', monospace\">Horizon: GL₁ characters e^(iωt) &amp; Ulam L-functions</text>\n"
-    -- Animated Bridge Arcs
-    ∷ "<path class=\"bridge-flow\" d=\"M 284 138 C 330 138, 345 190, 370 192\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 676 138 C 630 138, 615 190, 590 192\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 284 120 C 480 68, 480 68, 676 120\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n"
-    ∷ "<text x=\"480\" y=\"96\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"11\" font-weight=\"600\" font-family=\"monospace\">Halley Stereographic Bridge (S² Loxodrome → 2D Log Spiral ↔ Möbius–Smith)</text>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 284 374 C 335 374, 355 315, 385 310\" fill=\"none\" stroke=\"#c084fc\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 676 374 C 625 374, 605 315, 575 310\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 480 310 L 480 348\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2\"/>\n"
-    -- Five Volume Realm Cards
-    ∷ realmBox 36.0  84.0  "#fbbf24" "VOL. I · PLANAR & COMPLEX (#01–11)" "2D Sim(2), Cesàro & Möbius" "Inversion r↔1/r · κ(s)=as^m"
-    ∷ realmBox 676.0 84.0  "#22d3ee" "VOL. II · 3D SPACE (#12–18)" "SE(3) Screws, S² & T² Knots" "Frenet κ,τ · Lancret · DNA"
-    ∷ realmBox 36.0  348.0 "#c084fc" "VOL. III · HIGHER-DIM (#19–20)" "SO(2k) Orbits & S³ Hopf" "Clifford Torus · S¹→S³→S²"
-    ∷ realmBox 356.0 348.0 "#34d399" "VOL. IV · INFINITE-DIM (#21–23)" "Hilbert U(ℋ) Screw Lines" "Schoenberg · Wiener · Stone"
-    ∷ realmBox 676.0 348.0 "#f43f5e" "VOL. V · LORENTZIAN (#24)" "Gödel Rotating Universe" "r > r_c ⇒ g_φφ < 0 (CTCs)"
+    ∷ "<text x=\"480\" y=\"36\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"19\" font-weight=\"700\" font-family=\"'Segoe UI', system-ui, sans-serif\">GRAND UNIFICATION OF MATHEMATICAL SPIRALS (VOL. I – VI)</text>\n"
+    ∷ "<text x=\"480\" y=\"57\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11.5\" font-family=\"'Consolas', monospace\">Erlangen Program (Klein 1872) × Lie 1-Parameter Orbits exp(tA)v × Universal Cover ℝ → S¹ × Bochner Harmonic Analysis</text>\n"
+    -- Animated Bridge Arcs (drawn behind cards & bridge pill so nothing clips text)
+    ∷ "<path class=\"bridge-flow\" d=\"M 284 162 C 326 162, 344 206, 370 212\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 676 162 C 634 162, 616 206, 590 212\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 284 136 C 390 136, 570 136, 676 136\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 284 398 C 335 398, 355 336, 385 330\" fill=\"none\" stroke=\"#c084fc\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 676 398 C 625 398, 605 336, 575 330\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 480 330 L 480 376\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2\"/>\n"
+    -- Five Volume Realm Cards (left x=36..284, center gap=392px, right x=676..924)
+    ∷ realmBox 36.0  102.0 "#fbbf24" "VOL. I · PLANAR & COMPLEX (#01–11)" "2D Sim(2), Cesàro & Möbius" "Inversion r↔1/r · κ(s)=as^m"
+    ∷ realmBox 676.0 102.0 "#22d3ee" "VOL. II · 3D SPACE (#12–18)" "SE(3) Screws, S² & T² Knots" "Frenet κ,τ · Lancret · DNA"
+    ∷ realmBox 36.0  376.0 "#c084fc" "VOL. III · HIGHER-DIM (#19–20)" "SO(2k) Orbits & S³ Hopf" "Clifford Torus · S¹→S³→S²"
+    ∷ realmBox 356.0 376.0 "#34d399" "VOL. IV · INFINITE-DIM (#21–23)" "Hilbert U(ℋ) Screw Lines" "Schoenberg · Wiener · Stone"
+    ∷ realmBox 676.0 376.0 "#f43f5e" "VOL. V · LORENTZIAN (#24)" "Gödel Rotating Universe" "r > r_c ⇒ g_φφ < 0 (CTCs)"
+    -- Halley Stereographic Bridge Pill (x=316..644, width=328px inside 392px gap x=284..676!)
+    ∷ "<rect x=\"316\" y=\"82\" width=\"328\" height=\"42\" rx=\"10\" fill=\"#091326\" stroke=\"#38bdf8\" stroke-opacity=\"0.55\" stroke-width=\"1.2\"/>\n"
+    ∷ "<text x=\"480\" y=\"99\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Halley Stereographic &amp; Conformal Bridge (1696)</text>\n"
+    ∷ "<text x=\"480\" y=\"115\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"10.2\" font-family=\"'Consolas', monospace\">S² Loxodrome → 2D Log Spiral ↔ Möbius–Smith</text>\n"
+    -- Central Unifying Spine (x=314..646, width=332px for generous text margin)
+    ∷ "<rect x=\"314\" y=\"212\" width=\"332\" height=\"118\" rx=\"16\" fill=\"#131c36\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
+    ∷ "<text x=\"480\" y=\"239\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"1\" font-family=\"sans-serif\">VOL. VI · UNIFYING BACKBONE</text>\n"
+    ∷ "<text x=\"480\" y=\"264\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"15\" font-weight=\"700\" font-family=\"'Consolas', monospace\">γ(t) = exp(tA) · v₀ ,  p : ℝ → S¹</text>\n"
+    ∷ "<text x=\"480\" y=\"288\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"11\" font-family=\"sans-serif\">Arend: Ω(S¹)=ℤ, Ω(T²)=ℤ²  |  Agda &amp; Lean: Group Flows</text>\n"
+    ∷ "<text x=\"480\" y=\"310\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10.3\" font-family=\"'Consolas', monospace\">Horizon: GL₁ characters e^(iωt) &amp; Ulam L-functions</text>\n"
     ∷ "</svg>\n"
     ∷ [] )
 
