@@ -27,13 +27,13 @@ jobs:
           AGDA_DIR="$(dirname "$AGDA_BIN")"
           echo "$AGDA_DIR" >> "$GITHUB_PATH"
 
-      - name: Typecheck Vol. I-VI under --safe --without-K & compile JS SVG engine
+      - name: Typecheck Vol. I-VII under --safe --without-K & compile JS SVG engine
         working-directory: agda
         run: |
           agda --version
           agda --js --js-cjs --compile-dir=_build src/MathSpirals.agda
 
-      - name: Execute Agda-compiled SVG engine & validate all 25 animated SVGs
+      - name: Execute Agda-compiled SVG engine & validate all 31 animated SVGs
         run: |
           node agda/emit-svgs.js
-          test "$(ls -1 assets/spirals/*.svg | wc -l)" -eq 25
+          test "$(ls -1 assets/spirals/*.svg | wc -l)" -eq 31

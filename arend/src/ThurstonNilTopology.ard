@@ -1,0 +1,264 @@
+-- | Theorem Set VI: Poincare-Thurston Topological Boundary & Non-Abelian Nil Helices.
+--   Historical lineage:
+--   * Henri Poincare (1895 / 1904, Analysis Situs & fundamental group classification)
+--   * Werner Heisenberg & Hermann Weyl (1927, nilpotent matrix & canonical commutation group)
+--   * William P. Thurston (1982, Bull. AMS, "Three-Dimensional Manifolds, Kleinian Groups
+--     and Hyperbolic Geometry": the Eight Model Geometries E^3, S^3, H^3, S^2 x R, H^2 x R,
+--     UniversalCover(SL_2 R), Nil, Sol).
+--
+--   Topological Trichotomy of 3D Spiral Worlds formalized in Homotopy Type Theory:
+--   1. Universal Covering Helix E -> S^1 & 3-Sphere S^3 = Susp(S^2):
+--      Simply connected (every loop in E contracts to idp; S^3 meridian loops collapse),
+--      whereas S^1 has non-trivial winding generator ploop != idp.
+--   2. Euclidean / Toroidal Product Geometry T^2 ~ S^1 x S^1:
+--      Abelian fundamental group Z x Z where horizontal generators commute.
+--   3. Thurston's Heisenberg Nil Geometry:
+--      Twisted non-abelian spiral group law (x1, y1, z1) * (x2, y2, z2) = (x1+x2, y1+y2, z1+z2+x1*y2)
+--      forming a valid `SymGroup` whose horizontal commutator [X, Y] = Z != ide climbs
+--      vertically along the central helical fiber!
+
+\import HoTTFoundation
+\import UniversalCover
+\import TorusWinding
+\import HopfSpiral
+\import IsometricHelix
+
+-- ============================================================================
+-- 1. Empty & Unit Types for Constructive Non-Triviality / Non-Commutativity
+-- ============================================================================
+
+\data Empty
+
+\data Unit | unit
+
+\func isZeroInt (n : Int) : \Type
+  | pos 0 => Unit
+  | pos (suc _) => Empty
+  | neg (suc _) => Empty
+
+\func pos1_neq_pos0 (p : pos 1 = pos 0) : Empty =>
+  transport isZeroInt (inv p) unit
+
+-- ============================================================================
+-- 2. Simply Connected Universal Covering Helix vs. Non-Trivial Circle Base S^1
+-- ============================================================================
+
+-- | General HoTT Theorem: In any contractible space (c, h), every based loop l : c = c is trivial.
+\func contrLoopTrivial {E : \Type} (c : E) (h : \Pi (x : E) -> c = x) (l : c = c) : l = idp =>
+  inv (contrPath c h l) *> inv_*> (h c)
+  \where {
+    \func contrPath {E : \Type} (c : E) (h : \Pi (x : E) -> c = x) {x : E} (p : c = x)
+      : inv (h c) *> h x = p \elim p
+      | idp => inv_*> (h c)
+  }
+
+-- | Theorem VI.A (Simply Connectedness of the Universal Covering Helix E -> S^1):
+--   Unrolling S^1 into the infinite covering helix eliminates every non-trivial loop: Omega(E) = 1.
+\func universalHelix_simplyConnected (l : helixOrigin = helixOrigin) : l = idp =>
+  contrLoopTrivial helixOrigin universalHelixContr l
+
+-- | Contrast: On the base circle S^1 itself, the fundamental loop `ploop` is strictly non-trivial!
+\func circle_ploop_nontrivial (p : ploop = idp) : Empty =>
+  pos1_neq_pos0 (pmap (encode base1) p)
+
+-- ============================================================================
+-- 3. Higher Inductive 3-Sphere S^3 = Susp(Susp(S^1)) & Meridian Loop Collapse
+-- ============================================================================
+
+\data Sphere3
+  | north3
+  | south3
+  | merid3 SuspS1 I \with {
+    | _, left => north3
+    | _, right => south3
+  }
+
+\func s3MeridPath (x : SuspS1) : north3 = south3 => path (merid3 x)
+
+-- | Canonical family of loops at north3 parameterized by the equatorial 2-sphere Susp(S^1).
+\func s3MeridLoop (x : SuspS1) : north3 = north3 =>
+  s3MeridPath x *> inv (s3MeridPath northPole)
+
+\func s3MeridLoop_north : s3MeridLoop northPole = idp =>
+  *>_inv (s3MeridPath northPole)
+
+-- | Theorem VI.B (Simply Connected S^3 Meridian Contraction):
+--   Because S^2 = Susp(S^1) is connected by meridians from northPole to southPole,
+--   even the antipodal southPole loop on S^3 contracts continuously to the trivial loop `idp`!
+\func s3MeridLoop_south_trivial : s3MeridLoop southPole = idp =>
+  pmap s3MeridLoop (inv (path (meridian base1))) *> s3MeridLoop_north
+
+-- ============================================================================
+-- 4. Abelian Commutativity of Toroidal Loops on S^1 x S^1
+-- ============================================================================
+
+\func prodMeridianLoop : (base1, base1) = {\Sigma Sphere1 Sphere1} (base1, base1) =>
+  path (\lam i => (loop i, base1))
+
+\func prodLongitudeLoop : (base1, base1) = {\Sigma Sphere1 Sphere1} (base1, base1) =>
+  path (\lam i => (base1, loop i))
+
+-- | Theorem VI.C (Abelian Fundamental Group of the Product Torus T^2 ~ S^1 x S^1):
+--   Horizontal meridian and longitude spiral generators commute up to homotopy.
+\func productTorus_loops_commute
+  : prodMeridianLoop *> prodLongitudeLoop = prodLongitudeLoop *> prodMeridianLoop =>
+  productTorus_square_commute
+  \where {
+    \func pairPath {x1 x2 y1 y2 : Sphere1} (p : x1 = x2) (q : y1 = y2)
+      : (x1, y1) = {\Sigma Sphere1 Sphere1} (x2, y2) =>
+      pmap2 (\lam x y => (x, y)) p q
+
+    \func pairPath_comp {x1 x2 x3 y1 y2 y3 : Sphere1}
+      (p1 : x1 = x2) (p2 : x2 = x3) (q1 : y1 = y2) (q2 : y2 = y3)
+      : pairPath p1 q1 *> pairPath p2 q2 = pairPath (p1 *> p2) (q1 *> q2) \elim p2, q2
+      | idp, idp => idp
+
+    \func productTorus_square_commute
+      : pairPath ploop idp *> pairPath idp ploop = pairPath idp ploop *> pairPath ploop idp =>
+      pairPath_comp ploop idp idp ploop
+      *> pmap2 pairPath (*>_idp ploop *> inv (idp_*> ploop)) (idp_*> ploop *> inv (*>_idp ploop))
+      *> inv (pairPath_comp idp ploop ploop idp)
+  }
+
+-- ============================================================================
+-- 5. Thurston's Heisenberg Nil Geometry Group over Any Commutative Ring
+-- ============================================================================
+
+\class CommRingHoTT (R : \Type)
+  | zro : R
+  | one : R
+  | \infixl 6 +r : R -> R -> R
+  | \infixl 7 *r : R -> R -> R
+  | negR : R -> R
+  | +-assoc (x y z : R) : (x +r y) +r z = x +r (y +r z)
+  | +-comm (x y : R) : x +r y = y +r x
+  | +-zro-left (x : R) : zro +r x = x
+  | +-zro-right (x : R) : x +r zro = x
+  | +-inv-left (x : R) : negR x +r x = zro
+  | +-inv-right (x : R) : x +r negR x = zro
+  | *-zro-left (x : R) : zro *r x = zro
+  | *-zro-right (x : R) : x *r zro = zro
+  | *-distrib-left (x y z : R) : x *r (y +r z) = (x *r y) +r (x *r z)
+  | *-distrib-right (x y z : R) : (x +r y) *r z = (x *r z) +r (y *r z)
+  | neg-mul-left (x y : R) : negR x *r y = negR (x *r y)
+  | neg-mul-right (x y : R) : x *r negR y = negR (x *r y)
+
+\func NilSpace (A : CommRingHoTT) => \Sigma A.R (\Sigma A.R A.R)
+
+\func mkNilPt {A : CommRingHoTT} (x y z : A.R) : NilSpace A => (x, (y, z))
+
+\func nilOrigin (A : CommRingHoTT) : NilSpace A => mkNilPt A.zro A.zro A.zro
+
+-- | Twisted Heisenberg Nil spiral multiplication:
+--   (x1, y1, z1) * (x2, y2, z2) = (x1 + x2, y1 + y2, (z1 + z2) + x1 * y2)
+\func nilProduct {A : CommRingHoTT} (p q : NilSpace A) : NilSpace A =>
+  mkNilPt (p.1 A.+r q.1) (p.2.1 A.+r q.2.1) ((p.2.2 A.+r q.2.2) A.+r (p.1 A.*r q.2.1))
+
+-- | Twisted Heisenberg Nil inverse: (-x, -y, -z + x * y)
+\func nilInverse {A : CommRingHoTT} (p : NilSpace A) : NilSpace A =>
+  mkNilPt (A.negR p.1) (A.negR p.2.1) (A.negR p.2.2 A.+r (p.1 A.*r p.2.1))
+
+\func nilEq {A : CommRingHoTT} {p q : NilSpace A}
+  (ex : p.1 = q.1) (ey : p.2.1 = q.2.1) (ez : p.2.2 = q.2.2) : p = q =>
+  path (\lam i => (ex @ i, (ey @ i, ez @ i)))
+
+-- | Theorem VI.D (Heisenberg Nil Geometry Forms a Full Non-Abelian `SymGroup`):
+\func NilSymGroup (A : CommRingHoTT) : SymGroup (NilSpace A) \cowith
+  | ide => nilOrigin A
+  | * => nilProduct
+  | inverse => nilInverse
+  | ide-left p =>
+      nilEq (A.+-zro-left p.1) (A.+-zro-left p.2.1)
+        (pmap2 (A.+r) (A.+-zro-left p.2.2) (A.*-zro-left p.2.1) *> A.+-zro-right p.2.2)
+  | ide-right p =>
+      nilEq (A.+-zro-right p.1) (A.+-zro-right p.2.1)
+        (pmap2 (A.+r) (A.+-zro-right p.2.2) (A.*-zro-right p.1) *> A.+-zro-right p.2.2)
+  | *-assoc a b c =>
+      \let | P => a.1 A.*r b.2.1
+           | Q => a.1 A.*r c.2.1
+           | T => b.1 A.*r c.2.1
+           | z1 => a.2.2
+           | z2 => b.2.2
+           | z3 => c.2.2
+           | stepL1 : ((z1 A.+r z2) A.+r P) A.+r z3 = ((z1 A.+r z2) A.+r z3) A.+r P =>
+               A.+-assoc (z1 A.+r z2) P z3
+               *> pmap ((z1 A.+r z2) A.+r) (A.+-comm P z3)
+               *> inv (A.+-assoc (z1 A.+r z2) z3 P)
+           | stepPQT : P A.+r (Q A.+r T) = T A.+r (P A.+r Q) =>
+               pmap (P A.+r) (A.+-comm Q T)
+               *> inv (A.+-assoc P T Q)
+               *> pmap (\lam w => w A.+r Q) (A.+-comm P T)
+               *> A.+-assoc T P Q
+           | zEq : (((z1 A.+r z2) A.+r P) A.+r z3) A.+r ((a.1 A.+r b.1) A.*r c.2.1)
+                 = (z1 A.+r ((z2 A.+r z3) A.+r T)) A.+r (a.1 A.*r (b.2.1 A.+r c.2.1)) =>
+               pmap2 (A.+r) stepL1 (A.*-distrib-right a.1 b.1 c.2.1)
+               *> A.+-assoc ((z1 A.+r z2) A.+r z3) P (Q A.+r T)
+               *> pmap2 (A.+r) (A.+-assoc z1 z2 z3) stepPQT
+               *> inv (A.+-assoc (z1 A.+r (z2 A.+r z3)) T (P A.+r Q))
+               *> pmap2 (A.+r) (A.+-assoc z1 (z2 A.+r z3) T) (inv (A.*-distrib-left a.1 b.2.1 c.2.1))
+      \in nilEq (A.+-assoc a.1 b.1 c.1) (A.+-assoc a.2.1 b.2.1 c.2.1) zEq
+  | inverse-left p =>
+      \let | xy => p.1 A.*r p.2.1
+           | zCancel : (A.negR p.2.2 A.+r xy) A.+r p.2.2 = xy =>
+               A.+-assoc (A.negR p.2.2) xy p.2.2
+               *> pmap (A.negR p.2.2 A.+r) (A.+-comm xy p.2.2)
+               *> inv (A.+-assoc (A.negR p.2.2) p.2.2 xy)
+               *> pmap (\lam w => w A.+r xy) (A.+-inv-left p.2.2)
+               *> A.+-zro-left xy
+      \in nilEq (A.+-inv-left p.1) (A.+-inv-left p.2.1)
+            (pmap2 (A.+r) zCancel (A.neg-mul-left p.1 p.2.1) *> A.+-inv-right xy)
+  | inverse-right p =>
+      \let | xy => p.1 A.*r p.2.1
+           | zCancel : p.2.2 A.+r (A.negR p.2.2 A.+r xy) = xy =>
+               inv (A.+-assoc p.2.2 (A.negR p.2.2) xy)
+               *> pmap (\lam w => w A.+r xy) (A.+-inv-right p.2.2)
+               *> A.+-zro-left xy
+      \in nilEq (A.+-inv-right p.1) (A.+-inv-right p.2.1)
+            (pmap2 (A.+r) zCancel (A.neg-mul-right p.1 p.2.1) *> A.+-inv-right xy)
+
+-- | Left-translation action of NilSymGroup on itself as a homogeneous 3-manifold flow!
+\func NilLeftAction (A : CommRingHoTT) : OneParamFlow (NilSymGroup A) (NilSpace A) \cowith
+  | act g x => nilProduct g x
+  | act-ide x => SymGroup.ide-left {NilSymGroup A} x
+  | act-mul g h x => SymGroup.*-assoc {NilSymGroup A} g h x
+
+-- | Horizontal steps X(u) = (u, 0, 0) and Y(v) = (0, v, 0) exhibit central helical skew u * v:
+\func nilGenX {A : CommRingHoTT} (u : A.R) : NilSpace A => mkNilPt u A.zro A.zro
+
+\func nilGenY {A : CommRingHoTT} (v : A.R) : NilSpace A => mkNilPt A.zro v A.zro
+
+\func nilHorizontalXY {A : CommRingHoTT} (u v : A.R)
+  : nilProduct (nilGenX u) (nilGenY v) = mkNilPt u v (u A.*r v) =>
+  nilEq (A.+-zro-right u) (A.+-zro-left v)
+    (pmap (\lam w => w A.+r (u A.*r v)) (A.+-zro-left A.zro) *> A.+-zro-left (u A.*r v))
+
+\func nilHorizontalYX {A : CommRingHoTT} (u v : A.R)
+  : nilProduct (nilGenY v) (nilGenX u) = mkNilPt u v A.zro =>
+  nilEq (A.+-zro-left u) (A.+-zro-right v)
+    (pmap2 (A.+r) (A.+-zro-left A.zro) (A.*-zro-left A.zro) *> A.+-zro-left A.zro)
+
+-- ============================================================================
+-- 6. Concrete Discrete Heisenberg Witness Heis_3(Nat/Int) & Strict Non-Commutativity
+-- ============================================================================
+
+\func DiscreteHeisPt => \Sigma Nat (\Sigma Nat Nat)
+
+\func discreteHeisMul (p q : DiscreteHeisPt) : DiscreteHeisPt =>
+  (p.1 Nat.+ q.1, (p.2.1 Nat.+ q.2.1, (p.2.2 Nat.+ q.2.2) Nat.+ (p.1 Nat.* q.2.1)))
+
+\func heisStepX : DiscreteHeisPt => (1, (0, 0))
+
+\func heisStepY : DiscreteHeisPt => (0, (1, 0))
+
+-- | Computational witness: X * Y = (1, 1, 1) climbs +1 up the helical z-fiber,
+--   whereas Y * X = (1, 1, 0) stays at height 0!
+\func heisXY_climbs_fiber : discreteHeisMul heisStepX heisStepY = (1, (1, 1)) => idp
+
+\func heisYX_flat_fiber : discreteHeisMul heisStepY heisStepX = (1, (1, 0)) => idp
+
+-- | Theorem VI.E (Strict Non-Commutativity of Discrete Heisenberg Nil Deck Transformations):
+--   Unlike pi_1(T^2) = Z x Z (`productTorus_loops_commute`), the Nil lattice generators
+--   X and Y strictly fail to commute: X * Y = Y * X -> Empty!
+\func discreteHeis_nonAbelian (eq : discreteHeisMul heisStepX heisStepY = discreteHeisMul heisStepY heisStepX)
+  : Empty =>
+  pos1_neq_pos0 (pmap (\lam t => pos t.2.2) eq)

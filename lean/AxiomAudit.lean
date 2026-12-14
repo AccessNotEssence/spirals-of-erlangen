@@ -1,0 +1,24 @@
+/- Axiom audit: every key theorem must depend only on `propext`, `Classical.choice`, `Quot.sound`. -/
+import MathSpirals
+
+open MathSpirals
+
+#print axioms Vol7BeyondErlangen.riemannZeta_differentiableAt_criticalLine
+#print axioms Vol7BeyondErlangen.completedRiemannZeta_criticalLine_symm
+#print axioms Vol7BeyondErlangen.dirichlet_criticalLine_step_modulus
+#print axioms Vol7BeyondErlangen.riemannZeta_criticalLine_zero_iff_eta_zero
+#print axioms Vol7BeyondErlangen.curlicueSum_periodic_two
+#print axioms Vol7BeyondErlangen.curlicueStep_shift_one
+#print axioms Vol7BeyondErlangen.curlicue_golden_renormalization_fixed_point
+#print axioms Vol7BeyondErlangen.sacksPoint_perfect_square
+#print axioms Vol7BeyondErlangen.stuartLandauRadius_hasDerivAt
+#print axioms Vol7BeyondErlangen.stuartLandauRadius_tendsto_limit_cycle
+#print axioms Vol7BeyondErlangen.kerr_ergosphere_gtt_pos
+#print axioms Vol7BeyondErlangen.abcFlow_curl_eq_self
+#print axioms Vol7BeyondErlangen.abcFlow_steady_euler_and_helicity
+#print axioms Vol6Unification.noether_rotational_angular_momentum_conserved
+#print axioms Vol6Unification.noether_helical_screw_momentum_conserved
+#print axioms Vol6Unification.noether_circularHelix_helical_momentum
+#print axioms Vol6Unification.nilHeisenberg_commutator_pitch
+#print axioms Vol6Unification.nilHeisenberg_non_abelian
+#print axioms Vol5GodelCTC.godel_ctc_timelike_iff

@@ -2,7 +2,7 @@
 
 # Spirals of Erlangen
 
-### *A Formal Atlas of Mathematical Spirals: Classical Geometry, Homotopy Topology, Hilbert Helices & Gödel's Rotating Spacetime*
+### *A Formal Atlas of Mathematical Spirals: From Classical Geometry & Erlangen Group Orbits to Riemann's Critical Line, Kerr Black Holes & Beltrami Helical Flows*
 
 [![Agda 2.8 (--safe & SVG Engine)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml)
 [![Arend 1.10 (HoTT Topology)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml)
@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="assets/spirals/00-unification-map.svg" width="920" alt="Grand Unification of Mathematical Spirals (Vol. I – VI)"/>
+<img src="assets/spirals/00-unification-map.svg" width="940" alt="Grand Unification of Mathematical Spirals (Vol. I – VII)"/>
 
 </div>
 
@@ -18,13 +18,13 @@
 
 ## Architecture: Code Is Proof, Proof Is Animation (*Single Source of Truth*)
 
-This repository is a zero-frontend, self-contained **museum of 24 canonical mathematical spirals and 4 unifying duality theorems**, formalized simultaneously across three complementary proof assistants:
+This repository is a zero-frontend, self-contained **museum of 30 canonical mathematical spirals and 6 unifying symmetry & topology theorems**, formalized simultaneously across three complementary proof assistants with **100% zero `sorry`, zero `postulate`, and zero custom axioms**:
 
 | Proof Assistant | Mathematical Role | Verified Scope in This Repository |
 | :--- | :--- | :--- |
-| **[Agda 2.8](agda/src/MathSpirals.agda)** (`--safe --without-K`) | **Constructive Algebra & Dynamic SVG Engine** | Typed algebraic invariants across Volumes I–VI (zero postulates) **plus** the pure functional SVG renderer ([`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)) compiled via `agda --js` to emit all **25 animated SVG exhibits** directly from the formal catalog. |
-| **[Arend 1.10](arend/src/MathSpirals.ard)** (HoTT) | **Homotopy & Covering-Space Topology** | First-principles Higher Inductive Types for $S^1$, $T^2$, and $\Sigma S^1$: contractibility of the **Universal Covering Helix** $E \to S^1$, winding isomorphism $\Omega(S^1) = \mathbb{Z}$, $(p,q)$-torus knot bidegree $\Omega(T^2) = \mathbb{Z} \times \mathbb{Z}$, $S^1$ H-space Hopf clutching, and isometric screw lines. |
-| **[Lean 4.8 + Mathlib](lean/MathSpirals.lean)** (`v4.8.0`) | **Classical Real Analysis, Hilbert Spaces & General Relativity** | Real derivatives (`HasDerivAt`), complex conformal Smith Chart half-plane equivalence, Lancret's theorem via Frenet differentiation, arbitrary-dimensional `InnerProductSpace` Schoenberg & Wiener helices, Halley's stereographic theorem, and Kurt Gödel's exact critical radius $r_c = \frac{2}{\omega}\ln(1+\sqrt{2})$ for **Closed Timelike Curves (CTCs)**. |
+| **[Agda 2.8](agda/src/MathSpirals.agda)** (`--safe --without-K`) | **Constructive Algebra & Dynamic SVG Engine** | Typed algebraic invariants across Volumes I–VII (zero postulates), Noether helical momentum, Heisenberg $\mathrm{Nil}$ holonomy, **plus** the pure functional SVG renderer ([`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)) compiled via `agda --js` to emit all **31 animated SVG exhibits** (including Euler-accelerated $\zeta(\frac{1}{2}+it)$ and 3D RK4 Beltrami streamlines). |
+| **[Arend 1.10](arend/src/MathSpirals.ard)** (HoTT) | **Homotopy, Covering-Space & Thurston 3-Manifold Topology** | First-principles Higher Inductive Types for $S^1$, $T^2$, $S^2 = \Sigma S^1$, and $S^3 = \Sigma S^2$: contractibility & simple connectivity of the **Universal Covering Helix** $E \to S^1$, $\Omega(S^1) = \mathbb{Z}$, $\Omega(T^2) = \mathbb{Z} \times \mathbb{Z}$, $S^3$ meridian contraction, and **Thurston's Heisenberg $\mathrm{Nil}$ non-abelian spiral group** ([`ThurstonNilTopology.ard`](arend/src/ThurstonNilTopology.ard)). |
+| **[Lean 4.8 + Mathlib](lean/MathSpirals.lean)** (`v4.8.0`) | **Classical Real/Complex Analysis, Number Theory, Dynamics & General Relativity** | Real & partial derivatives (`HasDerivAt`), Mathlib `riemannZeta` critical-line reflection & $\eta$-series zero equivalence, Berry–Goldberg Curlicue $SL(2,\mathbb{Z})$ periodicity, Sacks prime spiral square alignment, Stuart–Landau limit-cycle ODE & `Tendsto` convergence, Gödel CTCs, **Roy Kerr's rotating black hole ergosphere** ($r_+ < r < r_E(\theta) \implies g_{tt} > 0$), Beltrami ABC eigenflows ($\nabla\cdot\mathbf{u}=0, \nabla\times\mathbf{u}=\mathbf{u}$), and **Emmy Noether's helical conservation theorem** ($J_z + hP_z$). |
 
 ---
 
@@ -45,8 +45,12 @@ This repository is a zero-frontend, self-contained **museum of 24 canonical math
   - [Theorem Set II · Halley–Möbius–Smith Stereographic & Conformal Bridge](#theorem-set-ii--halleymöbiussmith-stereographic--conformal-bridge)
   - [Theorem Set III · Ernesto Cesàro's Intrinsic Curvature Spectrum](#theorem-set-iii--ernesto-cesàros-intrinsic-curvature-spectrum)
   - [Theorem Set IV · Poincaré–Klein–Lie–Schoenberg Universal Covering & Group-Orbit Unification](#theorem-set-iv--poincarékleinlieschoenberg-universal-covering--group-orbit-unification)
+  - [Theorem Set V · Emmy Noether's Symmetry–Conservation Theorem (Rotational & Helical Momentum)](#theorem-set-v--emmy-noethers-symmetryconservation-theorem-rotational--helical-momentum)
+  - [Theorem Set VI · Poincaré–Thurston Topological Boundary & Heisenberg $\mathrm{Nil}$ Helices](#theorem-set-vi--poincaréthurston-topological-boundary--heisenberg-nil-helices)
   - [Epilogue · From the Erlangen Program Toward the Langlands Horizon](#epilogue--from-the-erlangen-program-toward-the-langlands-horizon)
-- **[Reproducing Formal Verification & Regenerating SVGs Locally](#reproducing-formal-verification--regenerating-svgs-locally)**
+- **[Volume VII · Beyond Erlangen: Zeta Zeros, Gauss Fractals, Limit Cycles, Black Holes & Fluid Helices (Exhibits #25 – #30)](#volume-vii--beyond-erlangen)**
+  - [25 · Riemann $\zeta$ Critical-Line Spiral & Dirichlet Partial Sums](#25--riemann-ζ-critical-line-spiral--dirichlet-partial-sums) · [26 · Curlicue Fractal (Incomplete Gauss-Sum Spiral)](#26--curlicue-fractal-incomplete-gauss-sum-spiral) · [27 · Sacks Prime Spiral](#27--sacks-prime-spiral) · [28 · Poincaré–Bendixson Limit-Cycle Spiral](#28--poincarébendixson-limit-cycle-spiral) · [29 · Kerr Rotating Black Hole Ergosphere & Frame-Dragging](#29--kerr-rotating-black-hole-ergosphere--frame-dragging) · [30 · Beltrami Helical Flow (ABC Chaotic Streamlines)](#30--beltrami-helical-flow-abc-chaotic-streamlines)
+- **[Reproducing Formal Verification, Axiom Audit & Regenerating SVGs Locally](#reproducing-formal-verification-axiom-audit--regenerating-svgs-locally)**
 
 ---
 
@@ -437,9 +441,9 @@ $$g_{\phi\phi}(\omega, r) < 0 \quad \Longleftrightarrow \quad \sinh\!\left(\frac
 
 ## Volume VI · Grand Unification & Dualities
 
-*Theoretical Axis: **Felix Klein's Erlangen Program (1872)** $\times$ **Sophus Lie's One-Parameter Subgroups (1870s)** $\times$ **Abelian Harmonic Analysis (Bochner 1933 / von Neumann–Schoenberg 1941)***
+*Theoretical Axis: **Felix Klein's Erlangen Program (1872)** $\times$ **Emmy Noether's Variational Symmetries (1918)** $\times$ **William Thurston's 3-Manifold Geometries (1982)** $\times$ **Abelian Harmonic Analysis (von Neumann–Schoenberg 1941)***
 
-Seemingly disparate spirals across dimensions—from ancient Greek geometry and sixteenth-century navigation to microwave engineering, Brownian noise, and relativistic time loops—are secretly **avatars of a single mathematical architecture** connected by four machine-verified bridges:
+Seemingly disparate spirals across dimensions—from ancient Greek geometry and sixteenth-century navigation to microwave engineering, Brownian noise, and relativistic time loops—are secretly **avatars of a single mathematical architecture** connected by six machine-verified bridges:
 
 ### Theorem Set I · Steiner–Magnus–Bellavitis Circle Inversion Duality
 *Jakob Steiner (1824), Ludwig Immanuel Magnus (1831), Giusto Bellavitis (1836) & Jacob Bernoulli (1692)*
@@ -492,26 +496,156 @@ At the highest level of abstraction, every spiral with homogeneous symmetry rest
 
 ---
 
+### Theorem Set V · Emmy Noether's Symmetry–Conservation Theorem (Rotational & Helical Momentum)
+*Amalie Emmy Noether (July 23, 1918, Göttinger Nachrichten, "Invariante Variationsprobleme")*
+
+Felix Klein and David Hilbert invited **Emmy Noether** to Göttingen in 1915 to resolve the energy-conservation crisis of General Relativity. Her resulting 1918 First Theorem revealed that every continuous one-parameter Lie symmetry of a variational Lagrangian yields an exact conserved current:
+
+1. **Planar $SO(2)$ Rotational Symmetry $\Longrightarrow$ Angular Momentum Conservation:** Whenever the force field has vanishing azimuthal generator pairing $x F_y - y F_x = 0$ (such as any central potential $V(x^2 + y^2)$), axial angular momentum $J_z = m(x\dot{y} - y\dot{x})$ satisfies $\frac{dJ_z}{dt} = 0$.
+2. **3D $SE(3)$ Helical Screw Symmetry $\Longrightarrow$ Helical Momentum Conservation:** In a 3D screw-symmetric system—such as a helical waveguide, cholesteric liquid crystal, or DNA electrostatic groove potential $V(r, \phi - z/h)$ invariant under $(\phi \mapsto \phi + \varepsilon,\, z \mapsto z + h\varepsilon)$—**neither** angular momentum $J_z$ **nor** axial linear momentum $P_z = m\dot{z}$ is conserved individually. Yet virtual work along the helical Killing vector $\xi_h = \partial_\phi + h\partial_z = (-y, x, h)$ vanishes, locking the **Noether Helical Momentum** $\mathcal{K}_h$ into an exact constant of motion:
+
+$$(x F_y - y F_x) + h F_z = 0 \quad \Longrightarrow \quad \frac{d}{dt}\bigl(J_z(t) + h\,P_z(t)\bigr) = 0, \qquad \mathcal{K}_h\bigl|_{\gamma_{\text{helix}}(t)} = m(R^2 + h^2)$$
+
+- **Verified in:** [`Vol6Unification.lean`](lean/MathSpirals/Vol6Unification.lean) (`noether_rotational_angular_momentum_conserved`, `noether_central_potential_conserves_Jz`, `noether_helical_screw_momentum_conserved`, `noether_circularHelix_helical_momentum` via `HasDerivAt`) & [`Vol6Unification.agda`](agda/src/Vol6Unification.agda) (`noether-rotational-conservation`, `noether-helical-conservation`, `noether-circular-helix-value`).
+
+---
+
+### Theorem Set VI · Poincaré–Thurston Topological Boundary & Heisenberg Nil Helices
+*Henri Poincaré (1895 / 1904), Werner Heisenberg & Hermann Weyl (1927), William P. Thurston (1982)*
+
+Why do some 3D spirals unwind to triviality while others trap non-abelian topological twist forever? Across **Henri Poincaré's** *Analysis Situs* and **William Thurston's** Geometrization classification of the eight homogeneous 3-manifold geometries, three distinct spiral worlds emerge:
+
+$$(x_1, y_1, z_1) \star_{\mathrm{Nil}} (x_2, y_2, z_2) = \bigl(x_1 + x_2,\ y_1 + y_2,\ z_1 + z_2 + x_1 y_2\bigr), \qquad \bigl[X(u),\, Y(v)\bigr]_{\mathrm{Nil}} = Z(u\cdot v)$$
+
+1. **Simply Connected Covering & Spherical Worlds ($E \to S^1$ and $S^3 = \Sigma S^2$):** Unrolling $S^1$ into its universal covering helix $E$ kills all homotopy ($\Omega(E) = \mathbf{1}$, while $\texttt{ploop} \neq \texttt{idp}$ on $S^1$); compactifying into Hopf's 3-sphere $S^3$ collapses meridian loops across $S^2$ poles (`s3MeridLoop_south_trivial`).
+2. **Abelian Euclidean / Toroidal World ($T^2 \simeq S^1 \times S^1$):** Meridian and longitude spiral generators commute (`productTorus_loops_commute`), giving $\pi_1(T^2) \cong \mathbb{Z} \times \mathbb{Z}$.
+3. **Non-Abelian Heisenberg $\mathrm{Nil}$ World:** In Thurston's $\mathrm{Nil}$ geometry (the twisted line/circle bundle over $\mathbb{R}^2 / T^2$), no flat horizontal surface exists: walking around a closed horizontal rectangle $X(u) Y(v) X(u)^{-1} Y(v)^{-1}$ automatically climbs vertically up the central helical fiber by symplectic area $u \cdot v$, making its discrete deck group $\mathrm{Heis}_3(\mathbb{Z})$ strictly non-abelian!
+
+- **Verified in:** [`ThurstonNilTopology.ard`](arend/src/ThurstonNilTopology.ard) (`universalHelix_simplyConnected`, `circle_ploop_nontrivial`, `s3MeridLoop_south_trivial`, `productTorus_loops_commute`, `NilSymGroup`, `discreteHeis_nonAbelian`), [`Vol6Unification.agda`](agda/src/Vol6Unification.agda) (`ThurstonNilGeometry.nil-commutator-helical-pitch`) & [`Vol6Unification.lean`](lean/MathSpirals/Vol6Unification.lean) (`Group NilHeisenberg`, `nilHeisenberg_commutator_pitch`, `nilHeisenberg_non_abelian`).
+
+---
+
 ### Epilogue · From the Erlangen Program Toward the Langlands Horizon
 
 While the structural unification of geometric spirals belongs directly to **Felix Klein's Erlangen Program (1872)** (*geometry as invariants of transformation groups*) rather than **Robert Langlands's Program (1967)** (*reciprocity between Galois representations and automorphic forms on reductive groups*), the two grand programs touch along two fertile mathematical borderlands present in this museum:
 
 1. **Abelian Harmonic Analysis ($GL_1$ Characters):** In Volume IV, **von Neumann and Schoenberg's** spectral theorem decomposes every infinite-dimensional Hilbert helix into elementary helical characters $\chi_\omega(t) = e^{i\omega t} : \mathbb{R} \to U(1) \cong GL_1(\mathbb{C})$ via **Salomon Bochner's** Pontryagin duality on locally compact abelian groups. Viewed from modern representation theory, this Fourier–Bochner decomposition is the commutative **$GL_1$ prototype** of the non-abelian harmonic analysis on $GL_n(\mathbb{A})$ that powers the analytic side of the Langlands Program.
-2. **Quadratic Prime Diagonals & Dirichlet / Hecke $L$-Functions:** In Exhibit #10, **Stanisław Ulam's** prime-rich diagonals correspond to binary quadratic polynomials $f(n) = 4n^2 + bn + c$ (and **Euler's** $n^2 + n + 41$, discriminant $D = 1 - 164 = -163$). Why does $n^2 + n + 41$ produce primes so relentlessly? By the ** Stark–Heegner Theorem**, $\mathbb{Q}(\sqrt{-163})$ is the largest imaginary quadratic field of **class number $h(-163) = 1$** (unique prime factorization!), and the asymptotic prime density along Ulam's diagonals is governed via the **Bateman–Horn / Hardy–Littlewood heuristic** by infinite Euler products tied to **Dirichlet quadratic $L$-functions $L(s, \chi_D)$**—the foundational 1-dimensional automorphic $L$-functions of class field theory and the Langlands correspondence.
+2. **Quadratic Prime Diagonals & Dirichlet / Hecke $L$-Functions:** In Exhibit #10 and Exhibit #27, **Stanisław Ulam's** diagonals and **Robert Sacks's** smooth quadratic arcs correspond to binary quadratic polynomials $f(n) = 4n^2 + bn + c$ (and **Euler's** $n^2 + n + 41$, discriminant $D = 1 - 164 = -163$). By the **Stark–Heegner Theorem**, $\mathbb{Q}(\sqrt{-163})$ is the largest imaginary quadratic field of **class number $h(-163) = 1$** (unique prime factorization!), and asymptotic prime density along these curves is governed via the **Bateman–Horn / Hardy–Littlewood heuristic** by infinite Euler products tied to **Dirichlet $L$-functions $L(s, \chi_D)$**—whose critical-line spiral geometry opens **Volume VII** below.
+
+---
+
+## Volume VII · Beyond Erlangen
+
+*Where Volumes I–V classify homogeneous spirals generated by global Erlangen–Lie symmetry groups, **Volume VII** ventures beyond group homogeneity into six frontier spirals driven by analytic $L$-series, modular Gauss-sum renormalization, arithmetic square-root embeddings, dissipative nonlinear attractors, black hole frame-dragging, and topological fluid helicity.*
+
+### 25 · Riemann ζ Critical-Line Spiral & Dirichlet Partial Sums
+**Peter Gustav Lejeune Dirichlet (1837), Bernhard Riemann (1859), G. H. Hardy (1914) & Carl Ludwig Siegel (1932)**
+
+<p align="center"><img src="assets/spirals/25-riemann-zeta.svg" width="840" alt="25 Riemann Zeta Critical-Line Spiral"/></p>
+
+$$\zeta\!\left(\tfrac{1}{2} + it\right) = \left(1 - 2^{\frac{1}{2} - it}\right)^{-1} \eta\!\left(\tfrac{1}{2} + it\right), \qquad \eta(s) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^s}, \qquad \gamma_{1..4} \approx 14.135,\; 21.022,\; 25.011,\; 30.425$$
+
+> **Historical Footnote — From Riemann's *Nachlass* to the Spiral Piercing the Origin:** In his sole eight-page number-theory memoir presented to the Berlin Academy in November 1859 (*"Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"*), **Bernhard Riemann** analytically continued Euler's product $\sum n^{-s} = \prod (1 - p^{-s})^{-1}$ to $\mathbb{C}$ and conjectured that every non-trivial zero lies on the critical line $\operatorname{Re}(s) = \frac{1}{2}$. In 1914 **G. H. Hardy** proved infinitely many zeros lie on this line; in 1932 **Carl Ludwig Siegel** excavated Riemann's unpublished calculations from Göttingen's archives to reveal the **Riemann–Siegel formula**: the partial-sum polygon $\sum_{n=1}^N n^{-1/2} e^{-it\ln n}$ coils into opposing discrete Cornu spirals whose interference drives $\zeta(\frac{1}{2}+it)$ repeatedly through $0 \in \mathbb{C}$ at $\gamma_1 \approx 14.1347, \gamma_2 \approx 21.0220, \gamma_3 \approx 25.0109, \gamma_4 \approx 30.4249, \dots$!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`critical-line-reflection-is-conj`](agda/src/Vol7BeyondErlangen.agda), [`dirichlet-crit-chord-normSq`](agda/src/Vol7BeyondErlangen.agda), [`dirichlet-eta-alternating-identity`](agda/src/Vol7BeyondErlangen.agda), plus 64-term Euler binomial $\eta$-acceleration in [`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)
+  - **Lean 4 (Mathlib)** — [`riemannZeta_differentiableAt_criticalLine`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`completedRiemannZeta_criticalLine_symm`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`dirichlet_criticalLine_step_modulus`](lean/MathSpirals/Vol7BeyondErlangen.lean) & [`riemannZeta_criticalLine_zero_iff_eta_zero`](lean/MathSpirals/Vol7BeyondErlangen.lean)
+
+---
+
+### 26 · Curlicue Fractal (Incomplete Gauss-Sum Spiral)
+**Carl Friedrich Gauss (1801), G. H. Hardy & J. E. Littlewood (1914), Michael V. Berry & Jonathan Goldberg (1988)**
+
+<p align="center"><img src="assets/spirals/26-curlicue-gauss.svg" width="840" alt="26 Curlicue Incomplete Gauss-Sum Fractal"/></p>
+
+$$S_N(\tau) = \sum_{n=0}^{N-1} \exp(i\pi\tau n^2), \qquad \Delta\phi_n = \phi_{n+1} - \phi_n = \pi\tau(2n + 1), \qquad S_N(\tau + 2) = S_N(\tau)$$
+
+> **Historical Footnote — Optical Diffraction Meets $SL(2, \mathbb{Z})$ Modular Renormalization:** Evaluating quadratic exponential sums $\sum e^{i\pi\tau n^2}$ began with **Carl Friedrich Gauss's** *Disquisitiones Arithmeticae* (1801) at rational $\tau = p/q$, and was extended to irrational Diophantine bounds by **G. H. Hardy & J. E. Littlewood** (1914, *Acta Mathematica*). In 1988 physicists **Michael Berry & Jonathan Goldberg** (*Nonlinearity*, *"Renormalisation of curlicues"*) discovered why plotting unit vectors of linearly increasing turn angle $\Delta\phi_n = \pi\tau(2n+1)$ explodes into a hierarchy of miniature Euler–Cornu spirals: whenever $\Delta\phi_n$ passes an integer multiple of $2\pi$, stationary phase rolls up a local curlicue whose effective centers renormalize via the Gauss–modular map $\tau \mapsto -1/\tau \pmod 2$ in $SL(2, \mathbb{Z})$—making the golden ratio $\tau = \varphi$ ($1/(\varphi - 1) = \varphi$) strictly self-similar across all scales!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`curlicue-unit-step`](agda/src/Vol7BeyondErlangen.agda), [`curlicue-linear-turn-angle`](agda/src/Vol7BeyondErlangen.agda) & [`curlicue-mod2-step-periodic`](agda/src/Vol7BeyondErlangen.agda)
+  - **Lean 4 (Mathlib)** — [`curlicuePhase_linear_turn_angle`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`curlicueSum_periodic_two`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`curlicueStep_shift_one`](lean/MathSpirals/Vol7BeyondErlangen.lean) & [`curlicue_golden_renormalization_fixed_point`](lean/MathSpirals/Vol7BeyondErlangen.lean)
+
+---
+
+### 27 · Sacks Prime Spiral
+**Leonhard Euler (1772) & Robert Sacks (2003)**
+
+<p align="center"><img src="assets/spirals/27-sacks-prime.svg" width="840" alt="27 Sacks Prime Spiral"/></p>
+
+$$\Phi_{\text{Sacks}}(n) = \bigl(\sqrt{n}\cos(2\pi\sqrt{n}),\ \sqrt{n}\sin(2\pi\sqrt{n})\bigr), \qquad \Phi_{\text{Sacks}}(k^2) = (k,\, 0) \in \mathbb{R}_{\ge 0} \times \{0\}$$
+
+> **Historical Footnote — Straightening Square Corners into Smooth Quadratic Prime Galaxies:** Forty years after Ulam's square lattice doodle, software engineer **Robert Sacks** (2003) asked what happens if integers are placed along a continuous Archimedean–Fermat spiral making **one exact revolution between consecutive perfect squares** $k^2$ and $(k+1)^2$. Setting $r(n) = \sqrt{n}$ and $\theta(n) = 2\pi\sqrt{n}$ aligns every square $1, 4, 9, 16, 25, \dots$ along the positive eastward axis $(k, 0)$ with unit turn separation $\Delta r = 1$, while transforming Ulam's piecewise-linear 45° prime rays into single unbroken, non-branching curves—most famously **Leonhard Euler's** 1772 polynomial $n^2 + n + 41$, which sweeps across the western half-plane (`θ → π` asymptotically) studded with primes!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`sacks-squares-align-pos-axis`](agda/src/Vol7BeyondErlangen.agda) (inductive proof over all $k \in \mathbb{N}$), [`sacks-euler-arc-4..5-prime`](agda/src/Vol7BeyondErlangen.agda), and live `isPrimeNat` rendering in [`27-sacks-prime.svg`](assets/spirals/27-sacks-prime.svg)
+  - **Lean 4 (Mathlib)** — [`sacksPoint_perfect_square`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`sacksPoint_pos_real_axis`](lean/MathSpirals/Vol7BeyondErlangen.lean) & [`sacksRadius_turn_pitch`](lean/MathSpirals/Vol7BeyondErlangen.lean)
+
+---
+
+### 28 · Poincaré–Bendixson Limit-Cycle Spiral
+**Henri Poincaré (1881–1882), Ivar Otto Bendixson (1901), Lev Landau (1944) & John Trevor Stuart (1958)**
+
+<p align="center"><img src="assets/spirals/28-poincare-limit-cycle.svg" width="840" alt="28 Poincare-Bendixson Limit-Cycle Spiral"/></p>
+
+$$\frac{dr}{dt} = r(\mu - r^2), \quad \frac{d\theta}{dt} = \omega \quad (\mu > 0) \quad \Longrightarrow \quad r(t) = \frac{\sqrt{\mu}\,r_0}{\sqrt{r_0^2 + (\mu - r_0^2)e^{-2\mu t}}} \xrightarrow{t \to +\infty} \sqrt{\mu}$$
+
+> **Historical Footnote — Birth of Qualitative Nonlinear Dynamics & Self-Sustained Clocks:** Linear Erlangen flows $\exp(tA)v_0$ either decay to $0$, explode to $\infty$, or foliate space into neutral circles whose amplitude depends fragilely on initial conditions. In his groundbreaking *Mémoire sur les courbes définies par une équation différentielle* (1881–1882), **Henri Poincaré** coined *cycles limites* for isolated closed orbits attracting neighboring spirals from **both inside and outside**; Swedish mathematician **Ivar Bendixson** (1901) completed the celebrated **Poincaré–Bendixson Theorem** showing planar bounded trajectories free of fixed points *must* spiral onto a periodic limit cycle. Derived by **Lev Landau (1944)** and **J. T. Stuart (1958)** for hydrodynamic instability, $\dot{z} = (\mu + i\omega)z - |z|^2 z$ is the universal normal form of every supercritical Andronov–Hopf bifurcation—governing lasers, cardiac pacemakers, and neural rhythms.
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`stuart-landau-limit-cycle-invariant`](agda/src/Vol7BeyondErlangen.agda), [`stuart-landau-inner-outward`](agda/src/Vol7BeyondErlangen.agda), [`stuart-landau-outer-inward`](agda/src/Vol7BeyondErlangen.agda) & [`stuart-landau-lyapunov-decay`](agda/src/Vol7BeyondErlangen.agda)
+  - **Lean 4 (Mathlib)** — [`stuartLandau_drift_trichotomy`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`stuartLandauRadius_hasDerivAt`](lean/MathSpirals/Vol7BeyondErlangen.lean) (exact `HasDerivAt` verification of the closed-form nonlinear solution) & [`stuartLandauRadius_tendsto_limit_cycle`](lean/MathSpirals/Vol7BeyondErlangen.lean) (`Tendsto` convergence to $\sqrt{\mu}$ for all $r_0 > 0$)
+
+---
+
+### 29 · Kerr Rotating Black Hole Ergosphere & Frame-Dragging
+**Josef Lense & Hans Thirring (1918), Roy Patrick Kerr (1963) & Roger Penrose (1969)**
+
+<p align="center"><img src="assets/spirals/29-kerr-ergosphere.svg" width="840" alt="29 Kerr Black Hole Ergosphere and Frame-Dragging"/></p>
+
+$$r_+ = M + \sqrt{M^2 - a^2} < r < r_E(\theta) = M + \sqrt{M^2 - a^2\cos^2\theta} \quad \Longrightarrow \quad g_{tt}(r, \theta) = -\left(1 - \frac{2Mr}{r^2 + a^2\cos^2\theta}\right) > 0$$
+
+> **Historical Footnote — Where Spacetime Swirls Faster Than Light Can Stand Still:** For forty-seven years after Karl Schwarzschild's 1916 spherical solution, finding the exact metric of a rotating mass in Einstein's vacuum field equations $R_{\mu\nu} = 0$ defeated everyone—until New Zealand mathematician **Roy P. Kerr** cracked it in a 1.5-page *Physical Review Letters* paper in July 1963. In **Robert Boyer & Richard Lindquist's** (1967) coordinates, black hole spin $a = J/M$ splits Schwarzschild's single $r = 2M$ surface into two distinct shells: the spherical **outer event horizon** $r_+$ ($\Delta = 0$) and the oblate **static-limit surface** $r_E(\theta)$ ($g_{tt} = 0$). Between them lies the **ergosphere** (coined by **Remo Ruffini & John Archibald Wheeler** in 1971 from Greek *ergon*, "work"): because $g_{tt} > 0$, the asymptotic time-translation Killing vector $\partial_t$ turns **spacelike**, forcing even counter-aimed photons to spiral irrevocably with the black hole's spin and enabling **Roger Penrose's (1969)** rotational energy-extraction mechanism powering relativistic astrophysical jets!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`kerr-ergosphere-horizon-gap`](agda/src/Vol7BeyondErlangen.agda) ($(2Mr - \Sigma) + \Delta \equiv (a\sin\theta)^2$), [`kerr-horizon-inside-ergosphere`](agda/src/Vol7BeyondErlangen.agda) & [`kerr-ergosphere-factorization`](agda/src/Vol7BeyondErlangen.agda)
+  - **Lean 4 (Mathlib)** — Complete real-analytic proof on $\mathbb{R}$ in [`Vol7BeyondErlangen.lean`](lean/MathSpirals/Vol7BeyondErlangen.lean):
+    ```lean
+    theorem kerr_ergosphere_gtt_pos {M a r θ : ℝ}
+        (hM : 0 < M) (ha : a ^ 2 ≤ M ^ 2)
+        (hLower : kerrOuterHorizon M a < r)
+        (hUpper : r < kerrStaticLimit M a θ) :
+        0 < kerrGtt M a r θ
+    ```
+
+---
+
+### 30 · Beltrami Helical Flow (ABC Chaotic Streamlines)
+**Eugenio Beltrami (1889), Vladimir Igorevich Arnold (1965), Keith Moffatt (1969) & Stephen Childress (1970)**
+
+<p align="center"><img src="assets/spirals/30-beltrami-abc-flow.svg" width="840" alt="30 Beltrami Helical Flow ABC Streamlines"/></p>
+
+$$\mathbf{u}(x, y, z) = \bigl(A\sin z + C\cos y,\ B\sin x + A\cos z,\ C\sin y + B\cos x\bigr) \quad \Longrightarrow \quad \nabla \cdot \mathbf{u} = 0, \quad \nabla \times \mathbf{u} = \mathbf{u}$$
+
+> **Historical Footnote — How Steady Euler Flows Breed 3D Lagrangian Chaos:** In 3D inviscid hydrodynamics, the nonlinear convective acceleration reads $(\mathbf{u}\cdot\nabla)\mathbf{u} = \nabla(\frac{1}{2}|\mathbf{u}|^2) + (\nabla\times\mathbf{u})\times\mathbf{u}$. In 1889 Italian differential geometer **Eugenio Beltrami** (*"Considerazioni idrodinamiche"*) observed that if vorticity $\boldsymbol{\omega} = \nabla\times\mathbf{u}$ is everywhere parallel to velocity ($\nabla\times\mathbf{u} = \lambda\mathbf{u}$), the Lamb cross product $(\nabla\times\mathbf{u})\times\mathbf{u}$ vanishes identically—yielding exact steady solutions of the 3D Euler equations whose vortex lines and streamlines spiral around one another with maximal **Moffatt topological helicity** $\mathbf{u}\cdot(\nabla\times\mathbf{u}) = |\mathbf{u}|^2$ (1969)! In 1965 **Vladimir Arnold** (*Comptes Rendus*) stunned fluid mechanics by pointing out that whereas steady integrable Euler flows stratify into invariant tori, the three-wave **Arnold–Beltrami–Childress (ABC) flow** breaks integrability on $\mathbb{T}^3$, generating **Lagrangian turbulence** (chaotic knotted 3D helical streamlines in a completely stationary velocity field) and **Stephen Childress's (1970)** fast kinematic magnetic dynamo!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`abc-divergence-free`](agda/src/Vol7BeyondErlangen.agda), [`abc-beltrami-curl-eigenfield`](agda/src/Vol7BeyondErlangen.agda), [`abc-steady-euler-lamb-zero`](agda/src/Vol7BeyondErlangen.agda), [`abc-maximal-helicity`](agda/src/Vol7BeyondErlangen.agda), and pure 4th-order Runge–Kutta streamline integration in [`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)
+  - **Lean 4 (Mathlib)** — [`abcFlow_partial_hasDerivAt_div`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`abcFlow_divergence_eq_zero`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`abcFlow_partial_hasDerivAt_curl`](lean/MathSpirals/Vol7BeyondErlangen.lean), [`abcFlow_curl_eq_self`](lean/MathSpirals/Vol7BeyondErlangen.lean) & [`abcFlow_steady_euler_and_helicity`](lean/MathSpirals/Vol7BeyondErlangen.lean)
 
 ---
 
 ## Repository Layout
 
 ```text
-math-spirals/
+spirals-of-erlangen/
 ├── README.md                        # Encyclopedia exhibition hall (English + LaTeX + 3-language formal math)
 ├── LICENSE
 ├── .github/workflows/
-│   ├── agda.yml                     # Green-light CI #1: Agda 2.8 (--safe) + 25-SVG regeneration check
-│   ├── arend.yml                    # Green-light CI #2: Arend 1.10 HoTT topology verification
-│   └── lean.yml                     # Green-light CI #3: Lean 4.8 + Mathlib real-analysis & relativity build
-├── assets/spirals/                  # 25 animated museum SVGs emitted directly by Agda (`00` .. `24`)
+│   ├── agda.yml                     # Green-light CI #1: Agda 2.8 (--safe) + 31-SVG regeneration check
+│   ├── arend.yml                    # Green-light CI #2: Arend 1.10 HoTT & Thurston Nil topology verification
+│   └── lean.yml                     # Green-light CI #3: Lean 4.8 + Mathlib real/complex/GR/fluid build
+├── assets/spirals/                  # 31 animated museum SVGs emitted directly by Agda (`00` .. `30`)
 ├── agda/                            # Agda 2.8 (--safe --without-K, zero postulates)
 │   ├── MathSpirals.agda-lib
 │   ├── emit-svgs.js                 # Thin I/O writer outputting Agda's compiled `allSvgFiles` strings
@@ -522,8 +656,9 @@ math-spirals/
 │       ├── Vol3HigherDim.agda       # Exhibits 19–20 ℝ^{2k} Lie orbits & S³ Hopf fibration
 │       ├── Vol4InfiniteDim.agda     # Exhibits 21–23 Hilbert screw lines, Wiener L² & quantum l² conservation
 │       ├── Vol5GodelCTC.agda        # Exhibit 24 Gödel metric tensor & supercritical CTC sign-flip proof
-│       ├── Vol6Unification.agda     # Inversive dualities, Halley bridge, Cesàro spectrum, Erlangen flows
-│       └── Render/                  # Pure --safe Agda SVG layout, word-wrapping & animation engine
+│       ├── Vol6Unification.agda     # Theorems I–VI: Inversion, Halley, Cesàro, Erlangen, Noether & Nil
+│       ├── Vol7BeyondErlangen.agda  # Exhibits 25–30: Riemann ζ, Curlicue, Sacks, Limit Cycle, Kerr, Beltrami
+│       └── Render/                  # Pure --safe Agda SVG layout, Euler-η acceleration, RK4 & animation engine
 ├── arend/                           # Arend 1.10 (pure HoTT, zero external dependencies)
 │   ├── arend.yaml
 │   └── src/
@@ -531,7 +666,8 @@ math-spirals/
 │       ├── UniversalCover.ard       # Contractible universal covering helix E → S¹, deck shifts, Ω(S¹) = ℤ
 │       ├── TorusWinding.ard         # T² ≃ S¹ × S¹, (p, q)-toroidal spirals, exact bidegree Ω(T²) = ℤ × ℤ
 │       ├── HopfSpiral.ard           # Coherent S¹ H-space phase multiplication & Hopf fiber winding charge
-│       └── IsometricHelix.ard       # Erlangen–Lie 1-parameter orbits & von Neumann–Schoenberg screw lines
+│       ├── IsometricHelix.ard       # Erlangen–Lie 1-parameter orbits & von Neumann–Schoenberg screw lines
+│       └── ThurstonNilTopology.ard  # Poincaré–Thurston trichotomy: E & S³ vs abelian T² vs non-abelian Nil
 └── lean/                            # Lean 4.8.0 + Mathlib v4.8.0
     ├── lean-toolchain
     ├── lakefile.lean
@@ -542,24 +678,25 @@ math-spirals/
         ├── Vol3HigherDim.lean       # ℝ^{2k} Lie group law & Hopf sphere-to-sphere identity over ℂ²
         ├── Vol4InfiniteDim.lean     # Arbitrary `InnerProductSpace` Schoenberg & Wiener helices, quantum ℓ²
         ├── Vol5GodelCTC.lean        # Real-analytic proof of g_φφ(ω, r) < 0 ↔ r > (2/ω)ln(1 + √2)
-        └── Vol6Unification.lean     # Circle inversion dualities, Halley's S² → ℝ² theorem, Erlangen flows
+        ├── Vol6Unification.lean     # Theorems I–VI incl. Noether `HasDerivAt` helical conservation & `Nil`
+        └── Vol7BeyondErlangen.lean  # Exhibits 25–30: `riemannZeta`, Curlicue, Sacks, Limit Cycle, Kerr, ABC
 ```
 
 ---
 
-## Reproducing Formal Verification & Regenerating SVGs Locally
+## Reproducing Formal Verification, Axiom Audit & Regenerating SVGs Locally
 
 ```bash
-# 1. Agda 2.8: Verify all volumes under --safe --without-K & regenerate all 25 animated SVGs
+# 1. Agda 2.8: Verify all volumes under --safe --without-K & regenerate all 31 animated SVGs
 cd agda
 agda --js --js-cjs --compile-dir=_build src/MathSpirals.agda
 node emit-svgs.js
 
-# 2. Arend 1.10: Verify Homotopy Type Theory spiral topology (< 1 second)
+# 2. Arend 1.10: Verify Homotopy Type Theory & Thurston Nil spiral topology (< 1 second)
 cd ../arend
 java -jar Arend.jar arend.yaml
 
-# 3. Lean 4.8 + Mathlib: Fetch precompiled Mathlib cache & verify real-analysis / Gödel CTC theorems
+# 3. Lean 4.8 + Mathlib: Fetch precompiled Mathlib cache, verify all 7 volumes & audit axioms
 cd ../lean
 lake exe cache get
 lake build

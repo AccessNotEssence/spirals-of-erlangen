@@ -238,6 +238,9 @@ vol4Palette = mkPalette "#34d399" "#60a5fa" "#064e3b"
 vol5Palette : Palette
 vol5Palette = mkPalette "#f43f5e" "#fbbf24" "#4c0519"
 
+vol7Palette : Palette
+vol7Palette = mkPalette "#fb923c" "#38bdf8" "#431407"
+
 svgCircle : Float → Float → Float → String → String → String → String
 svgCircle cx cy r stroke fill extra =
   "<circle cx=\"" ++s fmtF cx ++s "\" cy=\"" ++s fmtF cy ++s "\" r=\"" ++s fmtF r ++s
@@ -306,6 +309,9 @@ renderExhibitCard meta pal gridSvg stageBodySvg =
   let open SpiralExhibitMeta meta
       open Palette pal
       glowId     = "glow-" ++s exhibitNo
+      badgeLabel = volume ++s " · #" ++s exhibitNo
+      rawBadgeW  = 24.0 +f (primNatToFloat (strLen badgeLabel) *f 6.9)
+      badgeW     = if rawBadgeW <f 172.0 then 172.0 else (if 256.0 <f rawBadgeW then 256.0 else rawBadgeW)
       titleLines = wrapText 27 title
       discLines  = wrapText 36 (discoverers ++s " (" ++s year ++s ")")
       noteLines  = wrapText 40 historicalNote
@@ -343,9 +349,9 @@ renderExhibitCard meta pal gridSvg stageBodySvg =
     ∷ "<rect x=\"526\" y=\"22\" width=\"292\" height=\"436\" rx=\"14\" fill=\"#0b1120\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n"
     ∷ "<rect x=\"526\" y=\"22\" width=\"292\" height=\"5\" rx=\"2.5\" fill=\"" ++s primary ++s "\"/>\n"
     -- Volume & Exhibit pill
-    ∷ "<rect x=\"544\" y=\"42\" width=\"172\" height=\"24\" rx=\"12\" fill=\"" ++s badgeBg ++s "\" stroke=\"" ++s primary ++s "\" stroke-opacity=\"0.55\" stroke-width=\"1\"/>\n"
-    ∷ "<text x=\"556\" y=\"58\" fill=\"" ++s primary ++s "\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"0.6\" font-family=\"'Segoe UI', system-ui, sans-serif\">"
-      ++s xmlEscape (volume ++s " · #" ++s exhibitNo) ++s "</text>\n"
+    ∷ "<rect x=\"544\" y=\"42\" width=\"" ++s fmtF badgeW ++s "\" height=\"24\" rx=\"12\" fill=\"" ++s badgeBg ++s "\" stroke=\"" ++s primary ++s "\" stroke-opacity=\"0.55\" stroke-width=\"1\"/>\n"
+    ∷ "<text x=\"556\" y=\"58\" fill=\"" ++s primary ++s "\" font-size=\"10.8\" font-weight=\"700\" letter-spacing=\"0.4\" font-family=\"'Segoe UI', system-ui, sans-serif\">"
+      ++s xmlEscape badgeLabel ++s "</text>\n"
     -- Exhibit title
     ∷ renderTextLines 544.0 92.0 22.0 "17.5" "#f8fafc" titleLines
     -- Discoverers & date
