@@ -33,7 +33,7 @@ jobs:
           agda --version
           agda --js --js-cjs --compile-dir=_build src/MathSpirals.agda
 
-      - name: Execute Agda-compiled SVG engine & validate all 31 animated SVGs
+      - name: Execute Agda-compiled SVG engine & validate all 33 animated SVGs
         run: |
           node agda/emit-svgs.js
-          test "$(ls -1 assets/spirals/*.svg | wc -l)" -eq 31
+          test "$(ls -1 assets/spirals/*.svg | wc -l)" -eq 33

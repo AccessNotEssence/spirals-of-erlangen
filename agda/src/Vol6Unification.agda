@@ -504,3 +504,17 @@ all30ExhibitMetas =
   all24ExhibitMetas ++
   ( meta25-RiemannZeta ∷ meta26-Curlicue   ∷ meta27-Sacks ∷
     meta28-LimitCycle  ∷ meta29-Kerr       ∷ meta30-Beltrami ∷ [] )
+
+metaV-Noether : SpiralExhibitMeta
+metaV-Noether = mkMeta "V" "vol6-thm5-noether-helical" "Vol. VI · Theorem Set"
+  "Emmy Noether's Helical Symmetry & Conservation"
+  "Amalie Emmy Noether" "1918"
+  "ξ_h = ∂_φ + h ∂_z  ⇒  d(J_z + h P_z)/dt = 0"
+  "Proved in Emmy Noether's 1918 Göttingen paper 'Invariante Variationsprobleme': invariance under 3D screw shifts (φ ↦ φ+ε, z ↦ z+hε) locks helical momentum K_h = J_z + h P_z into an exact constant of motion."
+
+metaVI-ThurstonNil : SpiralExhibitMeta
+metaVI-ThurstonNil = mkMeta "VI" "vol6-thm6-thurston-nil" "Vol. VI · Theorem Set"
+  "Poincaré–Thurston Nil Geometry & Helical Holonomy"
+  "Henri Poincaré, Werner Heisenberg & William Thurston" "1895 / 1927 / 1982"
+  "[X(u), Y(v)]_Nil = X·Y·X⁻¹·Y⁻¹ = Z(u·v)"
+  "In William Thurston's Nil 3-manifold geometry, horizontal translations fail to commute: traversing a closed base rectangle of area u·v lifts the endpoint vertically by Z(u·v) up a non-abelian helical staircase."

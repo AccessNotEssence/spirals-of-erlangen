@@ -1,8 +1,8 @@
 {-# OPTIONS --safe --without-K #-}
 
 -- | Single-Source-of-Truth Museum SVG Generator (100% Pure --safe Agda).
---   Computes all 30 animated spiral exhibit SVGs + 00-unification-map.svg directly
---   from the formal exhibit catalog and constructive mathematical definitions.
+--   Computes all 30 animated spiral exhibit SVGs + 2 Vol. VI theorem-wing SVGs
+--   + 00-unification-map.svg (33 animated SVGs total) directly from the formal catalog.
 
 module Render.GenerateAll where
 
@@ -919,6 +919,216 @@ svg30-Beltrami =
   in renderExhibitCard meta30-Beltrami vol7Palette axesGrid3D body
 
 -- ============================================================================
+-- Vol. VI Unifying Theorem-Wing Dynamic SVGs (Theorem Sets V & VI)
+-- ============================================================================
+
+private
+  drawArrowCoords : Float → Float → Float → Float → String → String
+  drawArrowCoords x₁ y₁ x₂ y₂ color =
+    let dx  = x₂ -f x₁
+        dy  = y₂ -f y₁
+        len = primFloatSqrt ((dx *f dx) +f (dy *f dy))
+    in if len <f 1.0 then ""
+       else
+         let ux  = dx /f len
+             uy  = dy /f len
+             px  = negF uy
+             py  = ux
+             bx  = x₂ -f (7.5 *f ux)
+             by  = y₂ -f (7.5 *f uy)
+             w1x = bx +f (3.6 *f px)
+             w1y = by +f (3.6 *f py)
+             w2x = bx -f (3.6 *f px)
+             w2y = by -f (3.6 *f py)
+         in svgLine x₁ y₁ x₂ y₂ color "stroke-width=\"1.9\" stroke-linecap=\"round\""
+            ++s "<polygon points=\"" ++s fmtF x₂ ++s "," ++s fmtF y₂ ++s " "
+            ++s fmtF w1x ++s "," ++s fmtF w1y ++s " "
+            ++s fmtF w2x ++s "," ++s fmtF w2y ++s "\" fill=\"" ++s color ++s "\"/>\n"
+
+  drawArrow3D : Pt3 → Pt3 → String → String
+  drawArrow3D p₁ p₂ color =
+    let s₁ = toScreen (iso3D p₁)
+        s₂ = toScreen (iso3D p₂)
+    in drawArrowCoords (fst s₁) (snd s₁) (fst s₂) (snd s₂) color
+
+-- Theorem Set V: Emmy Noether's 3D Helical Waveguide & Sliding Killing Vector Field
+svgV-NoetherHelical : String
+svgV-NoetherHelical =
+  let R   = 96.0
+      h   = 13.5
+      t₀  = negF (3.2 *f πF)
+      t₁  = 3.2 *f πF
+      helix3D : Float → Pt3
+      helix3D t = (R *f primFloatCos t , (R *f primFloatSin t , h *f t))
+      -- Helical waveguide envelope rails & cross-section rings
+      railOuter = pointsToPathD (sampleCurve 240 t₀ t₁
+                    (λ t → iso3D ((R +f 16.0) *f primFloatCos t , ((R +f 16.0) *f primFloatSin t , h *f t))))
+      railInner = pointsToPathD (sampleCurve 240 t₀ t₁
+                    (λ t → iso3D ((R -f 16.0) *f primFloatCos t , ((R -f 16.0) *f primFloatSin t , h *f t))))
+      ringAt : Float → String
+      ringAt zc =
+        let dRing = pointsToPathD (sampleCurve 72 0.0 τF
+                      (λ φ → iso3D (R *f primFloatCos φ , (R *f primFloatSin φ , zc))))
+        in staticSubCurveSVG dRing "#1e3a5f" "stroke-width=\"1.1\" stroke-dasharray=\"3 3\""
+      -- Perturbed waveguide orbit (R(t) oscillates radially while K_h = J_z + h P_z stays conserved!)
+      wobbleD = pointsToPathD (sampleCurve 320 t₀ t₁
+                  (λ t →
+                    let rw = R +f (14.0 *f primFloatSin (3.0 *f t))
+                    in iso3D (rw *f primFloatCos t , (rw *f primFloatSin t , h *f t))))
+      -- Primary helical particle trajectory
+      mainD   = pointsToPathD (sampleCurve 320 t₀ t₁ (λ t → iso3D (helix3D t)))
+      -- Ambient Screw Killing Vector Field arrows ξ_h = (-y, x, h) = ∂_φ + h ∂_z
+      killingArrowAt : Nat → String
+      killingArrowAt k =
+        let t   = t₀ +f ((primNatToFloat k /f 9.0) *f (t₁ -f t₀))
+            x   = R *f primFloatCos t
+            y   = R *f primFloatSin t
+            z   = h *f t
+            -- Scaled tangent vector ξ_h = (-R sin t, R cos t, h) * 0.36
+            tx  = x -f (0.36 *f y)
+            ty  = y +f (0.36 *f x)
+            tz  = z +f (0.36 *f h *f 1.8)
+        in drawArrow3D (x , (y , z)) (tx , (ty , tz)) "#38bdf8"
+      killingField = concatStr (mapList killingArrowAt (sampleIndices 9))
+      -- Live sliding Killing vector arrow riding along the helical trajectory via rotate="auto"
+      slidingKilling = concatStr
+        ( "<g filter=\"url(#glow-V)\">\n"
+        ∷ "  <line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\" stroke=\"#38bdf8\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n"
+        ∷ "  <polygon points=\"35,0 25,-4.8 25,4.8\" fill=\"#38bdf8\"/>\n"
+        ∷ "  <circle cx=\"0\" cy=\"0\" r=\"4.6\" fill=\"#ffffff\" stroke=\"#fbbf24\" stroke-width=\"2.2\"/>\n"
+        ∷ "  <animateMotion dur=\"6.8s\" repeatCount=\"indefinite\" rotate=\"auto\" path=\"" ++s mainD ++s "\"/>\n"
+        ∷ "</g>\n"
+        ∷ [] )
+      body = concatStr
+        ( ringAt -120.0 ∷ ringAt -60.0 ∷ ringAt 0.0 ∷ ringAt 60.0 ∷ ringAt 120.0
+        ∷ staticSubCurveSVG railOuter "#1e293b" "stroke-width=\"1.1\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG railInner "#1e293b" "stroke-width=\"1.1\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG wobbleD "#a78bfa" "stroke-width=\"1.5\" stroke-opacity=\"0.68\" stroke-dasharray=\"5 3\""
+        ∷ killingField
+        ∷ animatedCurveSVG mainD "#fbbf24" "glow-V" "6.8s"
+        ∷ slidingKilling
+        ∷ "<text x=\"42\" y=\"52\" fill=\"#38bdf8\" font-size=\"10.1\" font-family=\"monospace\">Cyan arrows: Screw Killing vector ξ_h = ∂_φ + h ∂_z</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#a78bfa\" font-size=\"10.0\" font-family=\"monospace\">Violet wave: radial perturbation inside helical waveguide</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#fbbf24\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">Noether invariant: K_h = J_z + h P_z = const (dK_h/dt = 0)</text>\n"
+        ∷ [] )
+  in renderExhibitCard metaV-Noether vol6Palette axesGrid3D body
+
+-- Theorem Set VI: Poincare-Thurston Heisenberg Nil Non-Abelian Helical Staircase
+private
+  -- Sample linear segment between two 3D points for smooth animateMotion parameterization
+  seg3DPts : Nat → Pt3 → Pt3 → List Pt2
+  seg3DPts steps (x₁ , (y₁ , z₁)) (x₂ , (y₂ , z₂)) =
+    let nF = primNatToFloat steps in
+    mapList
+      (λ k →
+        let s = primNatToFloat k /f nF
+            x = x₁ +f (s *f (x₂ -f x₁))
+            y = y₁ +f (s *f (y₂ -f y₁))
+            z = z₁ +f (s *f (z₂ -f z₁))
+        in toScreen (iso3D (x , (y , z))))
+      (sampleIndices steps)
+
+  -- One 4-leg Heisenberg Nil commutator turn [X(u), Y(v)]_Nil = Z(Δz) from height z₀ to z₀ + Δz:
+  -- Leg 1 (+X): (x₀, y₀, z₀) → (x₁, y₀, z₀)
+  -- Leg 2 (+Y, contact tilt dz = x dy): (x₁, y₀, z₀) → (x₁, y₁, z₀ + Δz)
+  -- Leg 3 (-X): (x₁, y₁, z₀ + Δz) → (x₀, y₁, z₀ + Δz)
+  -- Leg 4 (-Y): (x₀, y₁, z₀ + Δz) → (x₀, y₀, z₀ + Δz)  [climbs Δz = u·v above start!]
+  nilTurnPts : Float → Float → Float → Float → Float → Float → List Pt2
+  nilTurnPts x₀ x₁ y₀ y₁ z₀ Δz =
+    let z₁ = z₀ +f Δz
+        pA = (x₀ , (y₀ , z₀))
+        pB = (x₁ , (y₀ , z₀))
+        pC = (x₁ , (y₁ , z₁))
+        pD = (x₀ , (y₁ , z₁))
+        pE = (x₀ , (y₀ , z₁))
+    in seg3DPts 28 pA pB ++ seg3DPts 28 pB pC ++ seg3DPts 28 pC pD ++ seg3DPts 28 pD pE
+
+svgVI-ThurstonNil : String
+svgVI-ThurstonNil =
+  let x₀    = -48.0
+      x₁    = 66.0
+      y₀    = -44.0
+      y₁    = 62.0
+      zBase = -132.0
+      z₀    = -82.0
+      Δz    = 62.0
+      z₁    = z₀ +f Δz
+      z₂    = z₁ +f Δz
+      z₃    = z₂ +f Δz
+      -- Shaded closed horizontal rectangle [0, u] × [0, v] in the base (x, y)-plane
+      bA    = toScreen (iso3D (x₀ , (y₀ , zBase)))
+      bB    = toScreen (iso3D (x₁ , (y₀ , zBase)))
+      bC    = toScreen (iso3D (x₁ , (y₁ , zBase)))
+      bD    = toScreen (iso3D (x₀ , (y₁ , zBase)))
+      basePoly = "<polygon points=\""
+                 ++s fmtF (fst bA) ++s "," ++s fmtF (snd bA) ++s " "
+                 ++s fmtF (fst bB) ++s "," ++s fmtF (snd bB) ++s " "
+                 ++s fmtF (fst bC) ++s "," ++s fmtF (snd bC) ++s " "
+                 ++s fmtF (fst bD) ++s "," ++s fmtF (snd bD)
+                 ++s "\" fill=\"#38bdf8\" fill-opacity=\"0.12\" stroke=\"#38bdf8\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/>\n"
+      -- Vertical projection drop-lines from 3D staircase corners to the closed base rectangle
+      sB₀   = toScreen (iso3D (x₁ , (y₀ , z₀)))
+      sC₁   = toScreen (iso3D (x₁ , (y₁ , z₁)))
+      sD₁   = toScreen (iso3D (x₀ , (y₁ , z₁)))
+      drops = concatStr
+        ( svgLine (fst bB) (snd bB) (fst sB₀) (snd sB₀) "#1e3a5f" "stroke-width=\"1\" stroke-dasharray=\"3 3\""
+        ∷ svgLine (fst bC) (snd bC) (fst sC₁) (snd sC₁) "#1e3a5f" "stroke-width=\"1\" stroke-dasharray=\"3 3\""
+        ∷ svgLine (fst bD) (snd bD) (fst sD₁) (snd sD₁) "#1e3a5f" "stroke-width=\"1\" stroke-dasharray=\"3 3\""
+        ∷ [] )
+      -- Central vertical fiber axis Z = {(0, 0, z)} above base origin (x₀, y₀)
+      fBot  = toScreen (iso3D (x₀ , (y₀ , zBase -f 8.0)))
+      fTop  = toScreen (iso3D (x₀ , (y₀ , z₃ +f 18.0)))
+      fiberAxis = svgLine (fst fBot) (snd fBot) (fst fTop) (snd fTop) "#475569" "stroke-width=\"1.6\" stroke-dasharray=\"4 3\""
+      -- Staircase horizontal/tilted treads radiating from the central Z-fiber
+      tread : Float → Pt3 → String
+      tread zf corner =
+        let c0 = toScreen (iso3D (x₀ , (y₀ , zf)))
+            c1 = toScreen (iso3D corner)
+        in svgLine (fst c0) (snd c0) (fst c1) (snd c1) "#334155" "stroke-width=\"1.1\" stroke-opacity=\"0.7\""
+      treads = concatStr
+        ( tread z₀ (x₁ , (y₀ , z₀))
+        ∷ tread (z₀ +f (0.5 *f Δz)) (x₁ , (0.5 *f (y₀ +f y₁) , z₀ +f (0.5 *f Δz)))
+        ∷ tread z₁ (x₁ , (y₁ , z₁))
+        ∷ tread z₁ (x₀ , (y₁ , z₁))
+        ∷ tread (z₁ +f (0.5 *f Δz)) (x₁ , (0.5 *f (y₀ +f y₁) , z₁ +f (0.5 *f Δz)))
+        ∷ tread z₂ (x₁ , (y₁ , z₂))
+        ∷ tread (z₂ +f (0.5 *f Δz)) (x₁ , (0.5 *f (y₀ +f y₁) , z₂ +f (0.5 *f Δz)))
+        ∷ tread z₃ (x₁ , (y₁ , z₃))
+        ∷ [] )
+      -- 3 stacked turns of the Nil helical staircase
+      turn1D = pointsToPathD (nilTurnPts x₀ x₁ y₀ y₁ z₀ Δz)
+      turn2D = pointsToPathD (nilTurnPts x₀ x₁ y₀ y₁ z₁ Δz)
+      turn3D = pointsToPathD (nilTurnPts x₀ x₁ y₀ y₁ z₂ Δz)
+      -- Vertical holonomy jump arrow Z(u·v) on the central fiber from z₀ to z₁ (and nodes at z₀..z₃)
+      holArrow = drawArrow3D (x₀ , (y₀ , z₀)) (x₀ , (y₀ , z₁)) "#f43f5e"
+      n0 = toScreen (iso3D (x₀ , (y₀ , z₀)))
+      n1 = toScreen (iso3D (x₀ , (y₀ , z₁)))
+      n2 = toScreen (iso3D (x₀ , (y₀ , z₂)))
+      n3 = toScreen (iso3D (x₀ , (y₀ , z₃)))
+      fiberNodes = concatStr
+        ( svgCircle (fst n0) (snd n0) 4.0 "#fbbf24" "#070b15" "stroke-width=\"2\""
+        ∷ svgCircle (fst n1) (snd n1) 4.4 "#f43f5e" "#f43f5e" "class=\"pulse-node\""
+        ∷ svgCircle (fst n2) (snd n2) 3.4 "#a78bfa" "#070b15" "stroke-width=\"1.6\""
+        ∷ svgCircle (fst n3) (snd n3) 3.4 "#a78bfa" "#070b15" "stroke-width=\"1.6\""
+        ∷ "<text x=\"" ++s fmtF (fst n1 -f 66.0) ++s "\" y=\"" ++s fmtF (0.5 *f (snd n0 +f snd n1) +f 4.0) ++s "\" fill=\"#f43f5e\" font-size=\"10.5\" font-weight=\"700\" font-family=\"monospace\">Δz = u·v</text>\n"
+        ∷ [] )
+      body = concatStr
+        ( basePoly
+        ∷ drops
+        ∷ fiberAxis
+        ∷ treads
+        ∷ staticSubCurveSVG turn2D "#a78bfa" "stroke-width=\"1.8\" stroke-opacity=\"0.78\""
+        ∷ staticSubCurveSVG turn3D "#a78bfa" "stroke-width=\"1.5\" stroke-opacity=\"0.55\" stroke-dasharray=\"4 3\""
+        ∷ animatedCurveSVG turn1D "#fbbf24" "glow-VI" "7s"
+        ∷ holArrow
+        ∷ fiberNodes
+        ∷ "<text x=\"42\" y=\"52\" fill=\"#a78bfa\" font-size=\"10.1\" font-family=\"monospace\">3-turn non-abelian Nil staircase climbing central Z-fiber</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#38bdf8\" font-size=\"10.0\" font-family=\"monospace\">Cyan base loop: closed horizontal rectangle [0,u] × [0,v]</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#fbbf24\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">[X(u), Y(v)]_Nil = Z(u·v) (vertical holonomy pitch u·v)</text>\n"
+        ∷ [] )
+  in renderExhibitCard metaVI-ThurstonNil vol6Palette axesGrid3D body
+
+-- ============================================================================
 -- Masterpiece #00: Grand Unification & Dualities Architectural Map (960 x 560)
 -- ============================================================================
 
@@ -995,40 +1205,42 @@ svg00-UnificationMap =
     ∷ [] )
 
 -- ============================================================================
--- Exported Master Asset Bundle: (filename × svgMarkup) — 31 Animated SVGs
+-- Exported Master Asset Bundle: (filename × svgMarkup) — 33 Animated SVGs
 -- ============================================================================
 
 allSvgFiles : List (String × String)
 allSvgFiles =
-    ("00-unification-map.svg"       , svg00-UnificationMap)
-  ∷ ("01-archimedean.svg"           , svg01-Archimedean)
-  ∷ ("02-fermat.svg"                , svg02-Fermat)
-  ∷ ("03-hyperbolic.svg"            , svg03-Hyperbolic)
-  ∷ ("04-lituus.svg"                , svg04-Lituus)
-  ∷ ("05-logarithmic.svg"           , svg05-Logarithmic)
-  ∷ ("06-golden-fibonacci.svg"      , svg06-Golden)
-  ∷ ("07-euler-clothoid.svg"        , svg07-Clothoid)
-  ∷ ("08-cotes.svg"                 , svg08-Cotes)
-  ∷ ("09-theodorus.svg"             , svg09-Theodorus)
-  ∷ ("10-ulam-prime.svg"            , svg10-Ulam)
-  ∷ ("11-mobius-smith.svg"          , svg11-Smith)
-  ∷ ("12-circular-helix.svg"        , svg12-Helix)
-  ∷ ("13-lancret-helix.svg"         , svg13-Lancret)
-  ∷ ("14-spherical-loxodrome.svg"   , svg14-Loxodrome)
-  ∷ ("15-conical-spiral.svg"        , svg15-Conical)
-  ∷ ("16-toroidal-knot.svg"         , svg16-TorusKnot)
-  ∷ ("17-dna-double-helix.svg"      , svg17-DNA)
-  ∷ ("18-superhelix.svg"            , svg18-Superhelix)
-  ∷ ("19-lie-multifrequency.svg"    , svg19-LieMulti)
-  ∷ ("20-hopf-fibration.svg"        , svg20-Hopf)
-  ∷ ("21-hilbert-schoenberg.svg"    , svg21-Schoenberg)
-  ∷ ("22-brownian-helix.svg"        , svg22-Brownian)
-  ∷ ("23-quantum-unitary.svg"       , svg23-Quantum)
-  ∷ ("24-godel-ctc.svg"             , svg24-GodelCTC)
-  ∷ ("25-riemann-zeta.svg"          , svg25-RiemannZeta)
-  ∷ ("26-curlicue-gauss.svg"        , svg26-Curlicue)
-  ∷ ("27-sacks-prime.svg"           , svg27-Sacks)
-  ∷ ("28-poincare-limit-cycle.svg"  , svg28-LimitCycle)
-  ∷ ("29-kerr-ergosphere.svg"       , svg29-Kerr)
-  ∷ ("30-beltrami-abc-flow.svg"     , svg30-Beltrami)
+    ("00-unification-map.svg"          , svg00-UnificationMap)
+  ∷ ("01-archimedean.svg"              , svg01-Archimedean)
+  ∷ ("02-fermat.svg"                   , svg02-Fermat)
+  ∷ ("03-hyperbolic.svg"               , svg03-Hyperbolic)
+  ∷ ("04-lituus.svg"                   , svg04-Lituus)
+  ∷ ("05-logarithmic.svg"              , svg05-Logarithmic)
+  ∷ ("06-golden-fibonacci.svg"         , svg06-Golden)
+  ∷ ("07-euler-clothoid.svg"           , svg07-Clothoid)
+  ∷ ("08-cotes.svg"                    , svg08-Cotes)
+  ∷ ("09-theodorus.svg"                , svg09-Theodorus)
+  ∷ ("10-ulam-prime.svg"               , svg10-Ulam)
+  ∷ ("11-mobius-smith.svg"             , svg11-Smith)
+  ∷ ("12-circular-helix.svg"           , svg12-Helix)
+  ∷ ("13-lancret-helix.svg"            , svg13-Lancret)
+  ∷ ("14-spherical-loxodrome.svg"      , svg14-Loxodrome)
+  ∷ ("15-conical-spiral.svg"           , svg15-Conical)
+  ∷ ("16-toroidal-knot.svg"            , svg16-TorusKnot)
+  ∷ ("17-dna-double-helix.svg"         , svg17-DNA)
+  ∷ ("18-superhelix.svg"               , svg18-Superhelix)
+  ∷ ("19-lie-multifrequency.svg"       , svg19-LieMulti)
+  ∷ ("20-hopf-fibration.svg"           , svg20-Hopf)
+  ∷ ("21-hilbert-schoenberg.svg"       , svg21-Schoenberg)
+  ∷ ("22-brownian-helix.svg"           , svg22-Brownian)
+  ∷ ("23-quantum-unitary.svg"          , svg23-Quantum)
+  ∷ ("24-godel-ctc.svg"                , svg24-GodelCTC)
+  ∷ ("25-riemann-zeta.svg"             , svg25-RiemannZeta)
+  ∷ ("26-curlicue-gauss.svg"           , svg26-Curlicue)
+  ∷ ("27-sacks-prime.svg"              , svg27-Sacks)
+  ∷ ("28-poincare-limit-cycle.svg"     , svg28-LimitCycle)
+  ∷ ("29-kerr-ergosphere.svg"          , svg29-Kerr)
+  ∷ ("30-beltrami-abc-flow.svg"        , svg30-Beltrami)
+  ∷ ("vol6-thm5-noether-helical.svg"   , svgV-NoetherHelical)
+  ∷ ("vol6-thm6-thurston-nil.svg"      , svgVI-ThurstonNil)
   ∷ []

@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --without-K #-}
 
 -- | Master Verification & Asset-Generation Root Module for Agda 2.8.
---   Every module in this project—including the 31-SVG museum renderer—is verified
+--   Every module in this project—including the 33-SVG museum renderer—is verified
 --   under `--safe --without-K` with zero postulates.
 
 module MathSpirals where

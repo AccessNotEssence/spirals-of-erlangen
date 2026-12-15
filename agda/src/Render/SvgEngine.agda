@@ -238,6 +238,9 @@ vol4Palette = mkPalette "#34d399" "#60a5fa" "#064e3b"
 vol5Palette : Palette
 vol5Palette = mkPalette "#f43f5e" "#fbbf24" "#4c0519"
 
+vol6Palette : Palette
+vol6Palette = mkPalette "#fbbf24" "#38bdf8" "#422006"
+
 vol7Palette : Palette
 vol7Palette = mkPalette "#fb923c" "#38bdf8" "#431407"
 
@@ -309,7 +312,9 @@ renderExhibitCard meta pal gridSvg stageBodySvg =
   let open SpiralExhibitMeta meta
       open Palette pal
       glowId     = "glow-" ++s exhibitNo
-      badgeLabel = volume ++s " · #" ++s exhibitNo
+      badgeLabel = if primStringEquality volume "Vol. VI · Theorem Set"
+                   then (volume ++s " " ++s exhibitNo)
+                   else (volume ++s " · #" ++s exhibitNo)
       rawBadgeW  = 24.0 +f (primNatToFloat (strLen badgeLabel) *f 6.9)
       badgeW     = if rawBadgeW <f 172.0 then 172.0 else (if 256.0 <f rawBadgeW then 256.0 else rawBadgeW)
       titleLines = wrapText 27 title
