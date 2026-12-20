@@ -89,12 +89,12 @@ meta19-LieMulti : SpiralExhibitMeta
 meta19-LieMulti = mkMeta "19" "19-lie-multifrequency" "Vol. III · Higher-Dim"
   "Multi-Frequency Lie Orbit Spiral in ℝ²ᵏ"
   "Sophus Lie & Camille Jordan" "1870s"
-  "γ(t) = exp(tA)v = ⊕ e^(α_j t) R(ω_j t) v_j ∈ ℝ²ᵏ"
+  "γ(t) = exp(tA)v\n  = ⊕ e^(α_j t) R(ω_j t) v_j ∈ ℝ²ᵏ"
   "By Jordan-Chevalley decomposition of Lie algebra generators A ∈ 𝔰𝔬(2k) ⊕ ℝI, generic 1-parameter orbits in 2k dimensions rotate simultaneously in k orthogonal 2-planes."
 
 meta20-Hopf : SpiralExhibitMeta
 meta20-Hopf = mkMeta "20" "20-hopf-fibration" "Vol. III · Higher-Dim (S³)"
   "Hopf Fibration Spiral on S³ ⊂ ℂ²"
   "Heinz Hopf" "1931"
-  "γ(t) = (cos η · e^(iω₁t), sin η · e^(iω₂t)) ∈ S³ → S²"
+  "γ(t) = (cos η · e^(iω₁t),\n  sin η · e^(iω₂t)) ∈ S³ → S²"
   "Heinz Hopf stunned topology in 1931 by discovering a non-nullhomotopic map S³ → S² whose fibers are linked great circles; stereographic projection to ℝ³ reveals nested Villarceau-torus spirals."

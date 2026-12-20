@@ -152,21 +152,21 @@ meta12-Helix : SpiralExhibitMeta
 meta12-Helix = mkMeta "12" "12-circular-helix" "Vol. II · 3D Space"
   "Circular Helix"
   "Apollonius of Perga, J. F. Frenet & J. A. Serret" "c. 200 BC / 1847"
-  "γ(t) = (R cos t, R sin t, h t) ,  κ & τ = const"
+  "γ(t) = (R cos t, R sin t, h t)\nκ = const ,  τ = const"
   "Investigated by Apollonius in his lost treatise 'On the Cochlias' for screw mechanisms, and characterized by Frenet (1847) and Serret (1851) via constant κ and τ."
 
 meta13-Lancret : SpiralExhibitMeta
 meta13-Lancret = mkMeta "13" "13-lancret-helix" "Vol. II · 3D Space"
   "Generalized Helix (Lancret Curve)"
   "Michel Ange Lancret & Barré de Saint-Venant" "1802 / 1845"
-  "⟨T(s), u⟩ = cos α  ⇔  τ(s) / κ(s) = cot α"
+  "⟨T(s), u⟩ = cos α\n⇔  τ(s) / κ(s) = cot α"
   "Presented by Lancret to the French Institute in 1802 and first proved in full rigor by Saint-Venant (1845): constant tangent inclination iff torsion/curvature is constant."
 
 meta14-Loxodrome : SpiralExhibitMeta
 meta14-Loxodrome = mkMeta "14" "14-spherical-loxodrome" "Vol. II · 3D Space"
   "Spherical Loxodrome (Rhumb Line)"
   "Pedro Nunes & Gerardus Mercator" "1537 / 1569"
-  "γ(θ) = (sech(kθ)cos θ, sech(kθ)sin θ, tanh(kθ))"
+  "γ(θ) = (sech(kθ)cos θ, sech(kθ)sin θ,\n  tanh(kθ))"
   "Pedro Nunes discovered in 1537 that sailing at a constant compass bearing spirals infinitely toward the poles rather than following a great circle, inspiring Mercator's 1569 map."
 
 meta15-Conical : SpiralExhibitMeta
@@ -180,19 +180,19 @@ meta16-TorusKnot : SpiralExhibitMeta
 meta16-TorusKnot = mkMeta "16" "16-toroidal-knot" "Vol. II · 3D Space"
   "(p, q)-Toroidal Spiral & Torus Knot"
   "Henri Poincaré, Wilhelm Wirtinger & Max Dehn" "1895 / 1910"
-  "γ(t) = ((R + r cos qt)cos pt, (R + r cos qt)sin pt, r sin qt)"
+  "γ(t) = ((R + r cos qt)cos pt,\n  (R + r cos qt)sin pt, r sin qt)"
   "Winds p times toroidally and q times poloidally on T²; closed into a torus knot when p/q ∈ ℚ (classified by Dehn 1910) and dense Kronecker foliation when irrational."
 
 meta17-DNA : SpiralExhibitMeta
 meta17-DNA = mkMeta "17" "17-dna-double-helix" "Vol. II · 3D Space"
   "DNA Antiparallel Double Helix"
   "Rosalind Franklin, James Watson & Francis Crick" "1953"
-  "γ₁,₂(t) = (R cos(t + φ₁,₂), R sin(t + φ₁,₂), h t) ,  Δφ ≠ π"
+  "γ₁,₂(t) = (R cos(t + φ₁,₂),\n  R sin(t + φ₁,₂), h t) ,  Δφ ≠ π"
   "Decoded in 1953 from Franklin and Gosling's X-ray Photo 51: its hallmark helical cross and missing 4th layer line revealed two coaxial strands offset asymmetrically into major/minor grooves."
 
 meta18-Superhelix : SpiralExhibitMeta
 meta18-Superhelix = mkMeta "18" "18-superhelix" "Vol. II · 3D Space"
   "Superhelix (Coiled Coil)"
   "Francis Crick & Linus Pauling" "1953"
-  "γ(t) = γ₀(t) + a(cos(ωt)N(t) + sin(ωt)B(t))"
+  "γ(t) = γ₀(t) + a·(cos(ωt) N(t)\n  + sin(ωt) B(t))"
   "Independently formulated in 1953 by Francis Crick and Linus Pauling to explain α-keratin diffraction: a secondary helix wound along the Frenet normal-binormal frame of a primary helix."

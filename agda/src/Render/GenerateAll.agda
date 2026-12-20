@@ -15,6 +15,7 @@ open import Vol3HigherDim
 open import Vol4InfiniteDim
 open import Vol5GodelCTC
 open import Vol7BeyondErlangen
+open import Vol8ArithmeticHorizons
 open import Vol6Unification
 open import Render.SvgEngine
 
@@ -1129,6 +1130,280 @@ svgVI-ThurstonNil =
   in renderExhibitCard metaVI-ThurstonNil vol6Palette axesGrid3D body
 
 -- ============================================================================
+-- Vol. VIII Exhibits (31 - 33): Arithmetic & Non-Archimedean Horizons
+-- ============================================================================
+
+-- #31: Klein Sails on ℤ² (Top) & Caroline Series's Hyperbolic Farey Cutting Geodesic (Bottom)
+private
+  -- Convert lattice point (q, p) ∈ ℤ² to top-panel screen coordinates
+  kleinLatPt : Float → Float → Pt2
+  kleinLatPt q p = (58.0 +f (q *f 45.0) , 206.0 -f (p *f 12.2))
+
+  kleinGridCol : Nat → Nat → String
+  kleinGridCol _ zero    = ""
+  kleinGridCol q (suc p) =
+    let pt = kleinLatPt (primNatToFloat q) (primNatToFloat p) in
+    svgCircle (fst pt) (snd pt) 1.35 "#334155" "#334155" "fill-opacity=\"0.75\""
+    ++s kleinGridCol q p
+
+  kleinGridCols : Nat → String
+  kleinGridCols zero    = kleinGridCol 0 14
+  kleinGridCols (suc q) = kleinGridCol (suc q) 14 ++s kleinGridCols q
+
+  -- Exact Beltrami-Klein chord → conformal Poincaré disk geodesic point
+  -- Centered at (dcx, dcy) with disk radius rd: zero trig singularities!
+  poincareChordPt : Float → Float → Float → Float → Float → Float → Pt2
+  poincareChordPt dcx dcy rd α β s =
+    let kx  = ((1.0 -f s) *f primFloatCos α) +f (s *f primFloatCos β)
+        ky  = ((1.0 -f s) *f primFloatSin α) +f (s *f primFloatSin β)
+        r2  = (kx *f kx) +f (ky *f ky)
+        rem = if 1.0 <f r2 then 0.0 else (1.0 -f r2)
+        den = 1.0 +f primFloatSqrt rem
+    in (dcx +f (rd *f (kx /f den)) , dcy -f (rd *f (ky /f den)))
+
+  poincareGeodesicD : Float → Float → Float → Float → Float → String
+  poincareGeodesicD dcx dcy rd α β =
+    pointsToPathD
+      (mapList (λ k → poincareChordPt dcx dcy rd α β (primNatToFloat k /f 36.0))
+               (sampleIndices 36))
+
+svg31-KleinSails : String
+svg31-KleinSails =
+  let -- Top Panel: ℤ² lattice, golden ray y = φ x, Lower Sail (even) & Upper Sail (odd)
+      p00 = kleinLatPt 0.0 0.0
+      pRay = kleinLatPt 8.5 (8.5 *f φF)
+      -- Lower Klein Sail: (1,0) → (1,1) → (2,3) → (5,8)
+      l0 = kleinLatPt 1.0 0.0
+      l1 = kleinLatPt 1.0 1.0
+      l2 = kleinLatPt 2.0 3.0
+      l3 = kleinLatPt 5.0 8.0
+      lEnd = kleinLatPt 8.5 0.0
+      lowerPoly = "<polygon points=\""
+                  ++s fmtF (fst l0) ++s "," ++s fmtF (snd l0) ++s " "
+                  ++s fmtF (fst l1) ++s "," ++s fmtF (snd l1) ++s " "
+                  ++s fmtF (fst l2) ++s "," ++s fmtF (snd l2) ++s " "
+                  ++s fmtF (fst l3) ++s "," ++s fmtF (snd l3) ++s " "
+                  ++s fmtF (fst lEnd) ++s "," ++s fmtF (snd lEnd)
+                  ++s "\" fill=\"#14b8a6\" fill-opacity=\"0.14\" stroke=\"none\"/>\n"
+      lowerSailD = pointsToPathD (l0 ∷ l1 ∷ l2 ∷ l3 ∷ [])
+      -- Upper Klein Sail: (0,1) → (1,2) → (3,5) → (8,13)
+      u0 = kleinLatPt 0.0 1.0
+      u1 = kleinLatPt 1.0 2.0
+      u2 = kleinLatPt 3.0 5.0
+      u3 = kleinLatPt 8.0 13.0
+      uEnd = kleinLatPt 0.0 13.5
+      upperPoly = "<polygon points=\""
+                  ++s fmtF (fst u0) ++s "," ++s fmtF (snd u0) ++s " "
+                  ++s fmtF (fst u1) ++s "," ++s fmtF (snd u1) ++s " "
+                  ++s fmtF (fst u2) ++s "," ++s fmtF (snd u2) ++s " "
+                  ++s fmtF (fst u3) ++s "," ++s fmtF (snd u3) ++s " "
+                  ++s fmtF (fst uEnd) ++s "," ++s fmtF (snd uEnd)
+                  ++s "\" fill=\"#38bdf8\" fill-opacity=\"0.13\" stroke=\"none\"/>\n"
+      upperSailD = pointsToPathD (u0 ∷ u1 ∷ u2 ∷ u3 ∷ [])
+      -- Alternating convergent zig-zag (1,1) → (1,2) → (2,3) → (3,5) → (5,8) → (8,13)
+      altZigD = pointsToPathD (l1 ∷ u1 ∷ l2 ∷ u2 ∷ l3 ∷ u3 ∷ [])
+      sailDots = concatStr
+        ( svgCircle (fst l1) (snd l1) 3.4 "#14b8a6" "#070b15" "stroke-width=\"1.8\""
+        ∷ svgCircle (fst l2) (snd l2) 3.4 "#14b8a6" "#070b15" "stroke-width=\"1.8\""
+        ∷ svgCircle (fst l3) (snd l3) 3.8 "#14b8a6" "#14b8a6" "class=\"pulse-node\""
+        ∷ svgCircle (fst u1) (snd u1) 3.4 "#38bdf8" "#070b15" "stroke-width=\"1.8\""
+        ∷ svgCircle (fst u2) (snd u2) 3.4 "#38bdf8" "#070b15" "stroke-width=\"1.8\""
+        ∷ svgCircle (fst u3) (snd u3) 3.8 "#38bdf8" "#38bdf8" "class=\"pulse-node\""
+        ∷ [] )
+      -- Bottom Panel: Poincaré Hyperbolic Disk ℍ² with Farey Tessellation & Cutting Geodesic
+      dcx = 266.0
+      dcy = 330.0
+      rd  = 82.0
+      -- Cusp angles around ∂𝔻²: ∞ (π/2), 0 (-π/2), 1 (0), 2 (0.48), 3/2 (0.26), 5/3 (0.35), 8/5 (0.31), φ (0.322)
+      aInf = 1.5708
+      a0   = -1.5708
+      aNeg = 3.1416
+      a1   = -0.35
+      a2   = 0.72
+      a32  = 0.14
+      a53  = 0.38
+      a85  = 0.25
+      aPhi = 0.305
+      fareyArcs = concatStr
+        ( staticSubCurveSVG (poincareGeodesicD dcx dcy rd aInf a0)   "#1e3a5f" "stroke-width=\"1.2\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a0   a1)   "#1e3a5f" "stroke-width=\"1.2\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a1   aInf) "#1e3a5f" "stroke-width=\"1.2\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd aInf aNeg) "#172554" "stroke-width=\"1.0\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd aNeg a0)   "#172554" "stroke-width=\"1.0\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a1   a2)   "#1e3a5f" "stroke-width=\"1.2\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a2   aInf) "#1e3a5f" "stroke-width=\"1.2\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a1   a32)  "#2563eb" "stroke-width=\"1.1\" stroke-opacity=\"0.75\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a32  a2)   "#2563eb" "stroke-width=\"1.1\" stroke-opacity=\"0.75\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a32  a53)  "#38bdf8" "stroke-width=\"1.1\" stroke-opacity=\"0.8\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a53  a2)   "#38bdf8" "stroke-width=\"1.1\" stroke-opacity=\"0.8\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a32  a85)  "#14b8a6" "stroke-width=\"1.1\" stroke-opacity=\"0.85\""
+        ∷ staticSubCurveSVG (poincareGeodesicD dcx dcy rd a85  a53)  "#14b8a6" "stroke-width=\"1.1\" stroke-opacity=\"0.85\""
+        ∷ [] )
+      -- Spiraling hyperbolic cutting trajectory weaving L·R·L·R… across Farey triangles into cusp φ
+      cutSpiralD = pointsToPathD
+        ( poincareChordPt dcx dcy rd aNeg aPhi 0.12
+        ∷ poincareChordPt dcx dcy rd a0   a1   0.48
+        ∷ poincareChordPt dcx dcy rd a1   aInf 0.34
+        ∷ poincareChordPt dcx dcy rd a1   a2   0.46
+        ∷ poincareChordPt dcx dcy rd a32  a2   0.42
+        ∷ poincareChordPt dcx dcy rd a32  a53  0.50
+        ∷ poincareChordPt dcx dcy rd a85  a53  0.52
+        ∷ poincareChordPt dcx dcy rd a0   aPhi 0.985
+        ∷ [] )
+      phiCusp = poincareChordPt dcx dcy rd a0 aPhi 1.0
+      body = concatStr
+        ( lowerPoly ∷ upperPoly
+        ∷ kleinGridCols 8
+        ∷ svgLine (fst p00) (snd p00) 462.0 (snd p00) "#334155" "stroke-width=\"1.1\""
+        ∷ svgLine (fst p00) (snd p00) (fst p00) 36.0  "#334155" "stroke-width=\"1.1\""
+        ∷ svgLine (fst p00) (snd p00) (fst pRay) (snd pRay) "#facc15" "stroke-width=\"1.8\" stroke-dasharray=\"6 3\""
+        ∷ staticSubCurveSVG lowerSailD "#14b8a6" "stroke-width=\"2.1\""
+        ∷ staticSubCurveSVG upperSailD "#38bdf8" "stroke-width=\"2.1\""
+        ∷ staticSubCurveSVG altZigD "#facc15" "stroke-width=\"1.2\" stroke-opacity=\"0.65\" stroke-dasharray=\"3 3\""
+        ∷ sailDots
+        ∷ "<text x=\"68\" y=\"46\" fill=\"#38bdf8\" font-size=\"9.8\" font-family=\"monospace\">Upper Sail (odd p/q &gt; φ) &amp; Lower Sail (even p/q &lt; φ) on ℤ²</text>\n"
+        ∷ "<text x=\"414\" y=\"62\" fill=\"#facc15\" font-size=\"10.2\" font-weight=\"700\" font-family=\"monospace\">y = φx</text>\n"
+        -- Divider & Bottom Hyperbolic Farey Disk
+        ∷ svgLine 38.0 226.0 494.0 226.0 "#1e293b" "stroke-width=\"1\" stroke-dasharray=\"4 4\""
+        ∷ svgCircle dcx dcy rd "#334155" "#050914" "stroke-width=\"1.6\""
+        ∷ fareyArcs
+        ∷ animatedCurveSVG cutSpiralD "#14b8a6" "glow-31" "6.5s"
+        ∷ svgCircle (fst phiCusp) (snd phiCusp) 4.2 "#facc15" "#facc15" "class=\"pulse-node\""
+        ∷ "<text x=\"" ++s fmtF (dcx -f 4.0) ++s "\" y=\"" ++s fmtF (dcy -f (rd +f 6.0)) ++s "\" fill=\"#94a3b8\" font-size=\"9.5\" font-family=\"monospace\">∞</text>\n"
+        ∷ "<text x=\"" ++s fmtF (dcx -f 4.0) ++s "\" y=\"" ++s fmtF (dcy +f (rd +f 13.0)) ++s "\" fill=\"#94a3b8\" font-size=\"9.5\" font-family=\"monospace\">0</text>\n"
+        ∷ "<text x=\"" ++s fmtF (fst phiCusp +f 8.0) ++s "\" y=\"" ++s fmtF (snd phiCusp +f 3.0) ++s "\" fill=\"#facc15\" font-size=\"10\" font-weight=\"700\" font-family=\"monospace\">φ=[1;1,1,…]</text>\n"
+        ∷ "<text x=\"42\" y=\"442\" fill=\"#14b8a6\" font-size=\"10.2\" font-family=\"monospace\">ℍ² Farey tessellation &amp; Series cutting sequence → φ</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta31-KleinSails vol8Palette "" body
+
+-- #32: Lamé's Theorem (Fibonacci Euclidean Rings) & L^p Superellipse Morphing Spiral
+private
+  signedPowF : Float → Float → Float
+  signedPowF u e =
+    if u <f 0.0
+    then negF (primFloatPow (negF u) e)
+    else primFloatPow u e
+
+  lamePtF : Float → Float → Float → Pt2
+  lamePtF R p θ =
+    let e = 2.0 /f p in
+    (R *f signedPowF (primFloatCos θ) e , R *f signedPowF (primFloatSin θ) e)
+
+  lameShellD : Float → Float → String
+  lameShellD R p =
+    pointsToPathD (sampleCurve 220 0.0 τF (lamePtF R p))
+
+svg32-LameSuperellipse : String
+svg32-LameSuperellipse =
+  let -- 5 Canonical Lamé L^p Superellipse Shells: p ∈ {0.5, 1, 2, 4, 8}
+      s05 = lameShellD 64.0  0.5
+      s10 = lameShellD 88.0  1.0
+      s20 = lameShellD 114.0 2.0
+      s40 = lameShellD 140.0 4.0
+      s80 = lameShellD 166.0 8.0
+      -- Continuous L^{p(θ)} Superellipse Spiral interpolating p : 0.5 → 8.0 across 4 revolutions!
+      θMax = 8.0 *f πF
+      morphPt : Float → Pt2
+      morphPt θ =
+        let s = θ /f θMax
+            p = 0.5 *f primFloatPow 16.0 s
+            R = 38.0 +f (130.0 *f s)
+        in lamePtF R p θ
+      morphD = pointsToPathD (sampleCurve 480 0.0 θMax morphPt)
+      -- Concentric Fibonacci Euclidean step nodes (F_3=2, F_4=3, F_5=5, F_6=8, F_7=13, F_8=21)
+      fibNode : Float → Float → String → String
+      fibNode rad ang lbl =
+        let pt = toScreen (polarPt rad ang) in
+        svgCircle (fst pt) (snd pt) 3.5 "#facc15" "#070b15" "stroke-width=\"1.7\""
+        ++s "<text x=\"" ++s fmtF (fst pt +f 6.0) ++s "\" y=\"" ++s fmtF (snd pt +f 3.0) ++s "\" fill=\"#fde047\" font-size=\"9.2\" font-family=\"monospace\">" ++s lbl ++s "</text>\n"
+      fibMarkers = concatStr
+        ( fibNode 38.0  0.40 "(2,1)"
+        ∷ fibNode 64.0  1.15 "(3,2)"
+        ∷ fibNode 88.0  1.95 "(5,3)"
+        ∷ fibNode 114.0 2.75 "(8,5)"
+        ∷ fibNode 140.0 3.55 "(13,8)"
+        ∷ fibNode 166.0 4.35 "(21,13)"
+        ∷ [] )
+      body = concatStr
+        ( staticSubCurveSVG s05 "#f43f5e" "stroke-width=\"1.3\" stroke-opacity=\"0.68\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG s10 "#facc15" "stroke-width=\"1.3\" stroke-opacity=\"0.68\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG s20 "#38bdf8" "stroke-width=\"1.3\" stroke-opacity=\"0.68\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG s40 "#a78bfa" "stroke-width=\"1.3\" stroke-opacity=\"0.68\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG s80 "#34d399" "stroke-width=\"1.3\" stroke-opacity=\"0.68\" stroke-dasharray=\"4 3\""
+        ∷ animatedCurveSVG morphD "#14b8a6" "glow-32" "8.5s"
+        ∷ fibMarkers
+        ∷ "<text x=\"42\" y=\"50\" fill=\"#facc15\" font-size=\"10.0\" font-family=\"monospace\">Gold nodes: Lamé worst-case Euclid pairs (F_{n+2}, F_{n+1})</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#94a3b8\" font-size=\"10.0\" font-family=\"monospace\">Shells: p = 0.5 (astroid), 1 (diamond), 2, 4, 8 (squircle)</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#14b8a6\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">Morphing L^p spiral: |x/a|^p + |y/b|^p = 1 (p: 0.5 → 8)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta32-LameSuperellipse vol8Palette polarGrid2D body
+
+-- #33: The p-adic Solenoid (Nested 3D Dyadic Σ_2 Filaments + Radial Bruhat-Tits Tree)
+private
+  -- Recursive radial dyadic Bruhat-Tits tree (depth d, radius r₀ → r₁, angle θ, spread Δθ)
+  bruhatBranch : Nat → Float → Float → Float → Float → String
+  bruhatBranch zero    _  _  _ _  = ""
+  bruhatBranch (suc d) r₀ dr θ Δθ =
+    let r₁  = r₀ +f dr
+        p₀  = toScreen (polarPt r₀ θ)
+        θL  = θ -f Δθ
+        θR  = θ +f Δθ
+        pL  = toScreen (polarPt r₁ θL)
+        pR  = toScreen (polarPt r₁ θR)
+        sub = bruhatBranch d r₁ (dr *f 0.82) θL (Δθ *f 0.5)
+              ++s bruhatBranch d r₁ (dr *f 0.82) θR (Δθ *f 0.5)
+    in svgLine (fst p₀) (snd p₀) (fst pL) (snd pL) "#17314f" "stroke-width=\"1.15\" stroke-opacity=\"0.72\""
+       ++s svgLine (fst p₀) (snd p₀) (fst pR) (snd pR) "#17314f" "stroke-width=\"1.15\" stroke-opacity=\"0.72\""
+       ++s svgCircle (fst pL) (snd pL) 1.6 "#1e4976" "#38bdf8" "fill-opacity=\"0.55\""
+       ++s svgCircle (fst pR) (snd pR) 1.6 "#1e4976" "#38bdf8" "fill-opacity=\"0.55\""
+       ++s sub
+
+  -- 3-stage Smale-Williams / Vietoris-van Dantzig dyadic solenoid embedding in ℝ³
+  -- Winds 8 times around the solid torus without closing across nested 2-adic Cantor tubes!
+  solenoid3DPt : Float → Float → Pt2
+  solenoid3DPt phaseOff t =
+    let RMaj = 108.0
+        t2   = (0.5   *f t) +f phaseOff
+        t4   = (0.25  *f t) +f (0.5 *f phaseOff)
+        t8   = (0.125 *f t) +f (0.25 *f phaseOff)
+        dr   = (24.0 *f primFloatCos t2) +f (11.0 *f primFloatCos t4) +f (5.0 *f primFloatCos t8)
+        dz   = (24.0 *f primFloatSin t2) +f (11.0 *f primFloatSin t4) +f (5.0 *f primFloatSin t8)
+        ρ    = RMaj +f dr
+    in iso3D (ρ *f primFloatCos t , (ρ *f primFloatSin t , dz))
+
+svg33-PadicSolenoid : String
+svg33-PadicSolenoid =
+  let -- 3-root radial Bruhat-Tits ultrametric background tree (3 × 2^4 = 48 Cantor leaves)
+      btTree = concatStr
+        ( svgCircle stageCX stageCY 182.0 "#132338" "none" "stroke-width=\"1\" stroke-dasharray=\"3 3\""
+        ∷ bruhatBranch 4 18.0 46.0 0.0           0.46
+        ∷ bruhatBranch 4 18.0 46.0 2.0943951     0.46
+        ∷ bruhatBranch 4 18.0 46.0 4.1887902     0.46
+        ∷ [] )
+      -- Outer bounding 3D solid torus rims (R = 108 ± 42)
+      torOuter = pointsToPathD (sampleCurve 100 0.0 τF (λ φ → iso3D (150.0 *f primFloatCos φ , (150.0 *f primFloatSin φ , 0.0))))
+      torInner = pointsToPathD (sampleCurve 100 0.0 τF (λ φ → iso3D (66.0  *f primFloatCos φ , (66.0  *f primFloatSin φ , 0.0))))
+      -- Primary 8-turn dyadic solenoid thread & shifted 2-adic coset ghost filament
+      tSpan    = 15.6 *f πF
+      ghostD   = pointsToPathD (sampleCurve 560 0.0 tSpan (solenoid3DPt πF))
+      mainSolD = pointsToPathD (sampleCurve 620 0.0 tSpan (solenoid3DPt 0.0))
+      -- Highlighted cross-sectional meridian slice at φ = 0 showing Cantor fiber nesting
+      sliceD   = pointsToPathD (sampleCurve 64 0.0 τF
+                   (λ α → iso3D (108.0 +f (41.0 *f primFloatCos α) , (0.0 , 41.0 *f primFloatSin α))))
+      body = concatStr
+        ( btTree
+        ∷ staticSubCurveSVG torOuter "#1e3a5f" "stroke-width=\"1.1\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG torInner "#1e3a5f" "stroke-width=\"1.1\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG sliceD   "#facc15" "stroke-width=\"1.4\" stroke-dasharray=\"3 2\""
+        ∷ staticSubCurveSVG ghostD   "#a78bfa" "stroke-width=\"1.35\" stroke-opacity=\"0.52\""
+        ∷ animatedCurveSVG mainSolD  "#14b8a6" "glow-33" "10s"
+        ∷ "<text x=\"42\" y=\"50\" fill=\"#38bdf8\" font-size=\"10.0\" font-family=\"monospace\">Radial background: Bruhat–Tits ultrametric tree (ℤ₂)</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#facc15\" font-size=\"10.0\" font-family=\"monospace\">Gold meridian slice: nested Cantor ℤ_p fiber cross-section</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#14b8a6\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">Dyadic solenoid Σ₂ = lim_← (ℝ/2ⁿℤ): connected, non-closing</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta33-PadicSolenoid vol8Palette "" body
+
+-- ============================================================================
 -- Masterpiece #00: Grand Unification & Dualities Architectural Map (960 x 560)
 -- ============================================================================
 
@@ -1146,17 +1421,17 @@ private
   realmBox : Float → Float → String → String → String → String → String
   realmBox x y color vol title sub =
     concatStr
-      ( "<rect x=\"" ++s fmtF x ++s "\" y=\"" ++s fmtF y ++s "\" width=\"248\" height=\"96\" rx=\"12\" fill=\"#0b1222\" stroke=\"" ++s color ++s "\" stroke-opacity=\"0.65\" stroke-width=\"1.4\"/>\n"
+      ( "<rect x=\"" ++s fmtF x ++s "\" y=\"" ++s fmtF y ++s "\" width=\"264\" height=\"96\" rx=\"12\" fill=\"#0b1222\" stroke=\"" ++s color ++s "\" stroke-opacity=\"0.65\" stroke-width=\"1.4\"/>\n"
       ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 22.0) ++s "\" fill=\"" ++s color ++s "\" font-size=\"10.4\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape vol ++s "</text>\n"
-      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 43.0) ++s "\" fill=\"#f8fafc\" font-size=\"12.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape title ++s "</text>\n"
-      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 64.0) ++s "\" fill=\"#94a3b8\" font-size=\"10.1\" font-family=\"'Consolas', monospace\">" ++s xmlEscape sub ++s "</text>\n"
-      ∷ "<path d=\"" ++s miniGlyphPath (x +f 216.0) (y +f 66.0) 1.35 ++s "\" fill=\"none\" stroke=\"" ++s color ++s "\" stroke-width=\"1.5\" stroke-opacity=\"0.85\"/>\n"
+      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 43.0) ++s "\" fill=\"#f8fafc\" font-size=\"12.6\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">" ++s xmlEscape title ++s "</text>\n"
+      ∷ "<text x=\"" ++s fmtF (x +f 14.0) ++s "\" y=\"" ++s fmtF (y +f 64.0) ++s "\" fill=\"#94a3b8\" font-size=\"10.0\" font-family=\"'Consolas', monospace\">" ++s xmlEscape sub ++s "</text>\n"
+      ∷ "<path d=\"" ++s miniGlyphPath (x +f 234.0) (y +f 66.0) 1.35 ++s "\" fill=\"none\" stroke=\"" ++s color ++s "\" stroke-width=\"1.5\" stroke-opacity=\"0.85\"/>\n"
       ∷ [] )
 
 svg00-UnificationMap : String
 svg00-UnificationMap =
   concatStr
-    ( "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 560\" width=\"960\" height=\"560\">\n"
+    ( "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1020 580\" width=\"1020\" height=\"580\">\n"
     ∷ "<defs>\n"
     ∷ "  <radialGradient id=\"u-bg\" cx=\"50%\" cy=\"48%\" r=\"65%\"><stop offset=\"0%\" stop-color=\"#111c38\"/><stop offset=\"100%\" stop-color=\"#050811\"/></radialGradient>\n"
     ∷ "  <style>\n"
@@ -1164,83 +1439,90 @@ svg00-UnificationMap =
     ∷ "    @keyframes march { to { stroke-dashoffset: -280; } }\n"
     ∷ "  </style>\n"
     ∷ "</defs>\n"
-    ∷ "<rect width=\"960\" height=\"560\" rx=\"18\" fill=\"url(#u-bg)\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n"
-    -- Header
-    ∷ "<text x=\"480\" y=\"35\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"18.5\" font-weight=\"700\" font-family=\"'Segoe UI', system-ui, sans-serif\">GRAND UNIFICATION OF MATHEMATICAL SPIRALS (VOL. I – VII · 30 EXHIBITS)</text>\n"
-    ∷ "<text x=\"480\" y=\"56\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11.2\" font-family=\"'Consolas', monospace\">Erlangen Program (Klein 1872) × Noether Helical Symmetry (1918) × Thurston Nil Geometry × Beyond Erlangen</text>\n"
+    ∷ "<rect width=\"1020\" height=\"580\" rx=\"18\" fill=\"url(#u-bg)\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n"
+    -- Header (Count-free so future spiral expansions stay evergreen)
+    ∷ "<text x=\"510\" y=\"35\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"18.5\" font-weight=\"700\" font-family=\"'Segoe UI', system-ui, sans-serif\">GRAND UNIFICATION OF MATHEMATICAL SPIRALS (VOL. I – VIII)</text>\n"
+    ∷ "<text x=\"510\" y=\"56\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11.0\" font-family=\"'Consolas', monospace\">Erlangen Program (Klein 1872) × Noether Helical Symmetry × Thurston Nil × Arithmetic &amp; Non-Archimedean Horizons</text>\n"
     -- Animated Bridge Arcs
-    ∷ "<path class=\"bridge-flow\" d=\"M 284 140 C 325 140, 336 218, 308 242\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 676 140 C 635 140, 624 218, 652 242\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 284 114 C 390 114, 570 114, 676 114\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 284 282 L 308 282\" fill=\"none\" stroke=\"#c084fc\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 676 282 L 652 282\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 284 432 C 330 432, 345 362, 365 352\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 676 432 C 630 432, 615 362, 595 352\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"2.2\"/>\n"
-    -- Six Realm Cards (Left column: Vol I, III, IV; Right column: Vol II, V, VII)
-    ∷ realmBox 36.0  92.0  "#fbbf24" "VOL. I · PLANAR & COMPLEX (#01–11)" "2D Sim(2), Cesàro & Möbius" "Inversion r↔1/r · κ(s)=as^m"
-    ∷ realmBox 676.0 92.0  "#22d3ee" "VOL. II · 3D SPACE (#12–18)" "SE(3) Screws, S² & T² Knots" "Frenet κ,τ · Lancret · DNA"
-    ∷ realmBox 36.0  240.0 "#c084fc" "VOL. III · HIGHER-DIM (#19–20)" "SO(2k) Orbits & S³ Hopf" "Clifford Torus · S¹→S³→S²"
-    ∷ realmBox 676.0 240.0 "#f43f5e" "VOL. V · LORENTZIAN (#24)" "Gödel Rotating Universe" "r > r_c ⇒ g_φφ < 0 (CTCs)"
-    ∷ realmBox 36.0  388.0 "#34d399" "VOL. IV · INFINITE-DIM (#21–23)" "Hilbert U(ℋ) Screw Lines" "Schoenberg · Wiener · Stone"
-    ∷ realmBox 676.0 388.0 "#fb923c" "VOL. VII · BEYOND ERLANGEN (#25–30)" "ζ, Curlicue, Sacks & Physics" "Limit Cycle · Kerr · Beltrami"
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 140 C 330 140, 342 218, 314 242\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 730 140 C 690 140, 678 218, 706 242\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 114 C 415 114, 605 114, 730 114\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 282 L 314 282\" fill=\"none\" stroke=\"#c084fc\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 730 282 L 706 282\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 432 C 340 432, 360 362, 382 352\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 730 410 C 680 410, 660 360, 638 350\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"2.0\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 730 508 C 655 508, 600 492, 578 484\" fill=\"none\" stroke=\"#14b8a6\" stroke-width=\"2.2\"/>\n"
+    -- Left Realm Cards: Vol I, III, IV
+    ∷ realmBox 26.0  92.0  "#fbbf24" "VOL. I · PLANAR & COMPLEX (#01–11)" "2D Sim(2), Cesàro & Möbius" "Inversion r↔1/r · κ(s)=as^m"
+    ∷ realmBox 26.0  240.0 "#c084fc" "VOL. III · HIGHER-DIM (#19–20)" "SO(2k) Orbits & S³ Hopf" "Clifford Torus · S¹→S³→S²"
+    ∷ realmBox 26.0  388.0 "#34d399" "VOL. IV · INFINITE-DIM (#21–23)" "Hilbert U(ℋ) Screw Lines" "Schoenberg · Wiener · Stone"
+    -- Right Realm Cards: Vol II, V, VII, VIII
+    ∷ realmBox 730.0 84.0  "#22d3ee" "VOL. II · 3D SPACE (#12–18)" "SE(3) Screws, S² & T² Knots" "Frenet κ,τ · Lancret · DNA"
+    ∷ realmBox 730.0 198.0 "#f43f5e" "VOL. V · LORENTZIAN (#24)" "Gödel Rotating Universe" "r > r_c ⇒ g_φφ < 0 (CTCs)"
+    ∷ realmBox 730.0 312.0 "#fb923c" "VOL. VII · BEYOND ERLANGEN (#25–30)" "ζ, Curlicue, Sacks & Physics" "Limit Cycle · Kerr · Beltrami"
+    ∷ realmBox 730.0 426.0 "#14b8a6" "VOL. VIII · ARITHMETIC (#31–33)" "GL(2,ℤ), Lamé & p-adic Σ_p" "Klein Sails · L^p · Ultrametric"
     -- Top Conformal Bridge Pill (Theorems I - III)
-    ∷ "<rect x=\"312\" y=\"84\" width=\"336\" height=\"46\" rx=\"10\" fill=\"#091326\" stroke=\"#38bdf8\" stroke-opacity=\"0.6\" stroke-width=\"1.2\"/>\n"
-    ∷ "<text x=\"480\" y=\"103\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Theorems I–III · Inversion, Halley &amp; Cesàro</text>\n"
-    ∷ "<text x=\"480\" y=\"120\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"10.0\" font-family=\"'Consolas', monospace\">r ↔ 1/r · S² Loxodrome → Log Spiral · κ = as^m</text>\n"
+    ∷ "<rect x=\"318\" y=\"84\" width=\"384\" height=\"46\" rx=\"10\" fill=\"#091326\" stroke=\"#38bdf8\" stroke-opacity=\"0.6\" stroke-width=\"1.2\"/>\n"
+    ∷ "<text x=\"510\" y=\"103\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Theorems I–III · Inversion, Halley &amp; Cesàro</text>\n"
+    ∷ "<text x=\"510\" y=\"120\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"10.0\" font-family=\"'Consolas', monospace\">r ↔ 1/r · S² Loxodrome → Log Spiral · κ = as^m</text>\n"
     -- Central Vol. VI Unifying Spine (Theorems IV - VI)
-    ∷ "<rect x=\"308\" y=\"174\" width=\"344\" height=\"186\" rx=\"16\" fill=\"#131c36\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
-    ∷ "<text x=\"480\" y=\"199\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"0.8\" font-family=\"sans-serif\">VOL. VI · GRAND UNIFICATION (SETS IV – VI)</text>\n"
-    ∷ "<text x=\"480\" y=\"224\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"14\" font-weight=\"700\" font-family=\"'Consolas', monospace\">γ(t) = exp(tA)v₀ ,  K_h = J_z + h P_z</text>\n"
-    ∷ "<text x=\"480\" y=\"250\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"10.6\" font-family=\"sans-serif\">Set IV · Erlangen–Lie Orbits &amp; Universal Cover ℝ → S¹</text>\n"
-    ∷ "<text x=\"480\" y=\"274\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"10.6\" font-family=\"sans-serif\">Set V · Emmy Noether Helical Conservation d(J_z+hP_z)/dt=0</text>\n"
-    ∷ "<text x=\"480\" y=\"298\" text-anchor=\"middle\" fill=\"#c4b5fd\" font-size=\"10.6\" font-family=\"sans-serif\">Set VI · Thurston Nil [X,Y]=Z vs Simply Connected S³</text>\n"
-    ∷ "<line x1=\"330\" y1=\"316\" x2=\"630\" y2=\"316\" stroke=\"#263459\" stroke-width=\"1\"/>\n"
-    ∷ "<text x=\"480\" y=\"337\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"10.2\" font-family=\"'Consolas', monospace\">100% Zero-Sorry · Agda --safe · Arend HoTT · Lean 4.8</text>\n"
-    -- Bottom Beyond-Erlangen Frontier Banner
-    ∷ "<rect x=\"312\" y=\"400\" width=\"336\" height=\"84\" rx=\"12\" fill=\"#17111a\" stroke=\"#fb923c\" stroke-opacity=\"0.65\" stroke-width=\"1.3\"/>\n"
-    ∷ "<text x=\"480\" y=\"422\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Beyond Group Homogeneity (#25 – #30)</text>\n"
-    ∷ "<text x=\"480\" y=\"443\" text-anchor=\"middle\" fill=\"#fed7aa\" font-size=\"10.0\" font-family=\"'Consolas', monospace\">Riemann ζ(1/2+it) · SL(2,ℤ) Curlicue · Sacks Primes</text>\n"
-    ∷ "<text x=\"480\" y=\"464\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"10.0\" font-family=\"'Consolas', monospace\">Poincaré Limit Cycle · Kerr g_tt&gt;0 · Beltrami ∇×u=u</text>\n"
+    ∷ "<rect x=\"314\" y=\"174\" width=\"392\" height=\"186\" rx=\"16\" fill=\"#131c36\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
+    ∷ "<text x=\"510\" y=\"199\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"0.8\" font-family=\"sans-serif\">VOL. VI · GRAND UNIFICATION (SETS IV – VI)</text>\n"
+    ∷ "<text x=\"510\" y=\"224\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13.6\" font-weight=\"700\" font-family=\"'Consolas', monospace\">γ(t) = exp(tA)v₀ ,  K_h = J_z + h P_z</text>\n"
+    ∷ "<text x=\"510\" y=\"250\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"10.5\" font-family=\"sans-serif\">Set IV · Erlangen–Lie Orbits &amp; Universal Cover ℝ → S¹</text>\n"
+    ∷ "<text x=\"510\" y=\"274\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"10.5\" font-family=\"sans-serif\">Set V · Emmy Noether Helical Conservation d(J_z+hP_z)/dt=0</text>\n"
+    ∷ "<text x=\"510\" y=\"298\" text-anchor=\"middle\" fill=\"#c4b5fd\" font-size=\"10.5\" font-family=\"sans-serif\">Set VI · Thurston Nil [X,Y]=Z vs Simply Connected S³</text>\n"
+    ∷ "<line x1=\"338\" y1=\"316\" x2=\"682\" y2=\"316\" stroke=\"#263459\" stroke-width=\"1\"/>\n"
+    ∷ "<text x=\"510\" y=\"337\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"10.1\" font-family=\"'Consolas', monospace\">100% Zero-Sorry · Agda --safe · Arend HoTT · Lean 4.8</text>\n"
+    -- Bottom Frontier Banner (Vol. VII & Vol. VIII)
+    ∷ "<rect x=\"314\" y=\"398\" width=\"392\" height=\"124\" rx=\"12\" fill=\"#0d1924\" stroke=\"#14b8a6\" stroke-opacity=\"0.72\" stroke-width=\"1.4\"/>\n"
+    ∷ "<text x=\"510\" y=\"422\" text-anchor=\"middle\" fill=\"#2dd4bf\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Frontiers Beyond Erlangen (Vol. VII &amp; Vol. VIII)</text>\n"
+    ∷ "<text x=\"510\" y=\"445\" text-anchor=\"middle\" fill=\"#fed7aa\" font-size=\"9.9\" font-family=\"'Consolas', monospace\">Vol. VII: Riemann ζ · Curlicue · Sacks · Kerr · Beltrami</text>\n"
+    ∷ "<text x=\"510\" y=\"468\" text-anchor=\"middle\" fill=\"#99f6e4\" font-size=\"9.9\" font-family=\"'Consolas', monospace\">Vol. VIII: Klein Sails GL(2,ℤ) · Lamé L^p · p-adic Σ_p</text>\n"
+    ∷ "<text x=\"510\" y=\"494\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Archimedean ℝ/ℂ ↔ Hyperbolic ℍ² ↔ Ultrametric ℚ_p</text>\n"
     ∷ "</svg>\n"
     ∷ [] )
 
 -- ============================================================================
--- Exported Master Asset Bundle: (filename × svgMarkup) — 33 Animated SVGs
+-- Exported Master Asset Bundle: (filename × svgMarkup) — 36 Animated SVGs
 -- ============================================================================
 
 allSvgFiles : List (String × String)
 allSvgFiles =
-    ("00-unification-map.svg"          , svg00-UnificationMap)
-  ∷ ("01-archimedean.svg"              , svg01-Archimedean)
-  ∷ ("02-fermat.svg"                   , svg02-Fermat)
-  ∷ ("03-hyperbolic.svg"               , svg03-Hyperbolic)
-  ∷ ("04-lituus.svg"                   , svg04-Lituus)
-  ∷ ("05-logarithmic.svg"              , svg05-Logarithmic)
-  ∷ ("06-golden-fibonacci.svg"         , svg06-Golden)
-  ∷ ("07-euler-clothoid.svg"           , svg07-Clothoid)
-  ∷ ("08-cotes.svg"                    , svg08-Cotes)
-  ∷ ("09-theodorus.svg"                , svg09-Theodorus)
-  ∷ ("10-ulam-prime.svg"               , svg10-Ulam)
-  ∷ ("11-mobius-smith.svg"             , svg11-Smith)
-  ∷ ("12-circular-helix.svg"           , svg12-Helix)
-  ∷ ("13-lancret-helix.svg"            , svg13-Lancret)
-  ∷ ("14-spherical-loxodrome.svg"      , svg14-Loxodrome)
-  ∷ ("15-conical-spiral.svg"           , svg15-Conical)
-  ∷ ("16-toroidal-knot.svg"            , svg16-TorusKnot)
-  ∷ ("17-dna-double-helix.svg"         , svg17-DNA)
-  ∷ ("18-superhelix.svg"               , svg18-Superhelix)
-  ∷ ("19-lie-multifrequency.svg"       , svg19-LieMulti)
-  ∷ ("20-hopf-fibration.svg"           , svg20-Hopf)
-  ∷ ("21-hilbert-schoenberg.svg"       , svg21-Schoenberg)
-  ∷ ("22-brownian-helix.svg"           , svg22-Brownian)
-  ∷ ("23-quantum-unitary.svg"          , svg23-Quantum)
-  ∷ ("24-godel-ctc.svg"                , svg24-GodelCTC)
-  ∷ ("25-riemann-zeta.svg"             , svg25-RiemannZeta)
-  ∷ ("26-curlicue-gauss.svg"           , svg26-Curlicue)
-  ∷ ("27-sacks-prime.svg"              , svg27-Sacks)
-  ∷ ("28-poincare-limit-cycle.svg"     , svg28-LimitCycle)
-  ∷ ("29-kerr-ergosphere.svg"          , svg29-Kerr)
-  ∷ ("30-beltrami-abc-flow.svg"        , svg30-Beltrami)
-  ∷ ("vol6-thm5-noether-helical.svg"   , svgV-NoetherHelical)
-  ∷ ("vol6-thm6-thurston-nil.svg"      , svgVI-ThurstonNil)
+    ("00-unification-map.svg"             , svg00-UnificationMap)
+  ∷ ("01-archimedean.svg"                 , svg01-Archimedean)
+  ∷ ("02-fermat.svg"                      , svg02-Fermat)
+  ∷ ("03-hyperbolic.svg"                  , svg03-Hyperbolic)
+  ∷ ("04-lituus.svg"                      , svg04-Lituus)
+  ∷ ("05-logarithmic.svg"                 , svg05-Logarithmic)
+  ∷ ("06-golden-fibonacci.svg"            , svg06-Golden)
+  ∷ ("07-euler-clothoid.svg"              , svg07-Clothoid)
+  ∷ ("08-cotes.svg"                       , svg08-Cotes)
+  ∷ ("09-theodorus.svg"                   , svg09-Theodorus)
+  ∷ ("10-ulam-prime.svg"                  , svg10-Ulam)
+  ∷ ("11-mobius-smith.svg"                , svg11-Smith)
+  ∷ ("12-circular-helix.svg"              , svg12-Helix)
+  ∷ ("13-lancret-helix.svg"               , svg13-Lancret)
+  ∷ ("14-spherical-loxodrome.svg"         , svg14-Loxodrome)
+  ∷ ("15-conical-spiral.svg"              , svg15-Conical)
+  ∷ ("16-toroidal-knot.svg"               , svg16-TorusKnot)
+  ∷ ("17-dna-double-helix.svg"            , svg17-DNA)
+  ∷ ("18-superhelix.svg"                  , svg18-Superhelix)
+  ∷ ("19-lie-multifrequency.svg"          , svg19-LieMulti)
+  ∷ ("20-hopf-fibration.svg"              , svg20-Hopf)
+  ∷ ("21-hilbert-schoenberg.svg"          , svg21-Schoenberg)
+  ∷ ("22-brownian-helix.svg"              , svg22-Brownian)
+  ∷ ("23-quantum-unitary.svg"             , svg23-Quantum)
+  ∷ ("24-godel-ctc.svg"                   , svg24-GodelCTC)
+  ∷ ("25-riemann-zeta.svg"                , svg25-RiemannZeta)
+  ∷ ("26-curlicue-gauss.svg"              , svg26-Curlicue)
+  ∷ ("27-sacks-prime.svg"                 , svg27-Sacks)
+  ∷ ("28-poincare-limit-cycle.svg"        , svg28-LimitCycle)
+  ∷ ("29-kerr-ergosphere.svg"             , svg29-Kerr)
+  ∷ ("30-beltrami-abc-flow.svg"           , svg30-Beltrami)
+  ∷ ("31-klein-sails-hyperbolic.svg"      , svg31-KleinSails)
+  ∷ ("32-lame-superellipse-spiral.svg"    , svg32-LameSuperellipse)
+  ∷ ("33-padic-solenoid.svg"              , svg33-PadicSolenoid)
+  ∷ ("vol6-thm5-noether-helical.svg"      , svgV-NoetherHelical)
+  ∷ ("vol6-thm6-thurston-nil.svg"         , svgVI-ThurstonNil)
   ∷ []

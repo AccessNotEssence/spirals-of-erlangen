@@ -599,40 +599,40 @@ meta25-RiemannZeta : SpiralExhibitMeta
 meta25-RiemannZeta = mkMeta "25" "25-riemann-zeta" "Vol. VII · Beyond Erlangen"
   "Riemann ζ Critical-Line Spiral & Dirichlet Sums"
   "Bernhard Riemann, P. G. L. Dirichlet & C. L. Siegel" "1859 / 1932"
-  "ζ(1/2 + it) = (1 - 2^(1/2-it))⁻¹ ∑ (-1)^(n-1) n^(-1/2-it)"
+  "ζ(1/2 + it) = (1 - 2^(1/2-it))⁻¹\n  · ∑ (-1)^(n-1) n^(-1/2-it)"
   "Riemann's 1859 memoir continued ∑ n^(-s) across ℂ; along s = 1/2 + it, Euler-accelerated η(s) spirals pass repeatedly through 0 ∈ ℂ at the non-trivial zeros γ₁ ≈ 14.13, γ₂ ≈ 21.02, γ₃ ≈ 25.01, γ₄ ≈ 30.42."
 
 meta26-Curlicue : SpiralExhibitMeta
 meta26-Curlicue = mkMeta "26" "26-curlicue-gauss" "Vol. VII · Beyond Erlangen"
   "Curlicue Fractal (Incomplete Gauss-Sum Spiral)"
   "G. H. Hardy, J. E. Littlewood, M. V. Berry & J. Goldberg" "1914 / 1988"
-  "S_N(τ) = ∑_{n=0}^{N-1} exp(i π τ n²) ,  Δφ_n = πτ(2n + 1)"
+  "S_N(τ) = ∑_{n=0}^{N-1} exp(i π τ n²)\nΔφ_n = π τ (2n + 1)"
   "Analyzed by Hardy & Littlewood (1914) for Diophantine Weyl sums and christened the 'Curlicue Fractal' by Berry & Goldberg (1988): unit steps with linearly growing turn angle self-renormalize under SL(2, ℤ)."
 
 meta27-Sacks : SpiralExhibitMeta
 meta27-Sacks = mkMeta "27" "27-sacks-prime" "Vol. VII · Beyond Erlangen"
   "Sacks Prime Spiral"
   "Robert Sacks & Leonhard Euler" "1772 / 2003"
-  "Φ(n) = (√n cos(2π√n), √n sin(2π√n)) ,  Φ(k²) = (k, 0)"
+  "Φ(n) = (√n cos(2π√n), √n sin(2π√n))\nΦ(k²) = (k, 0)"
   "Devised by software engineer Robert Sacks in 2003: mapping n to polar coordinates (√n, 2π√n) aligns all perfect squares k² on the positive real axis and bends Ulam's jagged prime diagonals into smooth quadratic arcs."
 
 meta28-LimitCycle : SpiralExhibitMeta
 meta28-LimitCycle = mkMeta "28" "28-poincare-limit-cycle" "Vol. VII · Beyond Erlangen"
   "Poincaré–Bendixson Limit-Cycle Spiral"
   "Henri Poincaré, Ivar Bendixson, Lev Landau & J. T. Stuart" "1881 / 1901 / 1958"
-  "dr/dt = r(μ - r²) ,  dθ/dt = ω   →   r_* = √μ"
+  "dr/dt = r(μ - r²) ,  dθ/dt = ω\n→  r_* = √μ"
   "Poincaré (1881) and Bendixson (1901) proved that bounded planar flows free of equilibria must spiral onto closed periodic orbits; the Stuart-Landau equation is the universal normal form of Hopf self-oscillation."
 
 meta29-Kerr : SpiralExhibitMeta
 meta29-Kerr = mkMeta "29" "29-kerr-ergosphere" "Vol. VII · Beyond Erlangen"
   "Kerr Black Hole Ergosphere & Frame-Dragging"
   "Roy P. Kerr, Josef Lense, Hans Thirring & Roger Penrose" "1918 / 1963 / 1969"
-  "r_+ < r < r_E(θ)  ⇒  g_tt = (2Mr - Σ)/Σ > 0"
+  "r_+ < r < r_E(θ)\n⇒  g_tt = (2Mr - Σ) / Σ > 0"
   "Roy Kerr's 1963 exact rotating black hole solution separates the event horizon r_+ from the oblate static limit r_E(θ); inside the ergosphere g_tt > 0 forces every observer to co-rotate and powers Penrose energy extraction."
 
 meta30-Beltrami : SpiralExhibitMeta
 meta30-Beltrami = mkMeta "30" "30-beltrami-abc-flow" "Vol. VII · Beyond Erlangen"
   "Beltrami Helical Flow (ABC Chaotic Streamlines)"
   "Eugenio Beltrami, Vladimir Arnold & Stephen Childress" "1889 / 1965 / 1970"
-  "∇ · u = 0 ,  ∇ × u = u   ⇒   (∇ × u) × u = 0"
+  "∇ · u = 0 ,  ∇ × u = u\n⇒  (∇ × u) × u = 0"
   "Beltrami (1889) constructed screw flows whose vorticity parallels velocity everywhere; Arnold (1965) and Childress (1970) showed the 3D ABC eigenfield solves steady Euler dynamics yet exhibits chaotic helical streamlines."

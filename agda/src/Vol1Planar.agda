@@ -349,40 +349,40 @@ meta06-Golden : SpiralExhibitMeta
 meta06-Golden = mkMeta "06" "06-golden-fibonacci" "Vol. I · Planar"
   "Golden & Fibonacci Spiral"
   "Leonardo of Pisa (Fibonacci) & Jacques Binet" "1202 / 1843"
-  "F_{n+2} = F_{n+1} + F_n  →  r(θ) = a · φ^(2θ/π)"
+  "F_{n+2} = F_{n+1} + F_n\n→  r(θ) = a · φ^(2θ/π)"
   "Bridges Fibonacci's 1202 'Liber Abaci' recurrence with the self-similar logarithmic spiral expanding by the golden ratio φ = (1+√5)/2 every quarter turn."
 
 meta07-Clothoid : SpiralExhibitMeta
 meta07-Clothoid = mkMeta "07" "07-euler-clothoid" "Vol. I · Planar"
   "Euler / Cornu Spiral (Clothoid)"
   "Jacob Bernoulli, Leonhard Euler, A.-J. Fresnel & M. A. Cornu" "1744 / 1874"
-  "κ(s) = a·s ,  (C(s), S(s)) = ∫(cos t²/2, sin t²/2)dt"
+  "κ(s) = a · s\n(C(s), S(s)) = ∫(cos t²/2, sin t²/2)dt"
   "Posed via elastic-beam bending by Jacob Bernoulli (1694), solved by Euler (1744), rediscovered in optical diffraction by Fresnel (1818), and plotted by Cornu (1874)."
 
 meta08-Cotes : SpiralExhibitMeta
 meta08-Cotes = mkMeta "08" "08-cotes" "Vol. I · Planar"
   "Cotes's Central-Force Spiral"
   "Isaac Newton & Roger Cotes" "1687 / 1722"
-  "1/r = A·cosh(kθ) | A·sinh(kθ) | A·exp(kθ)"
+  "1/r = A·cosh(kθ)  |  A·sinh(kθ)\n    | A·exp(kθ)"
   "Classified by Roger Cotes (1722) extending Newton's 'Principia' Book I Prop. IX: the complete family of particle orbits under an inverse-cube central force F ∝ -1/r³."
 
 meta09-Theodorus : SpiralExhibitMeta
 meta09-Theodorus = mkMeta "09" "09-theodorus" "Vol. I · Planar"
   "Spiral of Theodorus"
   "Theodorus of Cyrene & Philip J. Davis" "c. 5th c. BC"
-  "r₁ = 1 ,  r_{n+1}² = r_n² + 1  (r_n = √n)"
+  "r₁ = 1 ,  r_{n+1}² = r_n² + 1\n⇒  r_n = √n"
   "Recorded in Plato's 'Theaetetus': Theodorus proved the irrationality of √3 through √17 by adjoining unit-leg right triangles into a discrete polygonal spiral."
 
 meta10-Ulam : SpiralExhibitMeta
 meta10-Ulam = mkMeta "10" "10-ulam-prime" "Vol. I · Planar"
   "Ulam Prime Spiral"
   "Stanisław Ulam" "1963"
-  "ℕ ≅ ℤ²  square spiral, primes cluster on 4n² + bn + c"
+  "ℕ ≅ ℤ²  square lattice spiral\nprimes cluster on  4n² + bn + c"
   "Doodled by Stanisław Ulam during a 1963 scientific talk and computed on MANIAC II, revealing striking diagonal alignments of primes along quadratic polynomials."
 
 meta11-Smith : SpiralExhibitMeta
 meta11-Smith = mkMeta "11" "11-mobius-smith" "Vol. I · Complex"
   "Möbius Loxodromic Spiral & Smith Chart"
   "August Ferdinand Möbius & Phillip H. Smith" "1855 / 1939"
-  "Γ(z) = (z - 1)/(z + 1) ,  z(ℓ) = 1 + z₀·exp((-α+iβ)ℓ)"
+  "Γ(z) = (z - 1)/(z + 1)\nz(ℓ) = 1 + z₀ · exp((-α + iβ)ℓ)"
   "Unites Möbius's 1855 conformal loxodromic transformations on ℂP¹ with Phillip H. Smith's 1939 Bell Labs impedance chart where lossy transmission lines spiral to center."

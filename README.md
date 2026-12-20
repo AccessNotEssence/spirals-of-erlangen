@@ -2,7 +2,7 @@
 
 # Spirals of Erlangen
 
-### *A Formal Atlas of Mathematical Spirals: From Classical Geometry & Erlangen Group Orbits to Riemann's Critical Line, Kerr Black Holes & Beltrami Helical Flows*
+### *A Formal Atlas of Mathematical Spirals: From Classical Geometry & Erlangen Group Orbits to Riemann's Critical Line, Kerr Black Holes & Non-Archimedean Solenoids*
 
 [![Agda 2.8 (--safe & SVG Engine)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml)
 [![Arend 1.10 (HoTT Topology)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml)
@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="assets/spirals/00-unification-map.svg" width="940" alt="Grand Unification of Mathematical Spirals (Vol. I – VII)"/>
+<img src="assets/spirals/00-unification-map.svg" width="940" alt="Grand Unification of Mathematical Spirals (Vol. I – VIII)"/>
 
 </div>
 
@@ -18,13 +18,13 @@
 
 ## Architecture: Code Is Proof, Proof Is Animation (*Single Source of Truth*)
 
-This repository is a zero-frontend, self-contained **museum of 30 canonical mathematical spirals and 6 unifying symmetry & topology theorems**, formalized simultaneously across three complementary proof assistants with **100% zero `sorry`, zero `postulate`, and zero custom axioms**:
+This repository is a zero-frontend, self-contained **formal museum of canonical mathematical spirals and unifying symmetry & topology theorems**, formalized simultaneously across three complementary proof assistants with **100% zero `sorry`, zero `postulate`, and zero custom axioms**:
 
 | Proof Assistant | Mathematical Role | Verified Scope in This Repository |
 | :--- | :--- | :--- |
-| **[Agda 2.8](agda/src/MathSpirals.agda)** (`--safe --without-K`) | **Constructive Algebra & Dynamic SVG Engine** | Typed algebraic invariants across Volumes I–VII (zero postulates), Noether helical momentum, Heisenberg Nil holonomy, **plus** the pure functional SVG renderer ([`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)) compiled via `agda --js` to emit all **33 animated SVG exhibits** (including Euler-accelerated ζ(1/2 + it), Noether Killing waveguides, Heisenberg Nil staircases, and 3D RK4 Beltrami streamlines). |
-| **[Arend 1.10](arend/src/MathSpirals.ard)** (HoTT) | **Homotopy, Covering-Space & Thurston 3-Manifold Topology** | First-principles Higher Inductive Types for S¹, T², S² = ΣS¹, and S³ = ΣS²: contractibility & simple connectivity of the **Universal Covering Helix** E → S¹, Ω(S¹) = ℤ, Ω(T²) = ℤ × ℤ, S³ meridian contraction, and **Thurston's Heisenberg Nil non-abelian spiral group** ([`ThurstonNilTopology.ard`](arend/src/ThurstonNilTopology.ard)). |
-| **[Lean 4.8 + Mathlib](lean/MathSpirals.lean)** (`v4.8.0`) | **Classical Real/Complex Analysis, Number Theory, Dynamics & General Relativity** | Real & partial derivatives (`HasDerivAt`), Mathlib `riemannZeta` critical-line reflection & η-series zero equivalence, Berry–Goldberg Curlicue SL(2, ℤ) periodicity, Sacks prime spiral square alignment, Stuart–Landau limit-cycle ODE & `Tendsto` convergence, Gödel CTCs, **Roy Kerr's rotating black hole ergosphere** (r<sub>+</sub> &lt; r &lt; r<sub>E</sub>(θ) ⟹ g<sub>tt</sub> &gt; 0), Beltrami ABC eigenflows (∇·<b>u</b> = 0, ∇×<b>u</b> = <b>u</b>), and **Emmy Noether's helical conservation theorem** (J<sub>z</sub> + hP<sub>z</sub>). |
+| **[Agda 2.8](agda/src/MathSpirals.agda)** (`--safe --without-K`) | **Constructive Algebra & Dynamic SVG Engine** | Typed algebraic invariants across Volumes I–VIII (zero postulates), Noether helical momentum, Heisenberg Nil holonomy, GL(2, ℤ) continued-fraction matrices, Lamé L<sup>p</sup> shells & p-adic towers, **plus** the pure functional SVG renderer ([`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)) compiled via `agda --js` to emit every animated SVG exhibit directly from the formal catalog. |
+| **[Arend 1.10](arend/src/MathSpirals.ard)** (HoTT) | **Homotopy, Covering-Space, Thurston Nil & Solenoid Topology** | First-principles Higher Inductive Types for S¹, T², S² = ΣS¹, and S³ = ΣS²: contractibility & simple connectivity of the **Universal Covering Helix** E → S¹, Ω(S¹) = ℤ, Ω(T²) = ℤ × ℤ, S³ meridian contraction, **Thurston's Heisenberg Nil non-abelian spiral group** ([`ThurstonNilTopology.ard`](arend/src/ThurstonNilTopology.ard)), and the **Vietoris–van Dantzig p-adic Solenoid inverse-limit tower** ([`PadicSolenoid.ard`](arend/src/PadicSolenoid.ard)). |
+| **[Lean 4.8 + Mathlib](lean/MathSpirals.lean)** (`v4.8.0`) | **Real/Complex Analysis, Arithmetic Geometry, Dynamics & General Relativity** | Real & partial derivatives (`HasDerivAt`), Mathlib `riemannZeta` critical-line reflection & η-series zero equivalence, Berry–Goldberg Curlicue SL(2, ℤ) periodicity, Sacks prime spiral, Stuart–Landau limit cycles, Gödel CTCs, **Kerr black hole ergospheres** (r<sub>+</sub> &lt; r &lt; r<sub>E</sub>(θ) ⟹ g<sub>tt</sub> &gt; 0), Beltrami ABC eigenflows, **Emmy Noether's helical conservation**, **Klein Sails** in GL(2, ℤ), **Gabriel Lamé's Fibonacci Euclidean bound**, and **p-adic ultrametric isosceles triangles** on ℚ<sub>p</sub>. |
 
 ---
 
@@ -50,6 +50,8 @@ This repository is a zero-frontend, self-contained **museum of 30 canonical math
   - [Epilogue · From the Erlangen Program Toward the Langlands Horizon](#epilogue--from-the-erlangen-program-toward-the-langlands-horizon)
 - **[Volume VII · Beyond Erlangen: Zeta Zeros, Gauss Fractals, Limit Cycles, Black Holes & Fluid Helices (Exhibits #25 – #30)](#volume-vii--beyond-erlangen)**
   - [25 · Riemann ζ Critical-Line Spiral & Dirichlet Partial Sums](#25--riemann-ζ-critical-line-spiral--dirichlet-partial-sums) · [26 · Curlicue Fractal (Incomplete Gauss-Sum Spiral)](#26--curlicue-fractal-incomplete-gauss-sum-spiral) · [27 · Sacks Prime Spiral](#27--sacks-prime-spiral) · [28 · Poincaré–Bendixson Limit-Cycle Spiral](#28--poincarébendixson-limit-cycle-spiral) · [29 · Kerr Rotating Black Hole Ergosphere & Frame-Dragging](#29--kerr-rotating-black-hole-ergosphere--frame-dragging) · [30 · Beltrami Helical Flow (ABC Chaotic Streamlines)](#30--beltrami-helical-flow-abc-chaotic-streamlines)
+- **[Volume VIII · Arithmetic, Non-Archimedean & Metamathematical Horizons (Exhibits #31 – #33)](#volume-viii--arithmetic-non-archimedean--metamathematical-horizons)**
+  - [31 · Klein Sails & Caroline Series — Continued Fractions as Hyperbolic Spirals](#31--klein-sails--caroline-series--continued-fractions-as-hyperbolic-spirals) · [32 · Lamé's Theorem & the Lᵖ Superellipse Spiral](#32--lamés-theorem--the-lᵖ-superellipse-spiral) · [33 · The p-adic Solenoid & Non-Archimedean Ultrametric Spiral](#33--the-p-adic-solenoid--non-archimedean-ultrametric-spiral)
 - **[Reproducing Formal Verification, Axiom Audit & Regenerating SVGs Locally](#reproducing-formal-verification-axiom-audit--regenerating-svgs-locally)**
 
 ---
@@ -639,6 +641,56 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 ---
 
+## Volume VIII · Arithmetic, Non-Archimedean & Metamathematical Horizons
+
+*Crossing beyond real and complex continuum differential geometry, **Volume VIII** enters discrete Diophantine lattices, GL(2, ℤ) hyperbolic cutting sequences, algorithmic Euclidean complexity, and Kurt Hensel's non-Archimedean ultrametric worlds where every triangle is isosceles and solenoidal threads wind infinitely without closing.*
+
+### 31 · Klein Sails & Caroline Series — Continued Fractions as Hyperbolic Spirals
+**Felix Klein (1895) & Caroline Series (1985)**
+
+<p align="center"><img src="assets/spirals/31-klein-sails-hyperbolic.svg" width="840" alt="31 Klein Sails and Hyperbolic Continued-Fraction Spiral"/></p>
+
+<div align="center"><b>C<sub>n</sub> = ∏<sub>k=0</sub><sup>n</sup> [[a<sub>k</sub>, 1], [1, 0]] ∈ GL(2, ℤ) &emsp; |p<sub>n</sub> q<sub>n−1</sub> − p<sub>n−1</sub> q<sub>n</sub>| = 1 &emsp; p<sub>2k</sub> / q<sub>2k</sub> &lt; α &lt; p<sub>2k+1</sub> / q<sub>2k+1</sub></b></div>
+
+> **Historical Footnote — Convex Lattice Sails & Hyperbolic Cutting Geodesics:** In an 1895 Göttingen lecture (*"Über eine geometrische Auffassung der gewöhnlichen Kettenbruchentwicklung"*), **Felix Klein** imagined driving pegs into every nonzero integer lattice point of ℤ² and stretching two taut threads on either side of an irrational ray y = αx: the vertices of the lower and upper convex hulls—christened **Klein's Sails**—are *precisely* the even and odd continued-fraction convergents (q<sub>2k</sub>, p<sub>2k</sub>) and (q<sub>2k+1</sub>, p<sub>2k+1</sub>), alternating across the ray with unimodular determinant p<sub>n</sub> q<sub>n−1</sub> − p<sub>n−1</sub> q<sub>n</sub> = (−1)<sup>n+1</sup>! Ninety years later, **Caroline Series** (1985, *"The Modular Surface and Continued Fractions"*, *Journal of the London Mathematical Society*) unveiled its hyperbolic dual on ℍ²: lifting the Farey tessellation into the hyperbolic plane turns every continued fraction [a<sub>0</sub>; a<sub>1</sub>, a<sub>2</sub>, …] into the left-right **cutting sequence** L<sup>a<sub>0</sub></sup> R<sup>a<sub>1</sub></sup> L<sup>a<sub>2</sub></sup> … of a geodesic spiraling asymptotically into the irrational boundary cusp α!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`cf-step-is-mat2Mul`](agda/src/Vol8ArithmeticHorizons.agda), [`cf-step-det-alternates`](agda/src/Vol8ArithmeticHorizons.agda) & [`cf-convergents-unimodular-sq`](agda/src/Vol8ArithmeticHorizons.agda)
+  - **Lean 4 (Mathlib)** — [`cfStepGL`](lean/MathSpirals/Vol8ArithmeticHorizons.lean) (`GL (Fin 2) ℤ`), [`cfConvergentGL_eq_frame`](lean/MathSpirals/Vol8ArithmeticHorizons.lean), [`cfConvergent_det_alternating`](lean/MathSpirals/Vol8ArithmeticHorizons.lean), [`cfConvergent_unimodular_abs`](lean/MathSpirals/Vol8ArithmeticHorizons.lean) & [`klein_sails_even_below_and_odd_above`](lean/MathSpirals/Vol8ArithmeticHorizons.lean)
+
+---
+
+### 32 · Lamé's Theorem & the Lᵖ Superellipse Spiral
+**Gabriel Lamé (1818 & 1844)**
+
+<p align="center"><img src="assets/spirals/32-lame-superellipse-spiral.svg" width="840" alt="32 Lame Theorem and Lp Superellipse Spiral"/></p>
+
+<div align="center"><b>euclidSteps(a, b) = n &ensp; (a &gt; b &gt; 0) &emsp; ⟹ &emsp; a ≥ F<sub>n+2</sub>, &ensp; b ≥ F<sub>n+1</sub> &emsp; | &emsp; |x / a|<sup>p</sup> + |y / b|<sup>p</sup> = 1</b></div>
+
+> **Historical Footnote — The Engineer Who Bridged Lᵖ Metric Geometry and Algorithmic Complexity:** Few mathematicians left twin legacies in two more distant eras than **Gabriel Lamé**. As a 23-year-old École Polytechnique graduate in 1818 (*Examen des différentes méthodes employées pour résoudre les problèmes de géométrie*), Lamé generalized Apollonius's ellipse into the L<sup>p</sup> curve family |x/a|<sup>p</sup> + |y/b|<sup>p</sup> = 1—continuously morphing across four-cusped astroids (p = 1/2), Manhattan taxicab diamonds (p = 1), Euclidean circles (p = 2), and Piet Hein's architectural **squircles** (p = 4 → ∞). Twenty-six years later in 1844 (*"Note sur la limite du nombre des divisions dans la recherche du plus grand commun diviseur entre deux nombres entiers"*, *Comptes Rendus*), Lamé founded **computational complexity theory**: proving that Euclid's GCD algorithm never exceeds five times the decimal digit count of the smaller input because consecutive **Fibonacci pairs (F<sub>n+2</sub>, F<sub>n+1</sub>)** form the unique slowest-possible logarithmic spiral descent!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`lame-fib-unit-quotient-step`](agda/src/Vol8ArithmeticHorizons.agda), [`euclidStepsNat`](agda/src/Vol8ArithmeticHorizons.agda) (`lame-fib-steps-1..7`) & [`lame-superellipse-Lp-invariant`](agda/src/Vol8ArithmeticHorizons.agda)
+  - **Lean 4 (Mathlib)** — [`lame_euclidean_fib_lower_bound`](lean/MathSpirals/Vol8ArithmeticHorizons.lean), [`lame_theorem_exact`](lean/MathSpirals/Vol8ArithmeticHorizons.lean), [`lame_fibonacci_worst_case_sharp`](lean/MathSpirals/Vol8ArithmeticHorizons.lean) & [`lameSuperellipse_on_Lp_shell`](lean/MathSpirals/Vol8ArithmeticHorizons.lean)
+
+---
+
+### 33 · The p-adic Solenoid & Non-Archimedean Ultrametric Spiral
+**Kurt Hensel (1897), Leopold Vietoris (1927) & David van Dantzig (1930)**
+
+<p align="center"><img src="assets/spirals/33-padic-solenoid.svg" width="840" alt="33 The p-adic Solenoid and Ultrametric Spiral"/></p>
+
+<div align="center"><b>|x + y|<sub>p</sub> ≤ max(|x|<sub>p</sub>, |y|<sub>p</sub>) &emsp; Σ<sub>p</sub> = lim<sub>←</sub> (… ⟶<sub>×p</sub> ℝ / p<sup>n</sup>ℤ ⟶<sub>×p</sub> S¹) &emsp; |p<sup>n</sup>|<sub>p</sub> = p<sup>−n</sup> ⟶ 0</b></div>
+
+> **Historical Footnote — Where Every Triangle Is Isosceles and Compact Threads Never Close:** In 1897 **Kurt Hensel** (*"Über eine neue Begründung der Theorie der algebraischen Zahlen"*) transplanted power-series expansions from Riemann surfaces into arithmetic, creating the field of **p-adic numbers** ℚ<sub>p</sub> where high powers p<sup>n</sup> become *microscopically small* (|p<sup>n</sup>|<sub>p</sub> = p<sup>−n</sup> → 0) and the **strong ultrametric inequality** |x + y|<sub>p</sub> ≤ max(|x|<sub>p</sub>, |y|<sub>p</sub>) forces **every triangle in ℚ<sub>p</sub> to be isosceles**! Topologizing this arithmetic hierarchy, **Leopold Vietoris (1927)** and **David van Dantzig (1930, *"Über topologisch homogene Kontinua"*)** constructed the **p-adic solenoid** Σ<sub>p</sub> = (ℝ × ℤ<sub>p</sub>) / ℤ = lim<sub>←</sub> S¹ via iterated degree-p circle coverings: embedded inside a 3D solid torus (later revived as the **Smale–Williams hyperbolic strange attractor**), Σ<sub>p</sub> is a compact, connected 1-dimensional abelian group whose cross-section is a totally disconnected Cantor set ℤ<sub>p</sub> and whose dense solenoidal leaves wind forever without path-closing!
+
+- **Formal Verification:**
+  - **Arend (HoTT)** — [`circleWrap`](arend/src/PadicSolenoid.ard), [`circleWrap_degree`](arend/src/PadicSolenoid.ard), [`PadicSolenoid`](arend/src/PadicSolenoid.ard), [`solenoidLoop_tower_law`](arend/src/PadicSolenoid.ard) & [`dyadicSolenoid_unit_loop_obstruction`](arend/src/PadicSolenoid.ard)
+  - **Agda (`--safe`)** — [`solenoid-tower-comp`](agda/src/Vol8ArithmeticHorizons.agda), [`solenoid-thread-two-stage`](agda/src/Vol8ArithmeticHorizons.agda) & [`hensel-tree-branch-diff`](agda/src/Vol8ArithmeticHorizons.agda)
+  - **Lean 4 (Mathlib)** — [`padic_strong_ultrametric_inequality`](lean/MathSpirals/Vol8ArithmeticHorizons.lean), [`padic_every_triangle_is_isosceles`](lean/MathSpirals/Vol8ArithmeticHorizons.lean) & [`padic_solenoid_fiber_contraction`](lean/MathSpirals/Vol8ArithmeticHorizons.lean) over `ℚ_[p]`
+
+---
+
 ## Repository Layout
 
 ```text
@@ -646,10 +698,10 @@ spirals-of-erlangen/
 ├── README.md                        # Encyclopedia exhibition hall (Unicode math + 3-language formal proofs)
 ├── LICENSE
 ├── .github/workflows/
-│   ├── agda.yml                     # Green-light CI #1: Agda 2.8 (--safe) + 33-SVG regeneration check
-│   ├── arend.yml                    # Green-light CI #2: Arend 1.10 HoTT & Thurston Nil topology verification
-│   └── lean.yml                     # Green-light CI #3: Lean 4.8 + Mathlib real/complex/GR/fluid build
-├── assets/spirals/                  # 33 animated museum SVGs emitted directly by Agda (00..30 + Vol. VI V & VI)
+│   ├── agda.yml                     # Green-light CI #1: Agda 2.8 (--safe) + dynamic SVG regeneration check
+│   ├── arend.yml                    # Green-light CI #2: Arend 1.10 HoTT, Thurston Nil & p-adic Solenoid build
+│   └── lean.yml                     # Green-light CI #3: Lean 4.8 + Mathlib analysis, GR, GL(2,ℤ) & p-adic build
+├── assets/spirals/                  # Animated museum SVGs emitted directly by Agda (00..33 + Vol. VI V & VI)
 ├── agda/                            # Agda 2.8 (--safe --without-K, zero postulates)
 │   ├── MathSpirals.agda-lib
 │   ├── emit-svgs.js                 # Thin I/O writer outputting Agda's compiled allSvgFiles strings
@@ -662,7 +714,8 @@ spirals-of-erlangen/
 │       ├── Vol5GodelCTC.agda        # Exhibit 24 Gödel metric tensor & supercritical CTC sign-flip proof
 │       ├── Vol6Unification.agda     # Theorems I–VI: Inversion, Halley, Cesàro, Erlangen, Noether & Nil
 │       ├── Vol7BeyondErlangen.agda  # Exhibits 25–30: Riemann ζ, Curlicue, Sacks, Limit Cycle, Kerr, Beltrami
-│       └── Render/                  # Pure --safe Agda SVG layout, Euler-η acceleration, RK4 & animation engine
+│       ├── Vol8ArithmeticHorizons.agda # Exhibits 31–33: Klein Sails GL(2,ℤ), Lamé Lᵖ & Euclid, p-adic tower
+│       └── Render/                  # Pure --safe Agda SVG layout, Euler-η, Poincaré disk, RK4 & animations
 ├── arend/                           # Arend 1.10 (pure HoTT, zero external dependencies)
 │   ├── arend.yaml
 │   └── src/
@@ -671,11 +724,13 @@ spirals-of-erlangen/
 │       ├── TorusWinding.ard         # T² ≃ S¹ × S¹, (p, q)-toroidal spirals, exact bidegree Ω(T²) = ℤ × ℤ
 │       ├── HopfSpiral.ard           # Coherent S¹ H-space phase multiplication & Hopf fiber winding charge
 │       ├── IsometricHelix.ard       # Erlangen–Lie 1-parameter orbits & von Neumann–Schoenberg screw lines
-│       └── ThurstonNilTopology.ard  # Poincaré–Thurston trichotomy: E & S³ vs abelian T² vs non-abelian Nil
+│       ├── ThurstonNilTopology.ard  # Poincaré–Thurston trichotomy: E & S³ vs abelian T² vs non-abelian Nil
+│       └── PadicSolenoid.ard        # Vietoris–van Dantzig p-adic solenoid inverse limit & leaf obstruction
 └── lean/                            # Lean 4.8.0 + Mathlib v4.8.0
     ├── lean-toolchain
     ├── lakefile.lean
     ├── MathSpirals.lean
+    ├── AxiomAudit.lean              # Zero-sorry / zero-custom-axiom audit across all flagship theorems
     └── MathSpirals/
         ├── Vol1Planar.lean          # Real derivatives, golden ratio φ² = φ+1, Smith Chart over ℂ
         ├── Vol2Space.lean           # Frenet speed/curvature/torsion, Lancret via HasDerivAt, DNA chord law
@@ -683,7 +738,8 @@ spirals-of-erlangen/
         ├── Vol4InfiniteDim.lean     # Arbitrary InnerProductSpace Schoenberg & Wiener helices, quantum ℓ²
         ├── Vol5GodelCTC.lean        # Real-analytic proof of g_φφ(ω, r) < 0 ↔ r > (2/ω)ln(1 + √2)
         ├── Vol6Unification.lean     # Theorems I–VI incl. Noether HasDerivAt helical conservation & Nil
-        └── Vol7BeyondErlangen.lean  # Exhibits 25–30: riemannZeta, Curlicue, Sacks, Limit Cycle, Kerr, ABC
+        ├── Vol7BeyondErlangen.lean  # Exhibits 25–30: riemannZeta, Curlicue, Sacks, Limit Cycle, Kerr, ABC
+        └── Vol8ArithmeticHorizons.lean # Exhibits 31–33: Klein Sails GL(2,ℤ), Lamé fib bound & Lᵖ, Padic ℚ_p
 ```
 
 ---
@@ -691,17 +747,18 @@ spirals-of-erlangen/
 ## Reproducing Formal Verification, Axiom Audit & Regenerating SVGs Locally
 
 ```bash
-# 1. Agda 2.8: Verify all volumes under --safe --without-K & regenerate all 33 animated SVGs
+# 1. Agda 2.8: Verify all volumes under --safe --without-K & regenerate all animated SVGs
 cd agda
 agda --js --js-cjs --compile-dir=_build src/MathSpirals.agda
 node emit-svgs.js
 
-# 2. Arend 1.10: Verify Homotopy Type Theory & Thurston Nil spiral topology (< 1 second)
+# 2. Arend 1.10: Verify Homotopy Type Theory, Thurston Nil & p-adic Solenoid topology (< 1 second)
 cd ../arend
 java -jar Arend.jar arend.yaml
 
-# 3. Lean 4.8 + Mathlib: Fetch precompiled Mathlib cache, verify all 7 volumes & audit axioms
+# 3. Lean 4.8 + Mathlib: Fetch precompiled Mathlib cache, verify all volumes & run #print axioms audit
 cd ../lean
 lake exe cache get
 lake build
+lake env lean AxiomAudit.lean
 ```

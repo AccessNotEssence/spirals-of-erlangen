@@ -112,19 +112,19 @@ meta21-Schoenberg : SpiralExhibitMeta
 meta21-Schoenberg = mkMeta "21" "21-hilbert-schoenberg" "Vol. IV · Infinite-Dim (ℋ)"
   "Hilbert Space Screw Line (von Neumann–Schoenberg Helix)"
   "Andrey Kolmogorov, John von Neumann & I. J. Schoenberg" "1940 / 1941"
-  "‖f(t + h) - f(s + h)‖_ℋ = ‖f(t) - f(s)‖_ℋ"
+  "‖f(t + h) - f(s + h)‖_ℋ\n  = ‖f(t) - f(s)‖_ℋ"
   "In 1940–1941 Kolmogorov, von Neumann, and Schoenberg classified all isometric helices in infinite-dimensional Hilbert space via spectral Bochner measures."
 
 meta22-Brownian : SpiralExhibitMeta
 meta22-Brownian = mkMeta "22" "22-brownian-helix" "Vol. IV · Infinite-Dim (L²)"
   "Wiener & Fractional Brownian Helix in L²(Ω)"
   "Norbert Wiener, Andrey Kolmogorov & Benoit Mandelbrot" "1923 / 1940 / 1968"
-  "‖B_H(t) - B_H(s)‖_{L²(Ω)} = |t - s|^H ,  H ∈ (0, 1)"
+  "‖B_H(t) - B_H(s)‖_{L²(Ω)} = |t - s|^H\nH ∈ (0, 1)"
   "Kolmogorov realized in 1940 that stochastic Brownian motion is a deterministic geometrical helix in L²(Ω) turning at 90° everywhere; Mandelbrot & Van Ness (1968) generalized it to H ∈ (0,1)."
 
 meta23-Quantum : SpiralExhibitMeta
 meta23-Quantum = mkMeta "23" "23-quantum-unitary" "Vol. IV · Infinite-Dim (ℓ²)"
   "Quantum Unitary Evolution Spiral"
   "Erwin Schrödinger & Marshall H. Stone" "1926 / 1932"
-  "|ψ(t)⟩ = exp(-iHt)|ψ₀⟩ = ∑ c_n exp(-i E_n t)|n⟩ ∈ ℓ²"
+  "|ψ(t)⟩ = exp(-iHt)|ψ₀⟩\n  = ∑ c_n exp(-i E_n t)|n⟩ ∈ ℓ²"
   "By Stone's 1932 theorem on 1-parameter unitary groups, Schrödinger's time evolution traces an infinite-dimensional quasi-periodic isometric helix on the Hilbert sphere in ℓ²."

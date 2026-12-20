@@ -141,5 +141,5 @@ meta24-GodelCTC : SpiralExhibitMeta
 meta24-GodelCTC = mkMeta "24" "24-godel-ctc" "Vol. V · Lorentzian Spacetime"
   "Gödel Rotating Universe & Closed Timelike Curve (CTC)"
   "Kurt Gödel" "1949"
-  "g_φφ(r) = (2/ω²)sinh²(ωr/2)(1 - sinh²(ωr/2)) < 0  for  r > r_c"
+  "g_φφ(r) = (2/ω²) sinh²(ωr/2)\n  · (1 - sinh²(ωr/2)) < 0  (r > r_c)"
   "Presented by Kurt Gödel in 1949 for Albert Einstein's 70th-birthday Festschrift: cosmic rotation tilts future light cones outward until, past r_c = (2/ω)ln(1+√2), azimuthal circles become time machines (CTCs)."

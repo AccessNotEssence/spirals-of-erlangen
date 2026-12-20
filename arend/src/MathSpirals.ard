@@ -7,6 +7,7 @@
 --   4. HopfSpiral          : Coherent S^1 H-space phase multiplication & Hopf fiber topological charge
 --   5. IsometricHelix      : Erlangen-Lie 1-parameter orbits & von Neumann-Schoenberg screw lines
 --   6. ThurstonNilTopology : Poincare-Thurston topological trichotomy (E/S^3 vs T^2 vs non-abelian Nil)
+--   7. PadicSolenoid       : Vietoris-van Dantzig p-adic solenoid inverse-limit tower & leaf obstruction
 
 \import HoTTFoundation
 \import UniversalCover
@@ -14,3 +15,4 @@
 \import HopfSpiral
 \import IsometricHelix
 \import ThurstonNilTopology
+\import PadicSolenoid

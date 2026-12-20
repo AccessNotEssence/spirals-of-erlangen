@@ -141,6 +141,30 @@ packLines maxCol cur (suc n) (w ∷ ws) with maxCol < (suc n + 1 + strLen w)
 wrapText : Nat → String → List String
 wrapText maxCol s = packLines maxCol "" 0 (wordsOf s)
 
+splitNewlinesAux : List Char → List Char → List String
+splitNewlinesAux [] []        = []
+splitNewlinesAux [] (x ∷ xs)  = primStringFromList (reverseList (x ∷ xs)) ∷ []
+splitNewlinesAux (c ∷ cs) cur with charIs c "\n"
+... | false = splitNewlinesAux cs (c ∷ cur)
+... | true  with cur
+...   | []       = splitNewlinesAux cs []
+...   | (x ∷ xs) = primStringFromList (reverseList (x ∷ xs)) ∷ splitNewlinesAux cs []
+
+splitNewlines : String → List String
+splitNewlines s = splitNewlinesAux (primStringToList s) []
+
+wrapSingleFormulaLine : Nat → String → List String
+wrapSingleFormulaLine maxCol line with maxCol < strLen line
+... | false = line ∷ []
+... | true  = wrapText maxCol line
+
+wrapFormulaLines : Nat → List String → List String
+wrapFormulaLines _      []       = []
+wrapFormulaLines maxCol (l ∷ ls) = wrapSingleFormulaLine maxCol l ++ wrapFormulaLines maxCol ls
+
+wrapFormula : Nat → String → List String
+wrapFormula maxCol s = wrapFormulaLines maxCol (splitNewlines s)
+
 renderTextLines : Float → Float → Float → String → String → List String → String
 renderTextLines _ _  _  _    _     []       = ""
 renderTextLines x y₀ dy size color (l ∷ ls) =
@@ -149,6 +173,15 @@ renderTextLines x y₀ dy size color (l ∷ ls) =
   "\" font-family=\"'Segoe UI', system-ui, -apple-system, sans-serif\">" ++s
   xmlEscape l ++s "</text>\n" ++s
   renderTextLines x (y₀ +f dy) dy size color ls
+
+renderMonoLines : Float → Float → Float → String → String → List String → String
+renderMonoLines _ _  _  _    _     []       = ""
+renderMonoLines x y₀ dy size color (l ∷ ls) =
+  "<text xml:space=\"preserve\" x=\"" ++s fmtF x ++s "\" y=\"" ++s fmtF y₀ ++s
+  "\" fill=\"" ++s color ++s "\" font-size=\"" ++s size ++s
+  "\" font-weight=\"600\" font-family=\"'Consolas', 'Courier New', monospace\">" ++s
+  xmlEscape l ++s "</text>\n" ++s
+  renderMonoLines x (y₀ +f dy) dy size color ls
 
 -- ============================================================================
 -- 3. 2D / 3D / 4D Projections & Parametric Curve Sampling
@@ -244,6 +277,9 @@ vol6Palette = mkPalette "#fbbf24" "#38bdf8" "#422006"
 vol7Palette : Palette
 vol7Palette = mkPalette "#fb923c" "#38bdf8" "#431407"
 
+vol8Palette : Palette
+vol8Palette = mkPalette "#14b8a6" "#facc15" "#042f2e"
+
 svgCircle : Float → Float → Float → String → String → String → String
 svgCircle cx cy r stroke fill extra =
   "<circle cx=\"" ++s fmtF cx ++s "\" cy=\"" ++s fmtF cy ++s "\" r=\"" ++s fmtF r ++s
@@ -306,25 +342,29 @@ staticSubCurveSVG pathD color extra with primStringEquality pathD ""
 ... | false =
   "<path d=\"" ++s pathD ++s "\" fill=\"none\" stroke=\"" ++s color ++s "\" " ++s extra ++s "/>\n"
 
--- Complete 840x480 Museum Exhibit Card with animated stage + historical plaque
+-- Complete 880x504 Museum Exhibit Card with animated stage + multi-line equation plaque
 renderExhibitCard : SpiralExhibitMeta → Palette → String → String → String
 renderExhibitCard meta pal gridSvg stageBodySvg =
   let open SpiralExhibitMeta meta
       open Palette pal
       glowId     = "glow-" ++s exhibitNo
+      eqClipId   = "eq-clip-" ++s exhibitNo
       badgeLabel = if primStringEquality volume "Vol. VI · Theorem Set"
                    then (volume ++s " " ++s exhibitNo)
                    else (volume ++s " · #" ++s exhibitNo)
-      rawBadgeW  = 24.0 +f (primNatToFloat (strLen badgeLabel) *f 6.9)
-      badgeW     = if rawBadgeW <f 172.0 then 172.0 else (if 256.0 <f rawBadgeW then 256.0 else rawBadgeW)
-      titleLines = wrapText 27 title
-      discLines  = wrapText 36 (discoverers ++s " (" ++s year ++s ")")
-      noteLines  = wrapText 40 historicalNote
-      discY      = 128.0 +f (primNatToFloat (listLen titleLines) *f 22.0)
-      eqBoxY     = discY +f 20.0 +f (primNatToFloat (listLen discLines) *f 16.0)
-      noteHdrY   = eqBoxY +f 62.0
+      rawBadgeW  = 28.0 +f (primNatToFloat (strLen badgeLabel) *f 6.8)
+      badgeW     = if rawBadgeW <f 172.0 then 172.0 else (if 296.0 <f rawBadgeW then 296.0 else rawBadgeW)
+      titleLines = wrapText 29 title
+      discLines  = wrapText 42 (discoverers ++s " (" ++s year ++s ")")
+      eqLines    = wrapFormula 38 formulaDisplay
+      eqLineCnt  = listLen eqLines
+      eqBoxH     = 27.0 +f (primNatToFloat (if eqLineCnt < 1 then 1 else eqLineCnt) *f 15.5)
+      noteLines  = wrapText 45 historicalNote
+      discY      = 124.0 +f (primNatToFloat (listLen titleLines) *f 21.5)
+      eqBoxY     = discY +f 19.0 +f (primNatToFloat (listLen discLines) *f 15.0)
+      noteHdrY   = eqBoxY +f eqBoxH +f 17.0
   in concatStr
-    ( "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 840 480\" width=\"840\" height=\"480\">\n"
+    ( "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 880 504\" width=\"880\" height=\"504\">\n"
     ∷ "<defs>\n"
     ∷ "  <radialGradient id=\"bg-" ++s exhibitNo ++s "\" cx=\"32%\" cy=\"50%\" r=\"65%\">\n"
     ∷ "    <stop offset=\"0%\" stop-color=\"#0f172a\"/>\n"
@@ -334,7 +374,8 @@ renderExhibitCard meta pal gridSvg stageBodySvg =
     ∷ "    <feGaussianBlur stdDeviation=\"2.6\" result=\"blur\"/>\n"
     ∷ "    <feMerge><feMergeNode in=\"blur\"/><feMergeNode in=\"SourceGraphic\"/></feMerge>\n"
     ∷ "  </filter>\n"
-    ∷ "  <clipPath id=\"stage-clip-" ++s exhibitNo ++s "\"><rect x=\"22\" y=\"22\" width=\"488\" height=\"436\" rx=\"14\"/></clipPath>\n"
+    ∷ "  <clipPath id=\"stage-clip-" ++s exhibitNo ++s "\"><rect x=\"22\" y=\"22\" width=\"488\" height=\"460\" rx=\"14\"/></clipPath>\n"
+    ∷ "  <clipPath id=\"" ++s eqClipId ++s "\"><rect x=\"545\" y=\"" ++s fmtF eqBoxY ++s "\" width=\"294\" height=\"" ++s fmtF eqBoxH ++s "\" rx=\"8\"/></clipPath>\n"
     ∷ "  <style>\n"
     ∷ "    .spiral-draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw-" ++s exhibitNo ++s " 7s ease-in-out infinite; }\n"
     ∷ "    .pulse-node { animation: pulse-" ++s exhibitNo ++s " 2.8s ease-in-out infinite; }\n"
@@ -343,36 +384,37 @@ renderExhibitCard meta pal gridSvg stageBodySvg =
     ∷ "  </style>\n"
     ∷ "</defs>\n"
     -- Outer museum frame
-    ∷ "<rect width=\"840\" height=\"480\" rx=\"18\" fill=\"url(#bg-" ++s exhibitNo ++s ")\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n"
+    ∷ "<rect width=\"880\" height=\"504\" rx=\"18\" fill=\"url(#bg-" ++s exhibitNo ++s ")\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n"
     -- Left visual stage border
-    ∷ "<rect x=\"22\" y=\"22\" width=\"488\" height=\"436\" rx=\"14\" fill=\"#070b15\" stroke=\"#172033\" stroke-width=\"1\"/>\n"
+    ∷ "<rect x=\"22\" y=\"22\" width=\"488\" height=\"460\" rx=\"14\" fill=\"#070b15\" stroke=\"#172033\" stroke-width=\"1\"/>\n"
     ∷ "<g clip-path=\"url(#stage-clip-" ++s exhibitNo ++s ")\">\n"
     ∷ gridSvg
     ∷ stageBodySvg
     ∷ "</g>\n"
-    -- Right museum plaque
-    ∷ "<rect x=\"526\" y=\"22\" width=\"292\" height=\"436\" rx=\"14\" fill=\"#0b1120\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n"
-    ∷ "<rect x=\"526\" y=\"22\" width=\"292\" height=\"5\" rx=\"2.5\" fill=\"" ++s primary ++s "\"/>\n"
+    -- Right museum plaque (332px wide, inner column x = 544..840 = 296px)
+    ∷ "<rect x=\"526\" y=\"22\" width=\"332\" height=\"460\" rx=\"14\" fill=\"#0b1120\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n"
+    ∷ "<rect x=\"526\" y=\"22\" width=\"332\" height=\"5\" rx=\"2.5\" fill=\"" ++s primary ++s "\"/>\n"
     -- Volume & Exhibit pill
-    ∷ "<rect x=\"544\" y=\"42\" width=\"" ++s fmtF badgeW ++s "\" height=\"24\" rx=\"12\" fill=\"" ++s badgeBg ++s "\" stroke=\"" ++s primary ++s "\" stroke-opacity=\"0.55\" stroke-width=\"1\"/>\n"
-    ∷ "<text x=\"556\" y=\"58\" fill=\"" ++s primary ++s "\" font-size=\"10.8\" font-weight=\"700\" letter-spacing=\"0.4\" font-family=\"'Segoe UI', system-ui, sans-serif\">"
+    ∷ "<rect x=\"544\" y=\"40\" width=\"" ++s fmtF badgeW ++s "\" height=\"24\" rx=\"12\" fill=\"" ++s badgeBg ++s "\" stroke=\"" ++s primary ++s "\" stroke-opacity=\"0.55\" stroke-width=\"1\"/>\n"
+    ∷ "<text x=\"556\" y=\"56\" fill=\"" ++s primary ++s "\" font-size=\"10.5\" font-weight=\"700\" letter-spacing=\"0.35\" font-family=\"'Segoe UI', system-ui, sans-serif\">"
       ++s xmlEscape badgeLabel ++s "</text>\n"
     -- Exhibit title
-    ∷ renderTextLines 544.0 92.0 22.0 "17.5" "#f8fafc" titleLines
+    ∷ renderTextLines 544.0 89.0 21.5 "17.0" "#f8fafc" titleLines
     -- Discoverers & date
     ∷ "<text x=\"544\" y=\"" ++s fmtF (discY -f 4.0) ++s "\" fill=\"#64748b\" font-size=\"10\" font-weight=\"700\" letter-spacing=\"1.1\" font-family=\"'Segoe UI', sans-serif\">DISCOVERED BY</text>\n"
-    ∷ renderTextLines 544.0 (discY +f 13.0) 15.5 "12" "#cbd5e1" discLines
-    -- Canonical Formula Pill
-    ∷ "<rect x=\"544\" y=\"" ++s fmtF eqBoxY ++s "\" width=\"256\" height=\"44\" rx=\"8\" fill=\"#060913\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n"
-    ∷ "<text x=\"554\" y=\"" ++s fmtF (eqBoxY +f 15.0) ++s "\" fill=\"#64748b\" font-size=\"9.5\" font-weight=\"700\" letter-spacing=\"1\" font-family=\"monospace\">CANONICAL EQUATION</text>\n"
-    ∷ "<text x=\"554\" y=\"" ++s fmtF (eqBoxY +f 33.0) ++s "\" fill=\"" ++s primary ++s "\" font-size=\"11.5\" font-weight=\"600\" font-family=\"'Consolas', 'Courier New', monospace\">"
-      ++s xmlEscape formulaDisplay ++s "</text>\n"
+    ∷ renderTextLines 544.0 (discY +f 13.0) 15.0 "11.8" "#cbd5e1" discLines
+    -- Multi-line Canonical Formula Box
+    ∷ "<rect x=\"544\" y=\"" ++s fmtF eqBoxY ++s "\" width=\"296\" height=\"" ++s fmtF eqBoxH ++s "\" rx=\"8\" fill=\"#060913\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n"
+    ∷ "<g clip-path=\"url(#" ++s eqClipId ++s ")\">\n"
+    ∷ "<text x=\"555\" y=\"" ++s fmtF (eqBoxY +f 14.5) ++s "\" fill=\"#64748b\" font-size=\"9.5\" font-weight=\"700\" letter-spacing=\"1\" font-family=\"monospace\">CANONICAL EQUATION</text>\n"
+    ∷ renderMonoLines 555.0 (eqBoxY +f 31.5) 15.5 "10.8" primary eqLines
+    ∷ "</g>\n"
     -- Historical Discovery Footnote
     ∷ "<text x=\"544\" y=\"" ++s fmtF noteHdrY ++s "\" fill=\"#64748b\" font-size=\"10\" font-weight=\"700\" letter-spacing=\"1.1\" font-family=\"'Segoe UI', sans-serif\">HISTORICAL FOOTNOTE</text>\n"
-    ∷ renderTextLines 544.0 (noteHdrY +f 17.0) 15.5 "11.4" "#94a3b8" noteLines
+    ∷ renderTextLines 544.0 (noteHdrY +f 16.0) 15.0 "11.2" "#94a3b8" noteLines
     -- Footer verification stamp
-    ∷ "<line x1=\"544\" y1=\"422\" x2=\"800\" y2=\"422\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n"
-    ∷ "<circle cx=\"551\" cy=\"438\" r=\"3.5\" fill=\"#22c55e\"/>\n"
-    ∷ "<text x=\"561\" y=\"442\" fill=\"#94a3b8\" font-size=\"10.2\" font-family=\"'Consolas', monospace\">Agda 2.8 · Arend 1.10 · Lean 4.8</text>\n"
+    ∷ "<line x1=\"544\" y1=\"446\" x2=\"840\" y2=\"446\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n"
+    ∷ "<circle cx=\"551\" cy=\"463\" r=\"3.5\" fill=\"#22c55e\"/>\n"
+    ∷ "<text x=\"561\" y=\"467\" fill=\"#94a3b8\" font-size=\"10.2\" font-family=\"'Consolas', monospace\">Agda 2.8 · Arend 1.10 · Lean 4.8</text>\n"
     ∷ "</svg>\n"
     ∷ [] )

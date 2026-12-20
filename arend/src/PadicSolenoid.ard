@@ -1,0 +1,118 @@
+-- | Exhibit #33: The p-adic Solenoid & Non-Archimedean Inverse-Limit Tower in HoTT.
+--   Historical lineage:
+--   * Kurt Hensel (1897, p-adic numbers & projective residue towers Z/p^n Z)
+--   * Leopold Vietoris (1927) & David van Dantzig (1930, "Ueber topologisch homogene Kontinua":
+--     the p-adic solenoid Sigma_p = lim_<- (S^1 <-x p- S^1 <-x p- ...), a compact connected
+--     1-dimensional topological group that is neither locally connected nor path-connected).
+
+\import HoTTFoundation
+\import UniversalCover
+\import ThurstonNilTopology
+
+-- ============================================================================
+-- 1. Functorial Path Composition & Positive Winding Homomorphism
+-- ============================================================================
+
+\func pmap_*> {A B : \Type} (f : A -> B) {a1 a2 a3 : A} (p : a1 = a2) (q : a2 = a3)
+  : pmap f (p *> q) = pmap f p *> pmap f q \elim q
+  | idp => idp
+
+\func wind_pos_add (a b : Nat) : wind (pos (a Nat.+ b)) = wind (pos a) *> wind (pos b) \elim b
+  | 0 => inv (*>_idp (wind (pos a)))
+  | suc b' =>
+      pmap (\lam r => r *> ploop) (wind_pos_add a b')
+      *> *>-assoc (wind (pos a)) (wind (pos b')) ploop
+
+-- ============================================================================
+-- 2. Degree-p Circle Covering Map `circleWrap p : S^1 -> S^1` (z |-> z^p)
+-- ============================================================================
+
+\func circleWrap (p : Nat) (x : Sphere1) : Sphere1 \elim x
+  | base1 => base1
+  | loop i => wind (pos p) @ i
+
+\func pmap_circleWrap_ploop (p : Nat) : pmap (circleWrap p) ploop = wind (pos p) => idp
+
+-- | Theorem 33.A (Exact Topological Degree on pi_1(S^1) = Z):
+--   The p-fold covering map `circleWrap p` acts on the fundamental loop with winding degree +p.
+\func circleWrap_degree (p : Nat) : encode base1 (pmap (circleWrap p) ploop) = pos p =>
+  encode_wind (pos p)
+
+-- | Theorem 33.B (Multiplicative Action on Positive Windings):
+--   Wrapping a k-turn loop around the degree-p map yields a (p * k)-turn loop.
+\func pmap_circleWrap_wind_pos (p k : Nat)
+  : pmap (circleWrap p) (wind (pos k)) = wind (pos (p Nat.* k)) \elim k
+  | 0 => idp
+  | suc k' =>
+      pmap_*> (circleWrap p) (wind (pos k')) ploop
+      *> pmap (\lam r => r *> wind (pos p)) (pmap_circleWrap_wind_pos p k')
+      *> inv (wind_pos_add (p Nat.* k') p)
+
+-- ============================================================================
+-- 3. Sequential Homotopy Inverse Limit Skeleton & the p-adic Solenoid Sigma_p
+-- ============================================================================
+
+\record SeqInverseTower
+  | Level (n : Nat) : \Type
+  | bond (n : Nat) : Level (suc n) -> Level n
+
+-- | Homotopy Sequential Inverse Limit: coherent infinite threads (x_0, x_1, x_2, ...)
+--   equipped with witnessing paths bond_n(x_{n+1}) = x_n at every level of the tower.
+\record SeqHomotopyLimit (T : SeqInverseTower)
+  | threadPt (n : Nat) : T.Level n
+  | threadCoh (n : Nat) : T.bond n (threadPt (suc n)) = threadPt n
+
+-- | Vietoris-van Dantzig p-adic Solenoid Tower: ... -x p-> S^1 -x p-> S^1 -x p-> S^1
+\func PadicSolenoidTower (p : Nat) : SeqInverseTower \cowith
+  | Level _ => Sphere1
+  | bond _ => circleWrap p
+
+\func PadicSolenoid (p : Nat) => SeqHomotopyLimit (PadicSolenoidTower p)
+
+-- | Canonical neutral solenoid thread (1, 1, 1, ...) at the identity of the compact group Sigma_p.
+\func solenoidBase (p : Nat) : PadicSolenoid p \cowith
+  | threadPt _ => base1
+  | threadCoh _ => idp
+
+\func solenoidProj (p n : Nat) (s : PadicSolenoid p) : Sphere1 => s.threadPt n
+
+-- | Theorem 33.C (Tower Coherence of Paths & Loops in the p-adic Solenoid):
+--   Every continuous path in Sigma_p induces commuting homotopy squares across all levels n,
+--   forcing every based loop L in Omega(Sigma_p) to satisfy (x p)_*(L_{n+1}) = L_n for all n!
+\func solenoidPath_square {p : Nat} {s1 s2 : PadicSolenoid p} (q : s1 = s2) (n : Nat)
+  : pmap (circleWrap p) (pmap (solenoidProj p (suc n)) q) *> s2.threadCoh n
+  = s1.threadCoh n *> pmap (solenoidProj p n) q \elim q
+  | idp => idp_*> (s1.threadCoh n)
+
+\func solenoidLoop_tower_law {p : Nat} (L : solenoidBase p = solenoidBase p) (n : Nat)
+  : pmap (circleWrap p) (pmap (solenoidProj p (suc n)) L) = pmap (solenoidProj p n) L =>
+  solenoidPath_square L n *> idp_*> (pmap (solenoidProj p n) L)
+
+-- ============================================================================
+-- 4. Path-Connectivity Obstruction on the Dyadic Solenoid Sigma_2 (p = 2)
+-- ============================================================================
+
+\func isEvenNat (n : Nat) : \Type
+  | 0 => Unit
+  | 1 => Empty
+  | suc (suc m) => isEvenNat m
+
+\func double_isEven (k : Nat) : isEvenNat (2 Nat.* k) \elim k
+  | 0 => unit
+  | suc k' => double_isEven k'
+
+\func intAbsNat (z : Int) : Nat
+  | pos n => n
+  | neg n => n
+
+-- | Theorem 33.D (Unliftability of the Unit Circle Loop in the Dyadic Solenoid Tower):
+--   No non-negative winding `wind (pos k)` on level n+1 can project under `circleWrap 2` to the
+--   unit fundamental loop `ploop` on level n! Consequently, following a single turn around the
+--   base torus of Sigma_2 shifts the solenoidal leaf onto a distinct coset of Z_2, illustrating
+--   why Sigma_p is connected yet fails to be path-connected across distinct solenoidal leaves.
+\func dyadicSolenoid_unit_loop_obstruction (k : Nat)
+  (h : pmap (circleWrap 2) (wind (pos k)) = ploop) : Empty =>
+  \let | wEq : wind (pos (2 Nat.* k)) = ploop => inv (pmap_circleWrap_wind_pos 2 k) *> h
+       | zEq : pos (2 Nat.* k) = pos 1 => inv (encode_wind (pos (2 Nat.* k))) *> pmap (encode base1) wEq
+       | nEq : 2 Nat.* k = 1 => pmap intAbsNat zEq
+  \in transport isEvenNat nEq (double_isEven k)

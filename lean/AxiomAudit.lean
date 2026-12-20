@@ -22,3 +22,14 @@ open MathSpirals
 #print axioms Vol6Unification.nilHeisenberg_commutator_pitch
 #print axioms Vol6Unification.nilHeisenberg_non_abelian
 #print axioms Vol5GodelCTC.godel_ctc_timelike_iff
+#print axioms Vol8ArithmeticHorizons.cfConvergentGL_eq_frame
+#print axioms Vol8ArithmeticHorizons.cfConvergent_det_alternating
+#print axioms Vol8ArithmeticHorizons.cfConvergent_unimodular_abs
+#print axioms Vol8ArithmeticHorizons.klein_sails_even_below_and_odd_above
+#print axioms Vol8ArithmeticHorizons.lame_euclidean_fib_lower_bound
+#print axioms Vol8ArithmeticHorizons.lame_theorem_exact
+#print axioms Vol8ArithmeticHorizons.lame_fibonacci_worst_case_sharp
+#print axioms Vol8ArithmeticHorizons.lameSuperellipse_on_Lp_shell
+#print axioms Vol8ArithmeticHorizons.padic_strong_ultrametric_inequality
+#print axioms Vol8ArithmeticHorizons.padic_every_triangle_is_isosceles
+#print axioms Vol8ArithmeticHorizons.padic_solenoid_fiber_contraction
