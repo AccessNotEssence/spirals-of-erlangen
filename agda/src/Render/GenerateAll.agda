@@ -1,8 +1,8 @@
 {-# OPTIONS --safe --without-K #-}
 
 -- | Single-Source-of-Truth Museum SVG Generator (100% Pure --safe Agda).
---   Computes all 30 animated spiral exhibit SVGs + 2 Vol. VI theorem-wing SVGs
---   + 00-unification-map.svg (33 animated SVGs total) directly from the formal catalog.
+--   Computes all 36 animated spiral exhibit SVGs + 2 Vol. VI theorem-wing SVGs
+--   + 00-unification-map.svg (39 animated SVGs total) directly from the formal catalog.
 
 module Render.GenerateAll where
 
@@ -16,6 +16,7 @@ open import Vol4InfiniteDim
 open import Vol5GodelCTC
 open import Vol7BeyondErlangen
 open import Vol8ArithmeticHorizons
+open import Vol8Metamathematics
 open import Vol6Unification
 open import Render.SvgEngine
 
@@ -1403,6 +1404,267 @@ svg33-PadicSolenoid =
         ∷ [] )
   in renderExhibitCard meta33-PadicSolenoid vol8Palette "" body
 
+-- #34: Sierpiński Arrowhead Curve (Order-6 Single-Stroke L-System) & Pascal's Triangle mod 2
+private
+  turnHexL : Nat → Nat
+  turnHexL 0 = 1
+  turnHexL 1 = 2
+  turnHexL 2 = 3
+  turnHexL 3 = 4
+  turnHexL 4 = 5
+  turnHexL _ = 0
+
+  turnHexR : Nat → Nat
+  turnHexR 0 = 5
+  turnHexR 1 = 0
+  turnHexR 2 = 1
+  turnHexR 3 = 2
+  turnHexR 4 = 3
+  turnHexR _ = 4
+
+  hexCos : Nat → Float
+  hexCos 0 =  1.0
+  hexCos 1 =  0.5
+  hexCos 2 = -0.5
+  hexCos 3 = -1.0
+  hexCos 4 = -0.5
+  hexCos _ =  0.5
+
+  hexSin : Nat → Float
+  hexSin 0 =  0.0
+  hexSin 1 =  0.8660254037844386
+  hexSin 2 =  0.8660254037844386
+  hexSin 3 =  0.0
+  hexSin 4 = -0.8660254037844386
+  hexSin _ = -0.8660254037844386
+
+  ArrowState : Set
+  ArrowState = (Nat × Pt2) × String
+
+  arrowLeaf : Float → Nat → Float → Float → ArrowState
+  arrowLeaf step dir x y =
+    arrowLeafDone dir (x +f (step *f hexCos dir)) (y +f (step *f hexSin dir))
+    where
+      arrowLeafScreen : Nat → Pt2 → Pt2 → ArrowState
+      arrowLeafScreen d' mathPt scrPt =
+        ((d' , mathPt) , (" L " ++s fmtF (fst scrPt) ++s " " ++s fmtF (snd scrPt)))
+
+      arrowLeafDone : Nat → Float → Float → ArrowState
+      arrowLeafDone d x₁ y₁ =
+        arrowLeafScreen d (x₁ , y₁) (toScreen (x₁ , y₁))
+
+  -- Strict O(3^d) tree evaluator with stack depth O(d) (zero let-duplication in JS backend):
+  --   isA = true  : A → B - A - B
+  --   isA = false : B → A + B + A
+  arrowTree : Nat → Float → Bool → Nat → Float → Float → ArrowState
+  arrowTree zero    step _   dir x y = arrowLeaf step dir x y
+  arrowTree (suc d) step isA dir x y =
+    step1 (arrowTree d step (not isA) dir x y)
+    where
+      turnFn : Nat → Nat
+      turnFn = if isA then turnHexR else turnHexL
+
+      step3 : String → String → ArrowState → ArrowState
+      step3 s₁ s₂ r₃ = (fst r₃ , (s₁ ++s s₂ ++s snd r₃))
+
+      step2 : String → ArrowState → ArrowState
+      step2 s₁ r₂ =
+        step3 s₁ (snd r₂)
+          (arrowTree d step (not isA) (turnFn (fst (fst r₂))) (fst (snd (fst r₂))) (snd (snd (fst r₂))))
+
+      step1 : ArrowState → ArrowState
+      step1 r₁ =
+        step2 (snd r₁)
+          (arrowTree d step isA (turnFn (fst (fst r₁))) (fst (snd (fst r₁))) (snd (snd (fst r₁))))
+
+  arrowPathD : Nat → Float → Float → Float → String
+  arrowPathD depth step x₀ y₀ =
+    let startScr = toScreen (x₀ , y₀) in
+    "M " ++s fmtF (fst startScr) ++s " " ++s fmtF (snd startScr) ++s
+      snd (arrowTree depth step true 0 x₀ y₀)
+
+  renderPascalDot : Bool → Pt2 → String
+  renderPascalDot true  pt =
+    svgCircle (fst pt) (snd pt) 2.9 "#facc15" "#facc15" "fill-opacity=\"0.78\" stroke-width=\"0.6\""
+  renderPascalDot false pt =
+    svgCircle (fst pt) (snd pt) 1.9 "#334155" "none" "stroke-width=\"0.85\" stroke-opacity=\"0.65\""
+
+  pascalCellSvg : Nat → Nat → String
+  pascalCellSvg n k =
+    renderPascalDot
+      (lucasMod2BitSubmask 4 k n)
+      (toScreen (((primNatToFloat k -f (0.5 *f primNatToFloat n)) *f 22.4) ,
+                 (144.0 -f (primNatToFloat n *f 19.4))))
+
+svg34-SierpinskiArrowhead : String
+svg34-SierpinskiArrowhead =
+  let pascalOverlay =
+        concatStr
+          (mapList
+            (λ n → concatStr (mapList (pascalCellSvg n) (sampleIndices n)))
+            (sampleIndices 15))
+      -- Coarse order-2 skeleton (4 × 84.0 = 336px) & fine order-6 single-stroke curve (64 × 5.25 = 336px)
+      coarseD = arrowPathD 2 84.0 -168.0 -147.0
+      arrow6D = arrowPathD 6 5.25 -168.0 -147.0
+      body = concatStr
+        ( pascalOverlay
+        ∷ staticSubCurveSVG coarseD "#38bdf8" "stroke-width=\"1.3\" stroke-opacity=\"0.42\" stroke-dasharray=\"5 4\""
+        ∷ animatedCurveSVG arrow6D "#14b8a6" "glow-34" "11s"
+        ∷ "<text x=\"42\" y=\"50\" fill=\"#facc15\" font-size=\"10.0\" font-family=\"monospace\">Gold cells: Pascal C(n,k) ≡ 1 (mod 2) ⇔ carry-free bits</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#38bdf8\" font-size=\"10.0\" font-family=\"monospace\">Void cells: 1 + 1 ≡ 0 (mod 2) carves 3^m gasket hierarchy</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#14b8a6\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">Order-6 Arrowhead (729 strokes): d_H = log₂ 3 ≈ 1.585</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta34-SierpinskiArrowhead vol8Palette "" body
+
+-- #35: Radial Suslin Tree Spiraling Toward ω₁ Horizon & Countable Antichain Slices (ccc)
+private
+  -- Explicit structurally recursive spiraling Suslin tree on fuel d
+  suslinTreeWalk : Nat → Nat → Float → Float → Float → Float → String
+  suslinTreeWalk zero    _ _  _  _ _  = ""
+  suslinTreeWalk (suc d) h r₀ dr θ Δθ =
+    suslinStep d h (r₀ +f dr) (dr *f 0.85) (Δθ *f 0.52)
+      (toScreen (polarPt r₀ θ))
+      ((θ +f 0.17) -f Δθ) (toScreen (polarPt (r₀ +f dr) ((θ +f 0.17) -f Δθ)))
+      ((θ +f 0.17) +f Δθ) (toScreen (polarPt (r₀ +f dr) ((θ +f 0.17) +f Δθ)))
+    where
+      suslinStep : Nat → Nat → Float → Float → Float → Pt2 → Float → Pt2 → Float → Pt2 → String
+      suslinStep d' h' r₁ dr' Δθ' p₀ θL pL θR pR =
+        svgLine (fst p₀) (snd p₀) (fst pL) (snd pL) "#1d4ed8" "stroke-width=\"1.2\" stroke-opacity=\"0.68\""
+        ++s svgLine (fst p₀) (snd p₀) (fst pR) (snd pR) "#0e7490" "stroke-width=\"1.2\" stroke-opacity=\"0.68\""
+        ++s svgCircle (fst pL) (snd pL) 1.65 "#38bdf8" "#38bdf8" "fill-opacity=\"0.62\""
+        ++s svgCircle (fst pR) (snd pR) 1.65 "#38bdf8" "#38bdf8" "fill-opacity=\"0.62\""
+        ++s suslinTreeWalk d' ((2 * h') + 1) r₁ dr' θL Δθ'
+        ++s (if (d' == 1) && mod2Bool h'
+             then svgCircle (fst pR) (snd pR) 2.6 "#fb7185" "#070b15" "stroke-width=\"1.4\""
+             else suslinTreeWalk d' ((2 * h') + 2) r₁ dr' θR Δθ')
+
+svg35-SuslinTree : String
+svg35-SuslinTree =
+  let -- Ordinal height rings α = 1, ω, …, ω₁
+      ordRings = concatStr
+        ( svgCircle stageCX stageCY 44.0  "#1e293b" "none" "stroke-width=\"1\" stroke-dasharray=\"3 3\""
+        ∷ svgCircle stageCX stageCY 78.0  "#1e293b" "none" "stroke-width=\"1\" stroke-dasharray=\"3 3\""
+        ∷ svgCircle stageCX stageCY 140.0 "#38bdf8" "none" "stroke-width=\"1.2\" stroke-opacity=\"0.55\" stroke-dasharray=\"5 3\""
+        ∷ svgCircle stageCX stageCY 175.0 "#f43f5e" "none" "stroke-width=\"1.8\" stroke-opacity=\"0.85\" stroke-dasharray=\"6 4\""
+        ∷ [] )
+      -- 4 spiraling radial Suslin trunks branching toward ω₁ without any branch reaching ω₁
+      trunks = concatStr
+        ( svgCircle stageCX stageCY 4.0 "#14b8a6" "#facc15" "stroke-width=\"1.6\""
+        ∷ suslinTreeWalk 5 0 14.0 42.0 0.15  0.34
+        ∷ suslinTreeWalk 5 1 14.0 42.0 1.72  0.34
+        ∷ suslinTreeWalk 5 2 14.0 42.0 3.29  0.34
+        ∷ suslinTreeWalk 5 3 14.0 42.0 4.86  0.34
+        ∷ [] )
+      -- Primary animated Countable Antichain Slice Ring (ccc: |A| ≤ ℵ₀) at r = 108
+      antiPathD = pointsToPathD (sampleCurve 180 0.0 τF (λ φ → polarPt (108.0 +f (3.5 *f primFloatSin (8.0 *f φ))) φ))
+      antiDots1 = concatStr
+        (mapList
+          (λ k →
+            let φ  = (primNatToFloat k *f (τF /f 16.0)) +f 0.22
+                pt = toScreen (polarPt 108.0 φ)
+            in svgCircle (fst pt) (snd pt) 3.4 "#facc15" "#070b15" "stroke-width=\"1.8\" class=\"pulse-node\"")
+          (sampleIndices 15))
+      antiDots2 = concatStr
+        (mapList
+          (λ k →
+            let φ  = (primNatToFloat k *f (τF /f 12.0)) +f 0.48
+                pt = toScreen (polarPt 140.0 φ)
+            in svgCircle (fst pt) (snd pt) 2.7 "#38bdf8" "#070b15" "stroke-width=\"1.5\"")
+          (sampleIndices 11))
+      body = concatStr
+        ( ordRings
+        ∷ trunks
+        ∷ animatedCurveSVG antiPathD "#facc15" "glow-35" "9s"
+        ∷ antiDots1
+        ∷ antiDots2
+        ∷ "<text x=\"42\" y=\"48\" fill=\"#fb7185\" font-size=\"10.0\" font-family=\"monospace\">Crimson outer ring: ω₁ horizon (all branches |C| ≤ ℵ₀)</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#facc15\" font-size=\"10.0\" font-family=\"monospace\">Gold/cyan cut-rings: countable antichains |A| ≤ ℵ₀ (ccc)</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#14b8a6\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">ZFC horizon: Separable ⇒ CCC, converse independent</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta35-SuslinTree vol8Palette "" body
+
+-- #36: Gödel Numbering, Cantor Pairing Spiral & Lawvere Self-Referential Strange Loop
+private
+  cantorScreenPt : Nat → Pt2
+  cantorScreenPt n =
+    let p = cantorUnpair n in
+    toScreen ((-156.0 +f (primNatToFloat (fst p) *f 23.0)) ,
+              (-124.0 +f (primNatToFloat (snd p) *f 23.0)))
+
+  strangeLoopCenter : Float → Pt2
+  strangeLoopCenter t =
+    ((146.0 *f primFloatCos t) ,
+     ((66.0 *f primFloatSin (2.0 *f t)) +f (24.0 *f primFloatSin t)))
+
+  -- Half-twisted Möbius boundary ribbon closing after 4π (2 revolutions = 360° twist!)
+  strangeLoopMobiusRail : Float → Float
+  strangeLoopMobiusRail t = 11.5 *f primFloatCos (0.5 *f t)
+
+  strangeLoopRailPt : Float → Pt2
+  strangeLoopRailPt t =
+    let c  = strangeLoopCenter t
+        w  = strangeLoopMobiusRail t
+        nx = negF (primFloatSin t) *f w
+        ny = primFloatCos t *f w
+    in (fst c +f nx , snd c +f ny)
+
+svg36-GodelLawvere : String
+svg36-GodelLawvere =
+  let -- 1) Bottom-left first-quadrant Cantor Pairing Spiral (n = 0..27 across diagonals x+y = 0..6)
+      cIndices   = sampleIndices 27
+      cPts       = mapList cantorScreenPt cIndices
+      cantorD    = pointsToPathD cPts
+      cOrigin    = toScreen (-156.0 , -124.0)
+      cXEnd      = toScreen (0.0    , -124.0)
+      cYEnd      = toScreen (-156.0 , 32.0)
+      cantorAxes = svgLine (fst cOrigin) (snd cOrigin) (fst cXEnd) (snd cXEnd) "#334155" "stroke-width=\"1.2\""
+                   ++s svgLine (fst cOrigin) (snd cOrigin) (fst cYEnd) (snd cYEnd) "#334155" "stroke-width=\"1.2\""
+      cantorDots = concatStr
+        (mapList
+          (λ n →
+            let pt = cantorScreenPt n in
+            svgCircle (fst pt) (snd pt) 2.6 "#38bdf8" "#070b15" "stroke-width=\"1.3\"")
+          cIndices)
+      -- 2) Upper-right Prime-Exponent Gödel Star Constellation (2^e₁ · 3^e₂ · 5^e₃ …)
+      starCenter = toScreen (64.0 , 68.0)
+      godelStars = concatStr
+        (mapList
+          (λ k →
+            let ang = (primNatToFloat k *f 0.5235988) +f 0.18
+                rad = 34.0 +f (primNatToFloat (mod2NatStar k) *f 24.0)
+                pt  = toScreen ((64.0 +f (rad *f primFloatCos ang)) ,
+                                (68.0 +f (rad *f primFloatSin ang)))
+            in svgLine (fst starCenter) (snd starCenter) (fst pt) (snd pt) "#4c1d95" "stroke-width=\"1.0\" stroke-dasharray=\"3 3\""
+               ++s svgCircle (fst pt) (snd pt) 3.1 "#c084fc" "#fde047" "stroke-width=\"1.2\" class=\"pulse-node\"")
+          (sampleIndices 11))
+      -- 3) Foreground 4π Half-Twisted Möbius Ribbon + Animated Lawvere Strange Loop
+      mobiusRailD = pointsToPathD (sampleCurve 360 0.0 (2.0 *f τF) strangeLoopRailPt)
+      loopMainD   = pointsToPathD (sampleCurve 260 0.0 τF strangeLoopCenter)
+      nexusPt     = toScreen (0.0 , 0.0)
+      body = concatStr
+        ( cantorAxes
+        ∷ staticSubCurveSVG cantorD "#38bdf8" "stroke-width=\"1.55\" stroke-opacity=\"0.78\""
+        ∷ cantorDots
+        ∷ godelStars
+        ∷ svgCircle (fst starCenter) (snd starCenter) 4.2 "#a78bfa" "#facc15" "stroke-width=\"1.5\""
+        ∷ staticSubCurveSVG mobiusRailD "#facc15" "stroke-width=\"1.35\" stroke-opacity=\"0.62\" stroke-dasharray=\"5 3\""
+        ∷ animatedCurveSVG loopMainD "#14b8a6" "glow-36" "8.5s"
+        ∷ svgCircle (fst nexusPt) (snd nexusPt) 5.5 "#facc15" "#070b15" "stroke-width=\"2.0\" class=\"pulse-node\""
+        ∷ "<text x=\"54\" y=\"392\" fill=\"#38bdf8\" font-size=\"9.5\" font-family=\"monospace\">ℕ×ℕ ≃ ℕ Cantor spiral</text>\n"
+        ∷ "<text x=\"272\" y=\"96\" fill=\"#c084fc\" font-size=\"9.5\" font-family=\"monospace\">Gödel prime-exponent stars ⌜φ⌝</text>\n"
+        ∷ "<text x=\"232\" y=\"266\" fill=\"#fde047\" font-size=\"9.6\" font-weight=\"700\" font-family=\"monospace\">b = g(a₀)(a₀) = f(b)</text>\n"
+        ∷ "<text x=\"42\" y=\"48\" fill=\"#38bdf8\" font-size=\"10.0\" font-family=\"monospace\">Cantor pairing π(x,y) (cyan) → Gödel syntax code ⌜φ⌝</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#facc15\" font-size=\"10.0\" font-family=\"monospace\">4π Möbius half-twist rail: diagonal self-map f(g(a)(a))</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#14b8a6\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">Lawvere Strange Loop: A ↠ (A → B) forces fixed point</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta36-GodelLawvere vol8Palette "" body
+  where
+    mod2NatStar : Nat → Nat
+    mod2NatStar zero          = 0
+    mod2NatStar (suc zero)    = 1
+    mod2NatStar (suc (suc zero)) = 2
+    mod2NatStar (suc (suc (suc m))) = mod2NatStar m
+
 -- ============================================================================
 -- Masterpiece #00: Grand Unification & Dualities Architectural Map (960 x 560)
 -- ============================================================================
@@ -1460,7 +1722,7 @@ svg00-UnificationMap =
     ∷ realmBox 730.0 84.0  "#22d3ee" "VOL. II · 3D SPACE (#12–18)" "SE(3) Screws, S² & T² Knots" "Frenet κ,τ · Lancret · DNA"
     ∷ realmBox 730.0 198.0 "#f43f5e" "VOL. V · LORENTZIAN (#24)" "Gödel Rotating Universe" "r > r_c ⇒ g_φφ < 0 (CTCs)"
     ∷ realmBox 730.0 312.0 "#fb923c" "VOL. VII · BEYOND ERLANGEN (#25–30)" "ζ, Curlicue, Sacks & Physics" "Limit Cycle · Kerr · Beltrami"
-    ∷ realmBox 730.0 426.0 "#14b8a6" "VOL. VIII · ARITHMETIC (#31–33)" "GL(2,ℤ), Lamé & p-adic Σ_p" "Klein Sails · L^p · Ultrametric"
+    ∷ realmBox 730.0 426.0 "#14b8a6" "VOL. VIII · ARITH. & METAMATH (#31–36)" "GL(2,ℤ), Σ_p, Suslin & Gödel" "Klein · L^p · ccc · Lawvere"
     -- Top Conformal Bridge Pill (Theorems I - III)
     ∷ "<rect x=\"318\" y=\"84\" width=\"384\" height=\"46\" rx=\"10\" fill=\"#091326\" stroke=\"#38bdf8\" stroke-opacity=\"0.6\" stroke-width=\"1.2\"/>\n"
     ∷ "<text x=\"510\" y=\"103\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Theorems I–III · Inversion, Halley &amp; Cesàro</text>\n"
@@ -1478,13 +1740,13 @@ svg00-UnificationMap =
     ∷ "<rect x=\"314\" y=\"398\" width=\"392\" height=\"124\" rx=\"12\" fill=\"#0d1924\" stroke=\"#14b8a6\" stroke-opacity=\"0.72\" stroke-width=\"1.4\"/>\n"
     ∷ "<text x=\"510\" y=\"422\" text-anchor=\"middle\" fill=\"#2dd4bf\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Frontiers Beyond Erlangen (Vol. VII &amp; Vol. VIII)</text>\n"
     ∷ "<text x=\"510\" y=\"445\" text-anchor=\"middle\" fill=\"#fed7aa\" font-size=\"9.9\" font-family=\"'Consolas', monospace\">Vol. VII: Riemann ζ · Curlicue · Sacks · Kerr · Beltrami</text>\n"
-    ∷ "<text x=\"510\" y=\"468\" text-anchor=\"middle\" fill=\"#99f6e4\" font-size=\"9.9\" font-family=\"'Consolas', monospace\">Vol. VIII: Klein Sails GL(2,ℤ) · Lamé L^p · p-adic Σ_p</text>\n"
-    ∷ "<text x=\"510\" y=\"494\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Archimedean ℝ/ℂ ↔ Hyperbolic ℍ² ↔ Ultrametric ℚ_p</text>\n"
+    ∷ "<text x=\"510\" y=\"468\" text-anchor=\"middle\" fill=\"#99f6e4\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Vol. VIII: Klein · Lamé · Σ_p · Sierpiński · Suslin · Gödel</text>\n"
+    ∷ "<text x=\"510\" y=\"494\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Continuum ℝ/ℂ ↔ Hyperbolic ℍ² ↔ Ultrametric ℚ_p ↔ Strange Loop</text>\n"
     ∷ "</svg>\n"
     ∷ [] )
 
 -- ============================================================================
--- Exported Master Asset Bundle: (filename × svgMarkup) — 36 Animated SVGs
+-- Exported Master Asset Bundle: (filename × svgMarkup) — 39 Animated SVGs
 -- ============================================================================
 
 allSvgFiles : List (String × String)
@@ -1523,6 +1785,9 @@ allSvgFiles =
   ∷ ("31-klein-sails-hyperbolic.svg"      , svg31-KleinSails)
   ∷ ("32-lame-superellipse-spiral.svg"    , svg32-LameSuperellipse)
   ∷ ("33-padic-solenoid.svg"              , svg33-PadicSolenoid)
+  ∷ ("34-sierpinski-arrowhead.svg"        , svg34-SierpinskiArrowhead)
+  ∷ ("35-suslin-tree-ccc.svg"             , svg35-SuslinTree)
+  ∷ ("36-godel-cantor-strange-loop.svg"   , svg36-GodelLawvere)
   ∷ ("vol6-thm5-noether-helical.svg"      , svgV-NoetherHelical)
   ∷ ("vol6-thm6-thurston-nil.svg"         , svgVI-ThurstonNil)
   ∷ []

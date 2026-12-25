@@ -9,6 +9,7 @@
   * Vol6Unification        : Inversion, Halley bridge, Cesàro, Erlangen, Noether helical conservation & Nil
   * Vol7BeyondErlangen     : Riemann ζ, Berry–Goldberg Curlicue, Sacks, Limit Cycle, Kerr & Beltrami ABC flow
   * Vol8ArithmeticHorizons : Klein Sails & GL(2, ℤ), Lamé's Theorem & L^p Superellipse, p-adic Solenoid
+  * Vol8Metamathematics    : Sierpiński Pascal mod 2, Suslin ccc Horizon, Cantor–Gödel–Lawvere Loop
 -/
 import MathSpirals.Vol1Planar
 import MathSpirals.Vol2Space
@@ -18,3 +19,4 @@ import MathSpirals.Vol5GodelCTC
 import MathSpirals.Vol6Unification
 import MathSpirals.Vol7BeyondErlangen
 import MathSpirals.Vol8ArithmeticHorizons
+import MathSpirals.Vol8Metamathematics

@@ -2,7 +2,7 @@
 
 # Spirals of Erlangen
 
-### *A Formal Atlas of Mathematical Spirals: From Classical Geometry & Erlangen Group Orbits to Riemann's Critical Line, Kerr Black Holes & Non-Archimedean Solenoids*
+### *A Formal Atlas of Mathematical Spirals: From Classical Geometry & Erlangen Group Orbits to Riemann's Critical Line, Kerr Black Holes, Non-Archimedean Solenoids & Metamathematical Strange Loops*
 
 [![Agda 2.8 (--safe & SVG Engine)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml)
 [![Arend 1.10 (HoTT Topology)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml)
@@ -22,9 +22,9 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 | Proof Assistant | Mathematical Role | Verified Scope in This Repository |
 | :--- | :--- | :--- |
-| **[Agda 2.8](agda/src/MathSpirals.agda)** (`--safe --without-K`) | **Constructive Algebra & Dynamic SVG Engine** | Typed algebraic invariants across Volumes I–VIII (zero postulates), Noether helical momentum, Heisenberg Nil holonomy, GL(2, ℤ) continued-fraction matrices, Lamé L<sup>p</sup> shells & p-adic towers, **plus** the pure functional SVG renderer ([`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)) compiled via `agda --js` to emit every animated SVG exhibit directly from the formal catalog. |
+| **[Agda 2.8](agda/src/MathSpirals.agda)** (`--safe --without-K`) | **Constructive Algebra, Metamathematics & Dynamic SVG Engine** | Typed algebraic & constructive invariants across Volumes I–VIII (zero postulates): Noether helical momentum, Heisenberg Nil holonomy, GL(2, ℤ) continued-fraction matrices, Lamé L<sup>p</sup> shells, p-adic towers, Pascal mod 2 & Sierpiński Arrowhead L-system scaling, constructive Separable ⟹ CCC, **Cantor's pairing bijection ℕ × ℕ ≃ ℕ**, lossless Gödel syntax-tree coding, and **Lawvere's Fixed-Point Theorem**, **plus** the pure functional SVG renderer ([`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)) compiled via `agda --js` to emit every animated SVG exhibit directly from the formal catalog. |
 | **[Arend 1.10](arend/src/MathSpirals.ard)** (HoTT) | **Homotopy, Covering-Space, Thurston Nil & Solenoid Topology** | First-principles Higher Inductive Types for S¹, T², S² = ΣS¹, and S³ = ΣS²: contractibility & simple connectivity of the **Universal Covering Helix** E → S¹, Ω(S¹) = ℤ, Ω(T²) = ℤ × ℤ, S³ meridian contraction, **Thurston's Heisenberg Nil non-abelian spiral group** ([`ThurstonNilTopology.ard`](arend/src/ThurstonNilTopology.ard)), and the **Vietoris–van Dantzig p-adic Solenoid inverse-limit tower** ([`PadicSolenoid.ard`](arend/src/PadicSolenoid.ard)). |
-| **[Lean 4.8 + Mathlib](lean/MathSpirals.lean)** (`v4.8.0`) | **Real/Complex Analysis, Arithmetic Geometry, Dynamics & General Relativity** | Real & partial derivatives (`HasDerivAt`), Mathlib `riemannZeta` critical-line reflection & η-series zero equivalence, Berry–Goldberg Curlicue SL(2, ℤ) periodicity, Sacks prime spiral, Stuart–Landau limit cycles, Gödel CTCs, **Kerr black hole ergospheres** (r<sub>+</sub> &lt; r &lt; r<sub>E</sub>(θ) ⟹ g<sub>tt</sub> &gt; 0), Beltrami ABC eigenflows, **Emmy Noether's helical conservation**, **Klein Sails** in GL(2, ℤ), **Gabriel Lamé's Fibonacci Euclidean bound**, and **p-adic ultrametric isosceles triangles** on ℚ<sub>p</sub>. |
+| **[Lean 4.8 + Mathlib](lean/MathSpirals.lean)** (`v4.8.0`) | **Real/Complex Analysis, Arithmetic Geometry, Set Theory, Dynamics & General Relativity** | Real & partial derivatives (`HasDerivAt`), Mathlib `riemannZeta` critical-line reflection & η-series zero equivalence, Berry–Goldberg Curlicue SL(2, ℤ) periodicity, Sacks prime spiral, Stuart–Landau limit cycles, Gödel CTCs, **Kerr black hole ergospheres** (r<sub>+</sub> &lt; r &lt; r<sub>E</sub>(θ) ⟹ g<sub>tt</sub> &gt; 0), Beltrami ABC eigenflows, **Emmy Noether's helical conservation**, **Klein Sails** in GL(2, ℤ), **Gabriel Lamé's Fibonacci Euclidean bound**, **p-adic ultrametric isosceles triangles** on ℚ<sub>p</sub>, **Lucas–Kummer mod 2 carry-free theorem**, **Suslin's Separable ⟹ CCC horizon**, and **Cantor–Gödel–Lawvere diagonalization**. |
 
 ---
 
@@ -50,8 +50,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
   - [Epilogue · From the Erlangen Program Toward the Langlands Horizon](#epilogue--from-the-erlangen-program-toward-the-langlands-horizon)
 - **[Volume VII · Beyond Erlangen: Zeta Zeros, Gauss Fractals, Limit Cycles, Black Holes & Fluid Helices (Exhibits #25 – #30)](#volume-vii--beyond-erlangen)**
   - [25 · Riemann ζ Critical-Line Spiral & Dirichlet Partial Sums](#25--riemann-ζ-critical-line-spiral--dirichlet-partial-sums) · [26 · Curlicue Fractal (Incomplete Gauss-Sum Spiral)](#26--curlicue-fractal-incomplete-gauss-sum-spiral) · [27 · Sacks Prime Spiral](#27--sacks-prime-spiral) · [28 · Poincaré–Bendixson Limit-Cycle Spiral](#28--poincarébendixson-limit-cycle-spiral) · [29 · Kerr Rotating Black Hole Ergosphere & Frame-Dragging](#29--kerr-rotating-black-hole-ergosphere--frame-dragging) · [30 · Beltrami Helical Flow (ABC Chaotic Streamlines)](#30--beltrami-helical-flow-abc-chaotic-streamlines)
-- **[Volume VIII · Arithmetic, Non-Archimedean & Metamathematical Horizons (Exhibits #31 – #33)](#volume-viii--arithmetic-non-archimedean--metamathematical-horizons)**
-  - [31 · Klein Sails & Caroline Series — Continued Fractions as Hyperbolic Spirals](#31--klein-sails--caroline-series--continued-fractions-as-hyperbolic-spirals) · [32 · Lamé's Theorem & the Lᵖ Superellipse Spiral](#32--lamés-theorem--the-lᵖ-superellipse-spiral) · [33 · The p-adic Solenoid & Non-Archimedean Ultrametric Spiral](#33--the-p-adic-solenoid--non-archimedean-ultrametric-spiral)
+- **[Volume VIII · Arithmetic, Non-Archimedean & Metamathematical Horizons (Exhibits #31 – #36)](#volume-viii--arithmetic-non-archimedean--metamathematical-horizons)**
+  - [31 · Klein Sails & Caroline Series — Continued Fractions as Hyperbolic Spirals](#31--klein-sails--caroline-series--continued-fractions-as-hyperbolic-spirals) · [32 · Lamé's Theorem & the Lᵖ Superellipse Spiral](#32--lamés-theorem--the-lᵖ-superellipse-spiral) · [33 · The p-adic Solenoid & Non-Archimedean Ultrametric Spiral](#33--the-p-adic-solenoid--non-archimedean-ultrametric-spiral) · [34 · Sierpiński Arrowhead Curve & Pascal's Triangle mod 2](#34--sierpiński-arrowhead-curve--pascals-triangle-mod-2) · [35 · Suslin Tree & the Countable Chain Condition (ccc) Horizon](#35--suslin-tree--the-countable-chain-condition-ccc-horizon) · [36 · Gödel Numbering, Cantor Pairing & the Lawvere Strange Loop](#36--gödel-numbering-cantor-pairing--the-lawvere-strange-loop)
 - **[Reproducing Formal Verification, Axiom Audit & Regenerating SVGs Locally](#reproducing-formal-verification-axiom-audit--regenerating-svgs-locally)**
 
 ---
@@ -643,7 +643,7 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 ## Volume VIII · Arithmetic, Non-Archimedean & Metamathematical Horizons
 
-*Crossing beyond real and complex continuum differential geometry, **Volume VIII** enters discrete Diophantine lattices, GL(2, ℤ) hyperbolic cutting sequences, algorithmic Euclidean complexity, and Kurt Hensel's non-Archimedean ultrametric worlds where every triangle is isosceles and solenoidal threads wind infinitely without closing.*
+*Crossing beyond real and complex continuum differential geometry, **Volume VIII** enters discrete Diophantine lattices, GL(2, ℤ) hyperbolic cutting sequences, algorithmic Euclidean complexity, Kurt Hensel's non-Archimedean ultrametric worlds, carry-free mod-2 fractal recursion, ZFC set-theoretic independence horizons, and the self-referential metamathematical Strange Loop.*
 
 ### 31 · Klein Sails & Caroline Series — Continued Fractions as Hyperbolic Spirals
 **Felix Klein (1895) & Caroline Series (1985)**
@@ -691,6 +691,51 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 ---
 
+### 34 · Sierpiński Arrowhead Curve & Pascal's Triangle mod 2
+**Édouard Lucas (1878) & Wacław Sierpiński (1915)**
+
+<p align="center"><img src="assets/spirals/34-sierpinski-arrowhead.svg" width="840" alt="34 Sierpinski Arrowhead Curve and Pascal Triangle mod 2"/></p>
+
+<div align="center"><b>C(a + b, a) ≡ 1 (mod 2) &ensp; ⟺ &ensp; (a &amp; b) = 0 &emsp; ∑<sub>n, k &lt; 2<sup>m</sup></sub> (C(n, k) mod 2) = 3<sup>m</sup> &emsp; 2<sup>d<sub>H</sub></sup> = 3 &ensp; (d<sub>H</sub> = log<sub>2</sub> 3)</b></div>
+
+> **Historical Footnote — Carry-Free Binary Arithmetic & the Branching Curve:** In 1878 **Édouard Lucas** (*"Théorie des fonctions numériques simplement périodiques"*, *American Journal of Mathematics*) discovered that the prime-modular residue of a binomial coefficient C(n, k) mod p factors digit-by-digit in base p—so for p = 2, C(a + b, a) is odd if and only if adding a and b in binary produces **zero carries** ((a &amp; b) = 0), bridging 2-adic valuation (#33) directly to discrete cellular geometry. Thirty-seven years later in 1915 (*"Sur une courbe dont tout point est un point de ramification"*, *Comptes Rendus*), **Wacław Sierpiński** constructed his self-similar triangular gasket of Hausdorff dimension d<sub>H</sub> = log<sub>2</sub> 3 ≈ 1.585 where every dyadic doubling triples the active cells (2<sup>d<sub>H</sub></sup> = 3). Tracing that discrete mod-2 lattice via the ±60° hexagonal L-system (A → B − A − B, B → A + B + A) unfolds a single continuous space-filling **arrowhead spiral** converging onto the gasket!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`xorB-self`](agda/src/Vol8Metamathematics.agda), [`pascal-mod2-row3-solid`](agda/src/Vol8Metamathematics.agda), [`pascal-mod2-row4-void`](agda/src/Vol8Metamathematics.agda), [`lucasMod2BitSubmask`](agda/src/Vol8Metamathematics.agda), [`arrowStep-triples-segments`](agda/src/Vol8Metamathematics.agda) & [`arrowhead-segCount-pow3`](agda/src/Vol8Metamathematics.agda)
+  - **Lean 4 (Mathlib)** — [`lucas_mod_two_step`](lean/MathSpirals/Vol8Metamathematics.lean), [`lucas_kummer_carry_free_mod_two`](lean/MathSpirals/Vol8Metamathematics.lean), [`lucas_choose_odd_iff_submask`](lean/MathSpirals/Vol8Metamathematics.lean), [`sierpinski_pascal_odd_count`](lean/MathSpirals/Vol8Metamathematics.lean), [`sierpinski_hausdorff_scaling`](lean/MathSpirals/Vol8Metamathematics.lean) & [`sierpinski_dyadic_generation_scaling`](lean/MathSpirals/Vol8Metamathematics.lean)
+
+---
+
+### 35 · Suslin Tree & the Countable Chain Condition (ccc) Horizon
+**Mikhail Suslin (1920), Ronald Jensen (1968), Robert Solovay & Stanley Tennenbaum (1971)**
+
+<p align="center"><img src="assets/spirals/35-suslin-tree-ccc.svg" width="840" alt="35 Suslin Tree and the Countable Chain Condition Horizon"/></p>
+
+<div align="center"><b>OrderSeparable(L) &ensp; ⟹ &ensp; OrderCCC(L) &ensp; [ZFC Theorem] &emsp; | &emsp; OrderCCC(L) &ensp; ⟹? &ensp; OrderSeparable(L) &ensp; [ZFC Independent]</b></div>
+
+> **Historical Footnote — The Posthumous Problem That Split Set-Theoretic Universes:** After dying of typhus in Moscow at age 25 during the 1919 epidemic, **Mikhail Suslin** left behind a single one-sentence question published posthumously in Volume 1 of *Fundamenta Mathematicae* (1920, *Problème 3*): Georg Cantor (1895) had characterized ℝ up to order-isomorphism as the unique unbounded dense Dedekind-complete linear order possessing a countable dense subset (*separability*); does weakening separability to the **Countable Chain Condition** (*ccc*—every pairwise-disjoint family of nonempty open intervals is countable) still force L ≅ ℝ? Equivalence via **Đuro Kurepa (1935)** and **Edwin Miller (1943)** recast the question into the existence of a **Suslin Tree**—an uncountable ω<sub>1</sub>-tree with neither uncountable branches (chains) nor uncountable horizontal slices (antichains). Half a century later, Suslin's Problem proved **independent of ZFC**: **Ronald Jensen (1968)** isolated the combinatorial diamond principle ♢ in Gödel's constructible universe L to build a Suslin tree, whereas **Robert Solovay & Stanley Tennenbaum (1971, *"Iterated Cohen Extensions and Souslin's Problem"*, *Annals of Mathematics*)** invented **iterated forcing** (and Martin's Axiom MA + ¬CH) to annihilate all Suslin trees step by transfinite step!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`SuslinTreeHorizon`](agda/src/Vol8Metamathematics.agda) (pure record specification, zero postulates) & [`separable-implies-ccc`](agda/src/Vol8Metamathematics.agda)
+  - **Lean 4 (Mathlib)** — [`OrderCCC`](lean/MathSpirals/Vol8Metamathematics.lean), [`OrderSeparable`](lean/MathSpirals/Vol8Metamathematics.lean), [`IsSuslinTree`](lean/MathSpirals/Vol8Metamathematics.lean) & [`SuslinHypothesisFor`](lean/MathSpirals/Vol8Metamathematics.lean) (pure `Prop` definitions, zero custom axioms), [`orderSeparable_implies_orderCCC`](lean/MathSpirals/Vol8Metamathematics.lean), [`countableCofinal_implies_posetCCC`](lean/MathSpirals/Vol8Metamathematics.lean) & [`real_orderCCC`](lean/MathSpirals/Vol8Metamathematics.lean)
+
+---
+
+### 36 · Gödel Numbering, Cantor Pairing & the Lawvere Strange Loop
+**Georg Cantor (1878), Kurt Gödel (1931), F. William Lawvere (1969) & Douglas Hofstadter (1979)**
+
+<p align="center"><img src="assets/spirals/36-godel-cantor-strange-loop.svg" width="840" alt="36 Godel Numbering Cantor Pairing and Lawvere Strange Loop"/></p>
+
+<div align="center"><b>π(x, y) = (x + y)(x + y + 1)/2 + y : ℕ × ℕ ≃ ℕ &emsp; g : A ↠ (A → B) &ensp; ⟹ &ensp; ∀ f : B → B, &ensp; ∃ b = g(a<sub>0</sub>)(a<sub>0</sub>) = f(b)</b></div>
+
+> **Historical Footnote — Arithmetic Spirals That Bend Back to Speak About Themselves:** In 1878 **Georg Cantor** (*"Ein Beitrag zur Mannigfaltigkeitslehre"*, *Crelle's Journal*) stunned Dedekind ("I see it, but I don't believe it!") by winding a single diagonal zig-zag spiral π(x, y) = (x + y)(x + y + 1)/2 + y bijectively across the entire plane lattice ℕ × ℕ ≃ ℕ. Half a century later in 1931 (*"Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I"*), **Kurt Gödel** weaponized lossless pairing and prime-exponent encodings to fold formal syntax trees into natural numbers ⌜φ⌝ ∈ ℕ, enabling arithmetic formulas to substitute their own codes into themselves. In 1969 **F. William Lawvere** (*"Diagonal Arguments and Cartesian Closed Categories"*) revealed that Cantor's 1891 diagonal theorem, Russell's paradox, Turing's halting obstruction, and Gödel's self-referential diagonal lemma are all avatars of **one two-line categorical fixed-point loop**: whenever g : A ↠ B<sup>A</sup> is point-surjective, evaluating diag(a) = f(g(a)(a)) at its preimage a<sub>0</sub> yields b = g(a<sub>0</sub>)(a<sub>0</sub>) = f(b)—christened by **Douglas Hofstadter (1979, *Gödel, Escher, Bach*)** as the ultimate **Strange Loop**!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`cantorPair-unpair`](agda/src/Vol8Metamathematics.agda), [`cantorUnpair-pair`](agda/src/Vol8Metamathematics.agda), [`godelEncode-injective`](agda/src/Vol8Metamathematics.agda), [`lawvere-fixed-point`](agda/src/Vol8Metamathematics.agda) & [`cantor-no-bool-surjection`](agda/src/Vol8Metamathematics.agda)
+  - **Lean 4 (Mathlib)** — [`cantorPairEquiv`](lean/MathSpirals/Vol8Metamathematics.lean) (`ℕ × ℕ ≃ ℕ`), [`two_mul_cantorPair`](lean/MathSpirals/Vol8Metamathematics.lean), [`cantorPair_unpair`](lean/MathSpirals/Vol8Metamathematics.lean), [`cantorUnpair_pair`](lean/MathSpirals/Vol8Metamathematics.lean), [`godelEncode_injective`](lean/MathSpirals/Vol8Metamathematics.lean), [`lawvere_fixed_point`](lean/MathSpirals/Vol8Metamathematics.lean), [`cantor_no_surjection_bool`](lean/MathSpirals/Vol8Metamathematics.lean) & [`cantor_no_surjection_prop`](lean/MathSpirals/Vol8Metamathematics.lean)
+
+---
+
 ## Repository Layout
 
 ```text
@@ -701,7 +746,7 @@ spirals-of-erlangen/
 │   ├── agda.yml                     # Green-light CI #1: Agda 2.8 (--safe) + dynamic SVG regeneration check
 │   ├── arend.yml                    # Green-light CI #2: Arend 1.10 HoTT, Thurston Nil & p-adic Solenoid build
 │   └── lean.yml                     # Green-light CI #3: Lean 4.8 + Mathlib analysis, GR, GL(2,ℤ) & p-adic build
-├── assets/spirals/                  # Animated museum SVGs emitted directly by Agda (00..33 + Vol. VI V & VI)
+├── assets/spirals/                  # Animated museum SVGs emitted directly by Agda (00..36 + Vol. VI V & VI)
 ├── agda/                            # Agda 2.8 (--safe --without-K, zero postulates)
 │   ├── MathSpirals.agda-lib
 │   ├── emit-svgs.js                 # Thin I/O writer outputting Agda's compiled allSvgFiles strings
@@ -715,6 +760,7 @@ spirals-of-erlangen/
 │       ├── Vol6Unification.agda     # Theorems I–VI: Inversion, Halley, Cesàro, Erlangen, Noether & Nil
 │       ├── Vol7BeyondErlangen.agda  # Exhibits 25–30: Riemann ζ, Curlicue, Sacks, Limit Cycle, Kerr, Beltrami
 │       ├── Vol8ArithmeticHorizons.agda # Exhibits 31–33: Klein Sails GL(2,ℤ), Lamé Lᵖ & Euclid, p-adic tower
+│       ├── Vol8Metamathematics.agda # Exhibits 34–36: Sierpiński L-system, Suslin ccc, Cantor–Gödel–Lawvere
 │       └── Render/                  # Pure --safe Agda SVG layout, Euler-η, Poincaré disk, RK4 & animations
 ├── arend/                           # Arend 1.10 (pure HoTT, zero external dependencies)
 │   ├── arend.yaml
@@ -739,7 +785,8 @@ spirals-of-erlangen/
         ├── Vol5GodelCTC.lean        # Real-analytic proof of g_φφ(ω, r) < 0 ↔ r > (2/ω)ln(1 + √2)
         ├── Vol6Unification.lean     # Theorems I–VI incl. Noether HasDerivAt helical conservation & Nil
         ├── Vol7BeyondErlangen.lean  # Exhibits 25–30: riemannZeta, Curlicue, Sacks, Limit Cycle, Kerr, ABC
-        └── Vol8ArithmeticHorizons.lean # Exhibits 31–33: Klein Sails GL(2,ℤ), Lamé fib bound & Lᵖ, Padic ℚ_p
+        ├── Vol8ArithmeticHorizons.lean # Exhibits 31–33: Klein Sails GL(2,ℤ), Lamé fib bound & Lᵖ, Padic ℚ_p
+        └── Vol8Metamathematics.lean # Exhibits 34–36: Lucas mod 2, Suslin Separable→CCC, Cantor–Gödel–Lawvere
 ```
 
 ---

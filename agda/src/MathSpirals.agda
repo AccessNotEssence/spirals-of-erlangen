@@ -14,6 +14,7 @@ open import Vol4InfiniteDim public
 open import Vol5GodelCTC public
 open import Vol7BeyondErlangen public
 open import Vol8ArithmeticHorizons public
+open import Vol8Metamathematics public
 open import Vol6Unification public
 open import Render.SvgEngine public
 open import Render.GenerateAll public

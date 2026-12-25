@@ -25,9 +25,15 @@ jobs:
             lean/.lake
           key: lean4-v4.8.0-mathlib-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
 
-      - name: Fetch Mathlib cache & build Lean 4 formalization
+      - name: Fetch Mathlib cache, build Lean 4 formalization & run AxiomAudit
         working-directory: lean
         run: |
           lake --version
           lake exe cache get
           lake build
+          AUDIT_OUT="$(lake env lean AxiomAudit.lean)"
+          echo "$AUDIT_OUT"
+          if echo "$AUDIT_OUT" | grep -q "sorryAx"; then
+            echo "ERROR: sorryAx detected in AxiomAudit.lean!"
+            exit 1
+          fi

@@ -36,4 +36,4 @@ jobs:
       - name: Execute Agda-compiled SVG engine & validate animated SVGs
         run: |
           node agda/emit-svgs.js
-          test "$(ls -1 assets/spirals/*.svg | wc -l)" -ge 36
+          test "$(ls -1 assets/spirals/*.svg | wc -l)" -ge 39
