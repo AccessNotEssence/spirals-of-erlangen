@@ -16,6 +16,7 @@ open import Vol5GodelCTC
 open import Vol7BeyondErlangen
 open import Vol8ArithmeticHorizons
 open import Vol8Metamathematics
+open import Vol9LanglandsSanctuary
 
 -- ============================================================================
 -- Theorem Set I & II & III over Any TrigHypSpace
@@ -516,6 +517,12 @@ all36ExhibitMetas : List SpiralExhibitMeta
 all36ExhibitMetas =
   all33ExhibitMetas ++
   ( meta34-SierpinskiArrowhead ∷ meta35-SuslinTree ∷ meta36-GodelLawvere ∷ [] )
+
+all40ExhibitMetas : List SpiralExhibitMeta
+all40ExhibitMetas =
+  all36ExhibitMetas ++
+  ( meta37-TaylorSpiral ∷ meta38-DirichletEngine ∷
+    meta39-BSDElliptic  ∷ meta40-LanglandsUnification ∷ [] )
 
 metaV-Noether : SpiralExhibitMeta
 metaV-Noether = mkMeta "V" "vol6-thm5-noether-helical" "Vol. VI · Theorem Set"

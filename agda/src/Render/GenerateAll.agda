@@ -1,8 +1,8 @@
 {-# OPTIONS --safe --without-K #-}
 
 -- | Single-Source-of-Truth Museum SVG Generator (100% Pure --safe Agda).
---   Computes all 36 animated spiral exhibit SVGs + 2 Vol. VI theorem-wing SVGs
---   + 00-unification-map.svg (39 animated SVGs total) directly from the formal catalog.
+--   Computes all 40 animated spiral exhibit SVGs + 2 Vol. VI theorem-wing SVGs
+--   + 00-unification-map.svg (43 animated SVGs total) directly from the formal catalog.
 
 module Render.GenerateAll where
 
@@ -17,6 +17,7 @@ open import Vol5GodelCTC
 open import Vol7BeyondErlangen
 open import Vol8ArithmeticHorizons
 open import Vol8Metamathematics
+open import Vol9LanglandsSanctuary
 open import Vol6Unification
 open import Render.SvgEngine
 
@@ -1666,6 +1667,325 @@ svg36-GodelLawvere =
     mod2NatStar (suc (suc (suc m))) = mod2NatStar m
 
 -- ============================================================================
+-- Vol. IX Exhibits (37 - 40): The Langlands Sanctuary
+-- ============================================================================
+
+-- #37: Taylor Expansion — 90° Orthogonal Robotic Arm Curling Tangents into Unit Circle & Log Spiral
+private
+  -- Evaluate ∑_{m=0}^{deg} (i θ)^m / m! scaled by radius R without let-duplication
+  evalTaylorLoop : Nat → Nat → Float → Float → Float → Float → Float → Pt2
+  evalTaylorLoop zero    _ _ _   _   sx sy = (sx , sy)
+  evalTaylorLoop (suc f) k θ chX chY sx sy =
+    stepNext (negF chY *f (θ /f primNatToFloat k)) (chX *f (θ /f primNatToFloat k))
+    where
+      stepNext : Float → Float → Pt2
+      stepNext nx ny = evalTaylorLoop f (suc k) θ nx ny (sx +f nx) (sy +f ny)
+
+  taylorPolyPt : Float → Nat → Float → Pt2
+  taylorPolyPt R deg θ =
+    let p = evalTaylorLoop deg 1 θ 1.0 0.0 1.0 0.0 in
+    (R *f fst p , R *f snd p)
+
+  -- Record all N+1 joint coordinates of the 90° orthogonal robotic arm at fixed θ
+  taylorArmJoints : Nat → Nat → Float → Float → Float → Float → Float → Float → List Pt2
+  taylorArmJoints zero    _ _ _ _   _   sx sy = toScreen (sx , sy) ∷ []
+  taylorArmJoints (suc f) k R θ chX chY sx sy =
+    toScreen (sx , sy) ∷
+      nextJoint (negF chY *f (θ /f primNatToFloat k)) (chX *f (θ /f primNatToFloat k))
+    where
+      nextJoint : Float → Float → List Pt2
+      nextJoint nx ny =
+        taylorArmJoints f (suc k) R θ nx ny (sx +f (R *f nx)) (sy +f (R *f ny))
+
+svg37-TaylorSpiral : String
+svg37-TaylorSpiral =
+  let R        = 88.0
+      θArm     = 2.62
+      unitCirc = pointsToPathD (sampleCurve 160 0.0 τF (λ φ → polarPt R φ))
+      logHalo  = pointsToPathD (sampleCurve 180 0.0 (1.75 *f πF)
+                   (λ φ → polarPt (R *f primFloatExp (0.11 *f φ)) φ))
+      -- Progressive Taylor polynomial approximations T_1 (tangent), T_2, T_4, T_7 peeling onto S¹
+      poly1D   = pointsToPathD (sampleCurve 40  0.0 1.75 (taylorPolyPt R 1))
+      poly2D   = pointsToPathD (sampleCurve 80  0.0 2.35 (taylorPolyPt R 2))
+      poly4D   = pointsToPathD (sampleCurve 120 0.0 3.05 (taylorPolyPt R 4))
+      poly7D   = pointsToPathD (sampleCurve 150 0.0 3.85 (taylorPolyPt R 7))
+      -- 10-joint 90° Orthogonal Taylor Robotic Arm from (0,0) → (R,0) → … → R·e^(i·2.62)
+      originScr = toScreen (0.0 , 0.0)
+      joints    = originScr ∷ taylorArmJoints 10 1 R θArm 1.0 0.0 R 0.0
+      armPathD  = pointsToPathD joints
+      targetScr = toScreen (polarPt R θArm)
+      jointDots = concatStr
+        (mapList
+          (λ pt → svgCircle (fst pt) (snd pt) 2.8 "#fde047" "#070b15" "stroke-width=\"1.4\"")
+          joints)
+      body = concatStr
+        ( staticSubCurveSVG logHalo  "#a78bfa" "stroke-width=\"1.2\" stroke-opacity=\"0.42\" stroke-dasharray=\"4 4\""
+        ∷ staticSubCurveSVG unitCirc "#22d3ee" "stroke-width=\"1.7\" stroke-opacity=\"0.82\" stroke-dasharray=\"5 3\""
+        ∷ staticSubCurveSVG poly1D   "#64748b" "stroke-width=\"1.3\" stroke-dasharray=\"3 3\""
+        ∷ staticSubCurveSVG poly2D   "#38bdf8" "stroke-width=\"1.35\" stroke-opacity=\"0.62\""
+        ∷ staticSubCurveSVG poly4D   "#c084fc" "stroke-width=\"1.4\" stroke-opacity=\"0.68\""
+        ∷ staticSubCurveSVG poly7D   "#34d399" "stroke-width=\"1.5\" stroke-opacity=\"0.75\""
+        ∷ animatedCurveSVG armPathD  "#f59e0b" "glow-37" "8.5s"
+        ∷ jointDots
+        ∷ svgCircle (fst targetScr) (snd targetScr) 5.2 "#22d3ee" "none" "stroke-width=\"1.8\" class=\"pulse-node\""
+        ∷ "<text x=\"364\" y=\"138\" fill=\"#64748b\" font-size=\"9.3\" font-family=\"monospace\">n=1 tangent</text>\n"
+        ∷ "<text x=\"108\" y=\"118\" fill=\"#34d399\" font-size=\"9.3\" font-family=\"monospace\">n=7 Taylor osculation</text>\n"
+        ∷ "<text x=\"42\" y=\"48\" fill=\"#22d3ee\" font-size=\"10.0\" font-family=\"monospace\">Cyan circle e^(iθ) &amp; violet log-spiral e^((σ+i)θ)</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#fde047\" font-size=\"10.0\" font-family=\"monospace\">Gold 90° robotic arm: c_{n+1} = i·(θ/(n+1))·c_n</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#f59e0b\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">Microscopic Taylor engine &amp; local vanishing order r</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta37-TaylorSpiral vol9Palette polarGrid2D body
+
+-- #38: Dirichlet Series — Head-to-Tail Vector Symphony of χ₄(n) and Möbius μ(n)
+private
+  chi4SignF : Nat → Float
+  chi4SignF zero                      =  0.0
+  chi4SignF (suc zero)                =  1.0
+  chi4SignF (suc (suc zero))          =  0.0
+  chi4SignF (suc (suc (suc zero)))    = -1.0
+  chi4SignF (suc (suc (suc (suc n)))) = chi4SignF n
+
+  inNatList : Nat → List Nat → Bool
+  inNatList _ []       = false
+  inNatList n (x ∷ xs) = if n == x then true else inNatList n xs
+
+  -- Exact Möbius function μ(n) for n = 1..30 via O(1) Nat list membership
+  moebiusSmallF : Nat → Float
+  moebiusSmallF n =
+    if inNatList n (1 ∷ 6 ∷ 10 ∷ 14 ∷ 15 ∷ 21 ∷ 22 ∷ 26 ∷ [])
+    then 1.0
+    else if inNatList n (2 ∷ 3 ∷ 5 ∷ 7 ∷ 11 ∷ 13 ∷ 17 ∷ 19 ∷ 23 ∷ 29 ∷ 30 ∷ [])
+         then -1.0
+         else 0.0
+
+  -- Head-to-tail partial-sum polygon for ∑_{n=1}^N a(n) · n^(-σ) · e^(-i t ln n)
+  dirichletPolygon : Nat → Nat → (Nat → Float) → Float → Float → Float → Float → Float → List Pt2
+  dirichletPolygon zero    _ _     _  _ _ _  _  = []
+  dirichletPolygon (suc f) n coeff sc σ t ax ay =
+    let a = coeff n in
+    if (a <f 0.05) && (negF 0.05 <f a)
+    then dirichletPolygon f (suc n) coeff sc σ t ax ay
+    else advanceVec
+           (ax +f ((sc *f a /f primFloatPow (primNatToFloat n) σ) *f
+                     primFloatCos (negF (t *f primFloatLog (primNatToFloat n)))))
+           (ay +f ((sc *f a /f primFloatPow (primNatToFloat n) σ) *f
+                     primFloatSin (negF (t *f primFloatLog (primNatToFloat n)))))
+    where
+      advanceVec : Float → Float → List Pt2
+      advanceVec nx ny =
+        toScreen (nx , ny) ∷ dirichletPolygon f (suc n) coeff sc σ t nx ny
+
+  -- Continuous parameter sweep of L(1/2 + i t, χ₄) via 24 odd terms
+  evalChi4Sweep : Nat → Nat → Float → Float → Float → Pt2
+  evalChi4Sweep zero    _ _ sx sy = (sx , sy)
+  evalChi4Sweep (suc f) k t sx sy =
+    let n   = (2 * k) + 1
+        nF  = primNatToFloat n
+        sgn = chi4SignF n
+        amp = (108.0 *f sgn) /f primFloatSqrt nF
+        ang = negF (t *f primFloatLog nF)
+    in evalChi4Sweep f (suc k) t
+         (sx +f (amp *f primFloatCos ang))
+         (sy +f (amp *f primFloatSin ang))
+
+svg38-DirichletEngine : String
+svg38-DirichletEngine =
+  let startChi4 = toScreen (-96.0 , -18.0)
+      chi4Pts   = startChi4 ∷ dirichletPolygon 55 1 chi4SignF 142.0 0.48 15.4 -96.0 -18.0
+      chi4PathD = pointsToPathD chi4Pts
+      startMu   = toScreen (-48.0 , 54.0)
+      muPts     = startMu ∷ dirichletPolygon 30 1 moebiusSmallF 118.0 0.52 12.6 -48.0 54.0
+      muPathD   = pointsToPathD muPts
+      sweepD    = pointsToPathD (sampleCurve 240 0.4 17.5 (λ t → evalChi4Sweep 18 0 t -96.0 -18.0))
+      chi4Nodes = concatStr
+        (mapList (λ p → svgCircle (fst p) (snd p) 2.2 "#fde047" "#070b15" "stroke-width=\"1.1\"") chi4Pts)
+      muNodes   = concatStr
+        (mapList (λ p → svgCircle (fst p) (snd p) 2.0 "#22d3ee" "#070b15" "stroke-width=\"1.0\"") muPts)
+      body = concatStr
+        ( staticSubCurveSVG sweepD  "#a78bfa" "stroke-width=\"1.35\" stroke-opacity=\"0.50\" stroke-dasharray=\"4 3\""
+        ∷ staticSubCurveSVG muPathD "#22d3ee" "stroke-width=\"1.65\" stroke-opacity=\"0.82\""
+        ∷ muNodes
+        ∷ animatedCurveSVG chi4PathD "#f59e0b" "glow-38" "9.5s"
+        ∷ chi4Nodes
+        ∷ "<text x=\"42\" y=\"48\" fill=\"#fde047\" font-size=\"10.0\" font-family=\"monospace\">Gold vectors: Dirichlet L(s, χ₄) = ∑ χ₄(n) n^(-σ-it)</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#22d3ee\" font-size=\"10.0\" font-family=\"monospace\">Cyan vectors: Möbius ∑ μ(n) n^(-s)  (μ * ζ = 1)</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#f59e0b\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">Logarithmic rotor symphony: phase_n(t) = -t · ln n</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta38-DirichletEngine vol9Palette polarGrid2D body
+
+-- #39: Birch & Swinnerton-Dyer — Elliptic Curve y² = x³ - x & L(E, 1 + it) at Storm's Eye
+private
+  -- Exact non-zero Hasse-Weil coefficients (n, a_n) of congruent-number curve E : y² = x³ - x (N = 32)
+  bsdCoeffTerms : List (Float × Float)
+  bsdCoeffTerms =
+      (1.0  ,   1.0)
+    ∷ (5.0  ,  -2.0)
+    ∷ (9.0  ,  -3.0)
+    ∷ (13.0 ,   6.0)
+    ∷ (17.0 ,   2.0)
+    ∷ (25.0 ,  -1.0)
+    ∷ (29.0 , -10.0)
+    ∷ (37.0 ,  -2.0)
+    ∷ (41.0 ,  10.0)
+    ∷ (45.0 ,   6.0)
+    ∷ (49.0 ,  -7.0)
+    ∷ (53.0 , -14.0)
+    ∷ (61.0 , -10.0)
+    ∷ (65.0 , -12.0)
+    ∷ []
+
+  evalBSDSpiralAcc : Float → Float → Float → List (Float × Float) → Pt2
+  evalBSDSpiralAcc _ sx sy [] = (sx , sy)
+  evalBSDSpiralAcc t sx sy ((nF , an) ∷ rest) =
+    let damp = primFloatExp (negF (nF /f 36.0))
+        amp  = (138.0 *f (an /f nF)) *f damp
+        ang  = negF (t *f primFloatLog nF)
+    in evalBSDSpiralAcc t
+         (sx +f (amp *f primFloatCos ang))
+         (sy +f (amp *f primFloatSin ang))
+         rest
+
+  bsdSpiralPt : Float → Pt2
+  bsdSpiralPt t = evalBSDSpiralAcc t -32.0 0.0 bsdCoeffTerms
+
+  -- Real locus of E : y² = x³ - x (oval x ∈ [-1, 0] + unbounded branch x ∈ [1, 2.2])
+  ellipticOvalPt : Float → Pt2
+  ellipticOvalPt α =
+    let x   = -0.5 +f (0.5 *f primFloatCos α)
+        rhs = (x *f (x *f x)) -f x
+        mag = if rhs <f 0.0 then 0.0 else primFloatSqrt rhs
+        y   = if primFloatSin α <f 0.0 then negF mag else mag
+    in (-128.0 +f (46.0 *f x) , 96.0 +f (46.0 *f y))
+
+  ellipticBranchPt : Bool → Float → Pt2
+  ellipticBranchPt isTop u =
+    let x   = 1.0 +f u
+        rhs = (x *f (x *f x)) -f x
+        mag = if rhs <f 0.0 then 0.0 else primFloatSqrt rhs
+        y   = if isTop then mag else negF mag
+    in (-128.0 +f (46.0 *f x) , 96.0 +f (46.0 *f y))
+
+  -- Exact 7 affine points of y² ≡ x³ - x (mod 13) (#E(𝔽_13) = 8, a_13 = +6)
+  f13Points : List (Float × Float)
+  f13Points =
+    (0.0 , 0.0) ∷ (1.0 , 0.0) ∷ (5.0 , 4.0) ∷ (5.0 , 9.0) ∷
+    (7.0 , 5.0) ∷ (7.0 , 8.0) ∷ (12.0 , 0.0) ∷ []
+
+svg39-BSDElliptic : String
+svg39-BSDElliptic =
+  let ovalD    = pointsToPathD (sampleCurve 100 0.0 τF ellipticOvalPt)
+      branchUp = pointsToPathD (sampleCurve 60 0.0 1.25 (ellipticBranchPt true))
+      branchDn = pointsToPathD (sampleCurve 60 0.0 1.25 (ellipticBranchPt false))
+      bsdD     = pointsToPathD (sampleCurve 360 -15.5 15.5 bsdSpiralPt)
+      eyeScr   = toScreen (-32.0 , 0.0)
+      valAt1   = toScreen (bsdSpiralPt 0.0)
+      f13Dots  = concatStr
+        (mapList
+          (λ pq →
+            let pt = toScreen ((78.0 +f (fst pq *f 6.6)) , (72.0 +f (snd pq *f 6.6))) in
+            svgCircle (fst pt) (snd pt) 2.5 "#c084fc" "#fde047" "stroke-width=\"1.0\"")
+          f13Points)
+      body = concatStr
+        ( -- Background inset 1: Real curve E(ℝ) : y² = x³ - x
+          staticSubCurveSVG ovalD    "#38bdf8" "stroke-width=\"1.55\" stroke-opacity=\"0.65\""
+        ∷ staticSubCurveSVG branchUp "#38bdf8" "stroke-width=\"1.55\" stroke-opacity=\"0.65\""
+        ∷ staticSubCurveSVG branchDn "#38bdf8" "stroke-width=\"1.55\" stroke-opacity=\"0.65\""
+        ∷ "<text x=\"46\" y=\"76\" fill=\"#38bdf8\" font-size=\"9.2\" font-family=\"monospace\">E(ℝ): y² = x³ - x</text>\n"
+        -- Background inset 2: Finite-field 𝔽₁₃ fingerprint (a₁₃ = +6)
+        ∷ "<rect x=\"336\" y=\"76\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#091022\" stroke=\"#334155\" stroke-width=\"1\"/>\n"
+        ∷ f13Dots
+        ∷ "<text x=\"341\" y=\"187\" fill=\"#c084fc\" font-size=\"9.0\" font-family=\"monospace\">#E(𝔽₁₃)=8, a₁₃=6</text>\n"
+        -- Storm's Eye s = 1 Taylor vanishing-order gauge rings (r = 1, 2, …)
+        ∷ svgCircle (fst eyeScr) (snd eyeScr) 14.0 "#fde047" "none" "stroke-width=\"1.2\" stroke-dasharray=\"3 2\" class=\"pulse-node\""
+        ∷ svgCircle (fst eyeScr) (snd eyeScr) 30.0 "#f59e0b" "none" "stroke-width=\"1.0\" stroke-opacity=\"0.62\" stroke-dasharray=\"4 3\""
+        ∷ svgCircle (fst eyeScr) (snd eyeScr) 48.0 "#f59e0b" "none" "stroke-width=\"0.9\" stroke-opacity=\"0.38\" stroke-dasharray=\"4 4\""
+        -- Main Hasse-Weil L(E, 1 + it) trajectory
+        ∷ animatedCurveSVG bsdD "#f59e0b" "glow-39" "10s"
+        ∷ svgCircle (fst eyeScr) (snd eyeScr) 3.8 "#f43f5e" "#070b15" "stroke-width=\"1.8\""
+        ∷ svgCircle (fst valAt1) (snd valAt1) 4.6 "#22d3ee" "#fde047" "stroke-width=\"1.8\" class=\"pulse-node\""
+        ∷ "<text x=\"" ++s fmtF (fst eyeScr -f 34.0) ++s "\" y=\"" ++s fmtF (snd eyeScr +f 27.0) ++s "\" fill=\"#fb7185\" font-size=\"9.2\" font-family=\"monospace\">0 ∈ ℂ (r≥1)</text>\n"
+        ∷ "<text x=\"" ++s fmtF (fst valAt1 +f 8.0) ++s "\" y=\"" ++s fmtF (snd valAt1 +f 4.0) ++s "\" fill=\"#22d3ee\" font-size=\"9.3\" font-weight=\"700\" font-family=\"monospace\">L(E,1)≠0 (r=0)</text>\n"
+        ∷ "<text x=\"42\" y=\"48\" fill=\"#fde047\" font-size=\"10.0\" font-family=\"monospace\">Hasse–Weil spiral L(E, 1 + it) from Frobenius traces a_p</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#22d3ee\" font-size=\"10.0\" font-family=\"monospace\">Gold eye rings: Taylor order L(E,s) = c_r(s - 1)^r + ⋯</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#f59e0b\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">BSD Conjecture (Prop): ord_{s=1} L(E, s) = rank E(ℚ)</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta39-BSDElliptic vol9Palette "" body
+
+-- #40: Langlands L-Functions & Modularity — Twin Galois & Automorphic Spirals Phase-Locking into One
+private
+  -- Shared unified core L-spiral trajectory as u : 0 → 1 winds 4.5 revolutions inward
+  unifiedCorePt : Float → Pt2
+  unifiedCorePt u =
+    let θ = 9.0 *f (πF *f u)
+        r = (146.0 *f (1.0 -f (0.82 *f u))) +f (8.0 *f primFloatSin (3.0 *f θ))
+    in polarPt r θ
+
+  -- Decay envelope (1 - u)³ → 0 pulling Galois & Automorphic universes into exact phase-lock!
+  sepDecay : Float → Float
+  sepDecay u =
+    let d = if 0.68 <f u then 0.0 else ((0.68 -f u) /f 0.68) in
+    d *f (d *f d)
+
+  galoisSpiralPt : Float → Pt2
+  galoisSpiralPt u =
+    let c   = unifiedCorePt u
+        env = sepDecay u
+        φ   = 5.0 *f (πF *f u)
+    in ((fst c -f (108.0 *f env)) +f (18.0 *f env *f primFloatCos φ) ,
+        (snd c +f (66.0  *f env)) +f (18.0 *f env *f primFloatSin φ))
+
+  automorphicSpiralPt : Float → Pt2
+  automorphicSpiralPt u =
+    let c   = unifiedCorePt u
+        env = sepDecay u
+        φ   = 5.0 *f (πF *f u)
+    in ((fst c +f (108.0 *f env)) -f (18.0 *f env *f primFloatCos φ) ,
+        (snd c -f (66.0  *f env)) -f (18.0 *f env *f primFloatSin φ))
+
+svg40-LanglandsUnification : String
+svg40-LanglandsUnification =
+  let galoisD      = pointsToPathD (sampleCurve 360 0.0 1.0 galoisSpiralPt)
+      automorphicD = pointsToPathD (sampleCurve 360 0.0 1.0 automorphicSpiralPt)
+      unifiedTailD = pointsToPathD (sampleCurve 160 0.68 1.0 unifiedCorePt)
+      -- Subtle SL(2, ℤ) modular fundamental domain arc in upper-right background
+      modArcD      = pointsToPathD (sampleCurve 40 1.0472 2.0944
+                       (λ α → (118.0 +f (62.0 *f primFloatCos α) , 64.0 +f (62.0 *f primFloatSin α))))
+      modWallL     = toScreen (87.0  , 117.7)
+      modWallLTop  = toScreen (87.0  , 168.0)
+      modWallR     = toScreen (149.0 , 117.7)
+      modWallRTop  = toScreen (149.0 , 168.0)
+      -- Resonance rungs linking Galois a_p and Automorphic c_p before phase-lock
+      rungs = concatStr
+        (mapList
+          (λ k →
+            let u  = primNatToFloat k *f 0.062
+                pG = toScreen (galoisSpiralPt u)
+                pA = toScreen (automorphicSpiralPt u)
+            in svgLine (fst pG) (snd pG) (fst pA) (snd pA) "#334155" "stroke-width=\"0.9\" stroke-opacity=\"0.55\" stroke-dasharray=\"3 3\"")
+          (sampleIndices 10))
+      endCore = toScreen (unifiedCorePt 1.0)
+      body = concatStr
+        ( -- Modular SL(2, ℤ) fundamental domain emblem
+          staticSubCurveSVG modArcD "#1e3a5f" "stroke-width=\"1.4\" stroke-dasharray=\"4 3\""
+        ∷ svgLine (fst modWallL) (snd modWallL) (fst modWallLTop) (snd modWallLTop) "#1e3a5f" "stroke-width=\"1.3\" stroke-dasharray=\"4 3\""
+        ∷ svgLine (fst modWallR) (snd modWallR) (fst modWallRTop) (snd modWallRTop) "#1e3a5f" "stroke-width=\"1.3\" stroke-dasharray=\"4 3\""
+        ∷ "<text x=\"354\" y=\"72\" fill=\"#38bdf8\" font-size=\"9.0\" font-family=\"monospace\">ℍ / SL(2,ℤ)</text>\n"
+        ∷ rungs
+        -- Dual synchronized 9s animated trajectories: gold Galois & cyan Automorphic fuse into one!
+        ∷ animatedCurveSVG automorphicD "#22d3ee" "glow-40" "9s"
+        ∷ animatedCurveSVG galoisD      "#f59e0b" "glow-40" "9s"
+        ∷ staticSubCurveSVG unifiedTailD "#fde047" "stroke-width=\"3.1\" stroke-opacity=\"0.92\""
+        ∷ svgCircle (fst endCore) (snd endCore) 5.5 "#ffffff" "#fde047" "stroke-width=\"2.0\" class=\"pulse-node\""
+        ∷ "<text x=\"46\" y=\"92\" fill=\"#f59e0b\" font-size=\"9.5\" font-weight=\"700\" font-family=\"monospace\">Galois ρ_E (a_p)</text>\n"
+        ∷ "<text x=\"346\" y=\"392\" fill=\"#22d3ee\" font-size=\"9.5\" font-weight=\"700\" font-family=\"monospace\">Automorphic π_f (c_p)</text>\n"
+        ∷ "<text x=\"214\" y=\"256\" fill=\"#fde047\" font-size=\"9.8\" font-weight=\"700\" font-family=\"monospace\">L(ρ, s) ≡ L(π, s)</text>\n"
+        ∷ "<text x=\"42\" y=\"48\" fill=\"#fde047\" font-size=\"10.0\" font-family=\"monospace\">Gold Galois spiral (a_p) + Cyan Modular spiral (Hecke c_p)</text>\n"
+        ∷ "<text x=\"42\" y=\"424\" fill=\"#22d3ee\" font-size=\"10.0\" font-family=\"monospace\">Phase-locking reciprocity: local Satake factors coincide</text>\n"
+        ∷ "<text x=\"42\" y=\"440\" fill=\"#f59e0b\" font-size=\"10.3\" font-weight=\"700\" font-family=\"monospace\">Langlands Sanctuary: Erlangen Symmetry → Grand Unification</text>\n"
+        ∷ [] )
+  in renderExhibitCard meta40-LanglandsUnification vol9Palette polarGrid2D body
+
+-- ============================================================================
 -- Masterpiece #00: Grand Unification & Dualities Architectural Map (960 x 560)
 -- ============================================================================
 
@@ -1703,50 +2023,53 @@ svg00-UnificationMap =
     ∷ "</defs>\n"
     ∷ "<rect width=\"1020\" height=\"580\" rx=\"18\" fill=\"url(#u-bg)\" stroke=\"#1e293b\" stroke-width=\"1.5\"/>\n"
     -- Header (Count-free so future spiral expansions stay evergreen)
-    ∷ "<text x=\"510\" y=\"35\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"18.5\" font-weight=\"700\" font-family=\"'Segoe UI', system-ui, sans-serif\">GRAND UNIFICATION OF MATHEMATICAL SPIRALS (VOL. I – VIII)</text>\n"
-    ∷ "<text x=\"510\" y=\"56\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"11.0\" font-family=\"'Consolas', monospace\">Erlangen Program (Klein 1872) × Noether Helical Symmetry × Thurston Nil × Arithmetic &amp; Non-Archimedean Horizons</text>\n"
-    -- Animated Bridge Arcs
-    ∷ "<path class=\"bridge-flow\" d=\"M 290 140 C 330 140, 342 218, 314 242\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 730 140 C 690 140, 678 218, 706 242\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 290 114 C 415 114, 605 114, 730 114\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 290 282 L 314 282\" fill=\"none\" stroke=\"#c084fc\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 730 282 L 706 282\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 290 432 C 340 432, 360 362, 382 352\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 730 410 C 680 410, 660 360, 638 350\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"2.0\"/>\n"
-    ∷ "<path class=\"bridge-flow\" d=\"M 730 508 C 655 508, 600 492, 578 484\" fill=\"none\" stroke=\"#14b8a6\" stroke-width=\"2.2\"/>\n"
-    -- Left Realm Cards: Vol I, III, IV
-    ∷ realmBox 26.0  92.0  "#fbbf24" "VOL. I · PLANAR & COMPLEX (#01–11)" "2D Sim(2), Cesàro & Möbius" "Inversion r↔1/r · κ(s)=as^m"
-    ∷ realmBox 26.0  240.0 "#c084fc" "VOL. III · HIGHER-DIM (#19–20)" "SO(2k) Orbits & S³ Hopf" "Clifford Torus · S¹→S³→S²"
-    ∷ realmBox 26.0  388.0 "#34d399" "VOL. IV · INFINITE-DIM (#21–23)" "Hilbert U(ℋ) Screw Lines" "Schoenberg · Wiener · Stone"
-    -- Right Realm Cards: Vol II, V, VII, VIII
+    ∷ "<text x=\"510\" y=\"35\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"18.5\" font-weight=\"700\" font-family=\"'Segoe UI', system-ui, sans-serif\">GRAND UNIFICATION OF MATHEMATICAL SPIRALS (VOL. I – IX)</text>\n"
+    ∷ "<text x=\"510\" y=\"56\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"10.8\" font-family=\"'Consolas', monospace\">Erlangen Program (Klein 1872) × Noether Symmetry × Thurston Nil × p-adic &amp; Gödel × Langlands Sanctuary</text>\n"
+    -- Animated Bridge Arcs (Symmetric 4-Left + Central Vol. VI + 4-Right Architecture)
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 132 C 330 132, 342 214, 314 236\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 730 132 C 690 132, 678 214, 706 236\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 108 C 415 108, 605 108, 730 108\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 246 L 314 246\" fill=\"none\" stroke=\"#c084fc\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 730 246 L 706 246\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 360 C 334 360, 352 346, 372 340\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 730 360 C 686 360, 668 346, 648 340\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"2.0\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 290 474 C 350 474, 395 474, 420 474\" fill=\"none\" stroke=\"#14b8a6\" stroke-width=\"2.2\"/>\n"
+    ∷ "<path class=\"bridge-flow\" d=\"M 730 474 C 670 474, 625 474, 600 474\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2.2\"/>\n"
+    -- Left Realm Cards (4 Volumes): Vol I, III, IV, VIII
+    ∷ realmBox 26.0  84.0  "#fbbf24" "VOL. I · PLANAR & COMPLEX (#01–11)" "2D Sim(2), Cesàro & Möbius" "Inversion r↔1/r · κ(s)=as^m"
+    ∷ realmBox 26.0  198.0 "#c084fc" "VOL. III · HIGHER-DIM (#19–20)" "SO(2k) Orbits & S³ Hopf" "Clifford Torus · S¹→S³→S²"
+    ∷ realmBox 26.0  312.0 "#34d399" "VOL. IV · INFINITE-DIM (#21–23)" "Hilbert U(ℋ) Screw Lines" "Schoenberg · Wiener · Stone"
+    ∷ realmBox 26.0  426.0 "#14b8a6" "VOL. VIII · ARITH. & METAMATH (#31–36)" "GL(2,ℤ), Σ_p, Suslin & Gödel" "Klein · L^p · ccc · Lawvere"
+    -- Right Realm Cards (4 Volumes): Vol II, V, VII, IX
     ∷ realmBox 730.0 84.0  "#22d3ee" "VOL. II · 3D SPACE (#12–18)" "SE(3) Screws, S² & T² Knots" "Frenet κ,τ · Lancret · DNA"
     ∷ realmBox 730.0 198.0 "#f43f5e" "VOL. V · LORENTZIAN (#24)" "Gödel Rotating Universe" "r > r_c ⇒ g_φφ < 0 (CTCs)"
     ∷ realmBox 730.0 312.0 "#fb923c" "VOL. VII · BEYOND ERLANGEN (#25–30)" "ζ, Curlicue, Sacks & Physics" "Limit Cycle · Kerr · Beltrami"
-    ∷ realmBox 730.0 426.0 "#14b8a6" "VOL. VIII · ARITH. & METAMATH (#31–36)" "GL(2,ℤ), Σ_p, Suslin & Gödel" "Klein · L^p · ccc · Lawvere"
+    ∷ realmBox 730.0 426.0 "#f59e0b" "VOL. IX · LANGLANDS (#37–40)" "Taylor, L-Series, BSD & Wiles" "e^(iθ) · χ₄ · E(ℚ) · L(ρ)=L(π)"
     -- Top Conformal Bridge Pill (Theorems I - III)
     ∷ "<rect x=\"318\" y=\"84\" width=\"384\" height=\"46\" rx=\"10\" fill=\"#091326\" stroke=\"#38bdf8\" stroke-opacity=\"0.6\" stroke-width=\"1.2\"/>\n"
     ∷ "<text x=\"510\" y=\"103\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Theorems I–III · Inversion, Halley &amp; Cesàro</text>\n"
     ∷ "<text x=\"510\" y=\"120\" text-anchor=\"middle\" fill=\"#bae6fd\" font-size=\"10.0\" font-family=\"'Consolas', monospace\">r ↔ 1/r · S² Loxodrome → Log Spiral · κ = as^m</text>\n"
     -- Central Vol. VI Unifying Spine (Theorems IV - VI)
-    ∷ "<rect x=\"314\" y=\"174\" width=\"392\" height=\"186\" rx=\"16\" fill=\"#131c36\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
-    ∷ "<text x=\"510\" y=\"199\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"0.8\" font-family=\"sans-serif\">VOL. VI · GRAND UNIFICATION (SETS IV – VI)</text>\n"
-    ∷ "<text x=\"510\" y=\"224\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13.6\" font-weight=\"700\" font-family=\"'Consolas', monospace\">γ(t) = exp(tA)v₀ ,  K_h = J_z + h P_z</text>\n"
-    ∷ "<text x=\"510\" y=\"250\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"10.5\" font-family=\"sans-serif\">Set IV · Erlangen–Lie Orbits &amp; Universal Cover ℝ → S¹</text>\n"
-    ∷ "<text x=\"510\" y=\"274\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"10.5\" font-family=\"sans-serif\">Set V · Emmy Noether Helical Conservation d(J_z+hP_z)/dt=0</text>\n"
-    ∷ "<text x=\"510\" y=\"298\" text-anchor=\"middle\" fill=\"#c4b5fd\" font-size=\"10.5\" font-family=\"sans-serif\">Set VI · Thurston Nil [X,Y]=Z vs Simply Connected S³</text>\n"
-    ∷ "<line x1=\"338\" y1=\"316\" x2=\"682\" y2=\"316\" stroke=\"#263459\" stroke-width=\"1\"/>\n"
-    ∷ "<text x=\"510\" y=\"337\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"10.1\" font-family=\"'Consolas', monospace\">100% Zero-Sorry · Agda --safe · Arend HoTT · Lean 4.8</text>\n"
-    -- Bottom Frontier Banner (Vol. VII & Vol. VIII)
-    ∷ "<rect x=\"314\" y=\"398\" width=\"392\" height=\"124\" rx=\"12\" fill=\"#0d1924\" stroke=\"#14b8a6\" stroke-opacity=\"0.72\" stroke-width=\"1.4\"/>\n"
-    ∷ "<text x=\"510\" y=\"422\" text-anchor=\"middle\" fill=\"#2dd4bf\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Frontiers Beyond Erlangen (Vol. VII &amp; Vol. VIII)</text>\n"
-    ∷ "<text x=\"510\" y=\"445\" text-anchor=\"middle\" fill=\"#fed7aa\" font-size=\"9.9\" font-family=\"'Consolas', monospace\">Vol. VII: Riemann ζ · Curlicue · Sacks · Kerr · Beltrami</text>\n"
-    ∷ "<text x=\"510\" y=\"468\" text-anchor=\"middle\" fill=\"#99f6e4\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Vol. VIII: Klein · Lamé · Σ_p · Sierpiński · Suslin · Gödel</text>\n"
-    ∷ "<text x=\"510\" y=\"494\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Continuum ℝ/ℂ ↔ Hyperbolic ℍ² ↔ Ultrametric ℚ_p ↔ Strange Loop</text>\n"
+    ∷ "<rect x=\"314\" y=\"166\" width=\"392\" height=\"186\" rx=\"16\" fill=\"#131c36\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n"
+    ∷ "<text x=\"510\" y=\"191\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"700\" letter-spacing=\"0.8\" font-family=\"sans-serif\">VOL. VI · GRAND UNIFICATION (SETS IV – VI)</text>\n"
+    ∷ "<text x=\"510\" y=\"216\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13.6\" font-weight=\"700\" font-family=\"'Consolas', monospace\">γ(t) = exp(tA)v₀ ,  K_h = J_z + h P_z</text>\n"
+    ∷ "<text x=\"510\" y=\"242\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"10.5\" font-family=\"sans-serif\">Set IV · Erlangen–Lie Orbits &amp; Universal Cover ℝ → S¹</text>\n"
+    ∷ "<text x=\"510\" y=\"266\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"10.5\" font-family=\"sans-serif\">Set V · Emmy Noether Helical Conservation d(J_z+hP_z)/dt=0</text>\n"
+    ∷ "<text x=\"510\" y=\"290\" text-anchor=\"middle\" fill=\"#c4b5fd\" font-size=\"10.5\" font-family=\"sans-serif\">Set VI · Thurston Nil [X,Y]=Z vs Simply Connected S³</text>\n"
+    ∷ "<line x1=\"338\" y1=\"308\" x2=\"682\" y2=\"308\" stroke=\"#263459\" stroke-width=\"1\"/>\n"
+    ∷ "<text x=\"510\" y=\"329\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"10.1\" font-family=\"'Consolas', monospace\">100% Zero-Sorry · Agda --safe · Arend HoTT · Lean 4.8</text>\n"
+    -- Bottom Frontier Sanctuary Banner (Vol. VII, Vol. VIII & Vol. IX)
+    ∷ "<rect x=\"314\" y=\"382\" width=\"392\" height=\"140\" rx=\"12\" fill=\"#0d1924\" stroke=\"#f59e0b\" stroke-opacity=\"0.78\" stroke-width=\"1.5\"/>\n"
+    ∷ "<text x=\"510\" y=\"405\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"10.8\" font-weight=\"700\" font-family=\"'Segoe UI', sans-serif\">Erlangen → Metamathematics → Langlands Sanctuary</text>\n"
+    ∷ "<text x=\"510\" y=\"428\" text-anchor=\"middle\" fill=\"#fed7aa\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Vol. VII: Riemann ζ · Curlicue · Sacks · Kerr · Beltrami</text>\n"
+    ∷ "<text x=\"510\" y=\"450\" text-anchor=\"middle\" fill=\"#99f6e4\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Vol. VIII: Klein · Lamé · Σ_p · Sierpiński · Suslin · Gödel</text>\n"
+    ∷ "<text x=\"510\" y=\"472\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"9.8\" font-family=\"'Consolas', monospace\">Vol. IX: Taylor e^(iθ) · Dirichlet L · BSD · L(ρ,s)=L(π,s)</text>\n"
+    ∷ "<text x=\"510\" y=\"498\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9.7\" font-family=\"'Consolas', monospace\">Klein Erlangen (1872) ⟷ Langlands Reciprocity (1967)</text>\n"
     ∷ "</svg>\n"
     ∷ [] )
 
 -- ============================================================================
--- Exported Master Asset Bundle: (filename × svgMarkup) — 39 Animated SVGs
+-- Exported Master Asset Bundle: (filename × svgMarkup) — 43 Animated SVGs
 -- ============================================================================
 
 allSvgFiles : List (String × String)
@@ -1788,6 +2111,10 @@ allSvgFiles =
   ∷ ("34-sierpinski-arrowhead.svg"        , svg34-SierpinskiArrowhead)
   ∷ ("35-suslin-tree-ccc.svg"             , svg35-SuslinTree)
   ∷ ("36-godel-cantor-strange-loop.svg"   , svg36-GodelLawvere)
+  ∷ ("37-taylor-microscopic-spiral.svg"   , svg37-TaylorSpiral)
+  ∷ ("38-dirichlet-lseries-engine.svg"    , svg38-DirichletEngine)
+  ∷ ("39-bsd-elliptic-storm-eye.svg"      , svg39-BSDElliptic)
+  ∷ ("40-langlands-grand-unification.svg" , svg40-LanglandsUnification)
   ∷ ("vol6-thm5-noether-helical.svg"      , svgV-NoetherHelical)
   ∷ ("vol6-thm6-thurston-nil.svg"         , svgVI-ThurstonNil)
   ∷ []

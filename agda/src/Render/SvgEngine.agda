@@ -280,6 +280,9 @@ vol7Palette = mkPalette "#fb923c" "#38bdf8" "#431407"
 vol8Palette : Palette
 vol8Palette = mkPalette "#14b8a6" "#facc15" "#042f2e"
 
+vol9Palette : Palette
+vol9Palette = mkPalette "#f59e0b" "#22d3ee" "#3b1d06"
+
 svgCircle : Float → Float → Float → String → String → String → String
 svgCircle cx cy r stroke fill extra =
   "<circle cx=\"" ++s fmtF cx ++s "\" cy=\"" ++s fmtF cy ++s "\" r=\"" ++s fmtF r ++s

@@ -2,7 +2,7 @@
 
 # Spirals of Erlangen
 
-### *A Formal Atlas of Mathematical Spirals: From Classical Geometry & Erlangen Group Orbits to Riemann's Critical Line, Kerr Black Holes, Non-Archimedean Solenoids & Metamathematical Strange Loops*
+### *A Formal Atlas of Mathematical Spirals: From Classical Geometry & Klein's Erlangen Program to Non-Archimedean Solenoids, Metamathematical Strange Loops & the Langlands Sanctuary*
 
 [![Agda 2.8 (--safe & SVG Engine)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/agda.yml)
 [![Arend 1.10 (HoTT Topology)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml/badge.svg)](https://github.com/AccessNotEssence/spirals-of-erlangen/actions/workflows/arend.yml)
@@ -10,7 +10,7 @@
 
 <br/>
 
-<img src="assets/spirals/00-unification-map.svg" width="940" alt="Grand Unification of Mathematical Spirals (Vol. I – VIII)"/>
+<img src="assets/spirals/00-unification-map.svg" width="960" alt="Grand Unification of Mathematical Spirals (Vol. I – IX)"/>
 
 </div>
 
@@ -22,9 +22,9 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 | Proof Assistant | Mathematical Role | Verified Scope in This Repository |
 | :--- | :--- | :--- |
-| **[Agda 2.8](agda/src/MathSpirals.agda)** (`--safe --without-K`) | **Constructive Algebra, Metamathematics & Dynamic SVG Engine** | Typed algebraic & constructive invariants across Volumes I–VIII (zero postulates): Noether helical momentum, Heisenberg Nil holonomy, GL(2, ℤ) continued-fraction matrices, Lamé L<sup>p</sup> shells, p-adic towers, Pascal mod 2 & Sierpiński Arrowhead L-system scaling, constructive Separable ⟹ CCC, **Cantor's pairing bijection ℕ × ℕ ≃ ℕ**, lossless Gödel syntax-tree coding, and **Lawvere's Fixed-Point Theorem**, **plus** the pure functional SVG renderer ([`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)) compiled via `agda --js` to emit every animated SVG exhibit directly from the formal catalog. |
+| **[Agda 2.8](agda/src/MathSpirals.agda)** (`--safe --without-K`) | **Constructive Algebra, Metamathematics, L-Series & Dynamic SVG Engine** | Typed algebraic & constructive invariants across Volumes I–IX (zero postulates): Noether helical momentum, Heisenberg Nil holonomy, GL(2, ℤ) continued-fraction matrices, Lamé L<sup>p</sup> shells, p-adic towers, Pascal mod 2 & Sierpiński Arrowhead L-system scaling, constructive Separable ⟹ CCC, **Cantor's pairing bijection ℕ × ℕ ≃ ℕ**, **Lawvere's Fixed-Point Theorem**, 90° Taylor robotic-arm orthogonality, χ<sub>4</sub> Dirichlet periodicity, constructive elliptic point counts #E(𝔽<sub>p</sub>), and Satake GL<sub>2</sub> Euler factorization, **plus** the pure functional SVG renderer ([`Render/GenerateAll.agda`](agda/src/Render/GenerateAll.agda)) compiled via `agda --js` to emit every animated SVG exhibit directly from the formal catalog. |
 | **[Arend 1.10](arend/src/MathSpirals.ard)** (HoTT) | **Homotopy, Covering-Space, Thurston Nil & Solenoid Topology** | First-principles Higher Inductive Types for S¹, T², S² = ΣS¹, and S³ = ΣS²: contractibility & simple connectivity of the **Universal Covering Helix** E → S¹, Ω(S¹) = ℤ, Ω(T²) = ℤ × ℤ, S³ meridian contraction, **Thurston's Heisenberg Nil non-abelian spiral group** ([`ThurstonNilTopology.ard`](arend/src/ThurstonNilTopology.ard)), and the **Vietoris–van Dantzig p-adic Solenoid inverse-limit tower** ([`PadicSolenoid.ard`](arend/src/PadicSolenoid.ard)). |
-| **[Lean 4.8 + Mathlib](lean/MathSpirals.lean)** (`v4.8.0`) | **Real/Complex Analysis, Arithmetic Geometry, Set Theory, Dynamics & General Relativity** | Real & partial derivatives (`HasDerivAt`), Mathlib `riemannZeta` critical-line reflection & η-series zero equivalence, Berry–Goldberg Curlicue SL(2, ℤ) periodicity, Sacks prime spiral, Stuart–Landau limit cycles, Gödel CTCs, **Kerr black hole ergospheres** (r<sub>+</sub> &lt; r &lt; r<sub>E</sub>(θ) ⟹ g<sub>tt</sub> &gt; 0), Beltrami ABC eigenflows, **Emmy Noether's helical conservation**, **Klein Sails** in GL(2, ℤ), **Gabriel Lamé's Fibonacci Euclidean bound**, **p-adic ultrametric isosceles triangles** on ℚ<sub>p</sub>, **Lucas–Kummer mod 2 carry-free theorem**, **Suslin's Separable ⟹ CCC horizon**, and **Cantor–Gödel–Lawvere diagonalization**. |
+| **[Lean 4.8 + Mathlib](lean/MathSpirals.lean)** (`v4.8.0`) | **Real/Complex Analysis, Analytic Number Theory, Set Theory, Dynamics & General Relativity** | Real & partial derivatives (`HasDerivAt`), Mathlib `riemannZeta` critical-line reflection & η-series zero equivalence, Berry–Goldberg Curlicue SL(2, ℤ) periodicity, Sacks prime spiral, Stuart–Landau limit cycles, Gödel CTCs, **Kerr black hole ergospheres** (r<sub>+</sub> &lt; r &lt; r<sub>E</sub>(θ) ⟹ g<sub>tt</sub> &gt; 0), Beltrami ABC eigenflows, **Emmy Noether's helical conservation**, **Klein Sails** in GL(2, ℤ), **Gabriel Lamé's Fibonacci Euclidean bound**, **p-adic ultrametric isosceles triangles** on ℚ<sub>p</sub>, **Lucas–Kummer mod 2 carry-free theorem**, **Suslin's Separable ⟹ CCC horizon**, **Cantor–Gödel–Lawvere diagonalization**, **Euler–Taylor `HasSum` & local vanishing order**, **Dirichlet `LSeries` convolution**, **congruent-curve Frobenius traces & BSD Rank `Prop`**, and **Satake GL<sub>2</sub> Euler factors & Langlands Reciprocity `Prop`**. |
 
 ---
 
@@ -47,11 +47,14 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
   - [Theorem Set IV · Poincaré–Klein–Lie–Schoenberg Universal Covering & Group-Orbit Unification](#theorem-set-iv--poincarékleinlieschoenberg-universal-covering--group-orbit-unification)
   - [Theorem Set V · Emmy Noether's Symmetry–Conservation Theorem (Rotational & Helical Momentum)](#theorem-set-v--emmy-noethers-symmetryconservation-theorem-rotational--helical-momentum)
   - [Theorem Set VI · Poincaré–Thurston Topological Boundary & Heisenberg Nil Helices](#theorem-set-vi--poincaréthurston-topological-boundary--heisenberg-nil-helices)
-  - [Epilogue · From the Erlangen Program Toward the Langlands Horizon](#epilogue--from-the-erlangen-program-toward-the-langlands-horizon)
+  - [Interlude · Bridge from the Erlangen Program Toward the Langlands Sanctuary](#interlude--bridge-from-the-erlangen-program-toward-the-langlands-sanctuary)
 - **[Volume VII · Beyond Erlangen: Zeta Zeros, Gauss Fractals, Limit Cycles, Black Holes & Fluid Helices (Exhibits #25 – #30)](#volume-vii--beyond-erlangen)**
   - [25 · Riemann ζ Critical-Line Spiral & Dirichlet Partial Sums](#25--riemann-ζ-critical-line-spiral--dirichlet-partial-sums) · [26 · Curlicue Fractal (Incomplete Gauss-Sum Spiral)](#26--curlicue-fractal-incomplete-gauss-sum-spiral) · [27 · Sacks Prime Spiral](#27--sacks-prime-spiral) · [28 · Poincaré–Bendixson Limit-Cycle Spiral](#28--poincarébendixson-limit-cycle-spiral) · [29 · Kerr Rotating Black Hole Ergosphere & Frame-Dragging](#29--kerr-rotating-black-hole-ergosphere--frame-dragging) · [30 · Beltrami Helical Flow (ABC Chaotic Streamlines)](#30--beltrami-helical-flow-abc-chaotic-streamlines)
 - **[Volume VIII · Arithmetic, Non-Archimedean & Metamathematical Horizons (Exhibits #31 – #36)](#volume-viii--arithmetic-non-archimedean--metamathematical-horizons)**
   - [31 · Klein Sails & Caroline Series — Continued Fractions as Hyperbolic Spirals](#31--klein-sails--caroline-series--continued-fractions-as-hyperbolic-spirals) · [32 · Lamé's Theorem & the Lᵖ Superellipse Spiral](#32--lamés-theorem--the-lᵖ-superellipse-spiral) · [33 · The p-adic Solenoid & Non-Archimedean Ultrametric Spiral](#33--the-p-adic-solenoid--non-archimedean-ultrametric-spiral) · [34 · Sierpiński Arrowhead Curve & Pascal's Triangle mod 2](#34--sierpiński-arrowhead-curve--pascals-triangle-mod-2) · [35 · Suslin Tree & the Countable Chain Condition (ccc) Horizon](#35--suslin-tree--the-countable-chain-condition-ccc-horizon) · [36 · Gödel Numbering, Cantor Pairing & the Lawvere Strange Loop](#36--gödel-numbering-cantor-pairing--the-lawvere-strange-loop)
+- **[Volume IX · The Langlands Sanctuary: Analytic Number Theory & Grand Unification (Exhibits #37 – #40)](#volume-ix--the-langlands-sanctuary-analytic-number-theory--grand-unification)**
+  - [37 · Taylor Expansion — The Microscopic Spiral Generator](#37--taylor-expansion--the-microscopic-spiral-generator) · [38 · Dirichlet Series — The Universal Spiral Engine of L-Functions](#38--dirichlet-series--the-universal-spiral-engine-of-l-functions) · [39 · The Birch and Swinnerton-Dyer Conjecture — Elliptic Curve L(E, s) at the Eye of the Storm](#39--the-birch-and-swinnerton-dyer-conjecture--elliptic-curve-le-s-at-the-eye-of-the-storm) · [40 · Langlands L-Functions & Modularity — The Grand Unification Horizon](#40--langlands-l-functions--modularity--the-grand-unification-horizon)
+- **[Epilogue · Across Twenty-Three Centuries — From Syracuse's Sand to the Langlands Sanctuary](#epilogue--across-twenty-three-centuries--from-syracuses-sand-to-the-langlands-sanctuary)**
 - **[Reproducing Formal Verification, Axiom Audit & Regenerating SVGs Locally](#reproducing-formal-verification-axiom-audit--regenerating-svgs-locally)**
 
 ---
@@ -531,7 +534,7 @@ Why do some 3D spirals unwind to triviality while others trap non-abelian topolo
 
 ---
 
-### Epilogue · From the Erlangen Program Toward the Langlands Horizon
+### Interlude · Bridge from the Erlangen Program Toward the Langlands Sanctuary
 
 While the structural unification of geometric spirals belongs directly to **Felix Klein's Erlangen Program (1872)** (*geometry as invariants of transformation groups*) rather than **Robert Langlands's Program (1967)** (*reciprocity between Galois representations and automorphic forms on reductive groups*), the two grand programs touch along two fertile mathematical borderlands present in this museum:
 
@@ -736,6 +739,82 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 ---
 
+## Volume IX · The Langlands Sanctuary: Analytic Number Theory & Grand Unification
+
+*At the summit of the museum, **Volume IX** traces how the humblest local power-series spiral e<sup>iθ</sup> = ∑ (iθ)<sup>n</sup> / n! ascends into Dirichlet's multi-frequency L-function engine, illuminates the central critical point s = 1 of elliptic curves in the **Birch and Swinnerton-Dyer Conjecture**, and culminates in **Robert Langlands's** grand reciprocity uniting Galois arithmetic with automorphic harmonic analysis.*
+
+### 37 · Taylor Expansion — The Microscopic Spiral Generator
+**Brook Taylor (1715) & Leonhard Euler (1748)**
+
+<p align="center"><img src="assets/spirals/37-taylor-microscopic-spiral.svg" width="840" alt="37 Taylor Expansion Microscopic Spiral Generator"/></p>
+
+<div align="center"><b>e<sup>iθ</sup> = ∑<sub>n=0</sub><sup>∞</sup> (iθ)<sup>n</sup> / n! = cos θ + i sin θ &emsp; c<sub>n+1</sub> = i · (θ / (n + 1)) · c<sub>n</sub> &emsp; f(s) = c<sub>r</sub> (s − s<sub>0</sub>)<sup>r</sup> + ⋯ &ensp; (c<sub>r</sub> ≠ 0)</b></div>
+
+> **Historical Footnote — The 90-Degree Robotic Arm That Bends Straight Lines into Circles:** When **Brook Taylor** published *Methodus Incrementorum Directa et Inversa* in 1715, he forged an infinite-degree polynomial microscope translating local derivatives at a single point into global curves. In 1748 (*Introductio in analysin infinitorum*), **Leonhard Euler** fed purely imaginary angles iθ into Taylor's exponential series and uncovered the jewel e<sup>iθ</sup> = cos θ + i sin θ: geometrically, each successive Taylor vector c<sub>n+1</sub> = i · (θ / (n + 1)) c<sub>n</sub> turns by an exact **+90° right angle** from its predecessor, bending the straight vertical tangent 1 + iθ joint-by-joint onto the unit circle! Around any critical center s = s<sub>0</sub>, the first non-vanishing Taylor term c<sub>r</sub> (s − s<sub>0</sub>)<sup>r</sup> defines the **analytic order of vanishing** r—the exact local calculus invariant that governs #39 BSD at s<sub>0</sub> = 1.
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`taylor-rot90-orthogonal`](agda/src/Vol9LanglandsSanctuary.agda), [`taylor-rot90-normSq`](agda/src/Vol9LanglandsSanctuary.agda) & [`taylor-order1-tangent`](agda/src/Vol9LanglandsSanctuary.agda)
+  - **Lean 4 (Mathlib)** — [`taylor_exp_orthogonal_arm_step`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`euler_taylor_spiral_hasSum`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`euler_taylor_re_im`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`HasVanishingOrderAt`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`hasVanishingOrderAt_zero_iff`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`hasVanishingOrderAt_succ_eval_zero`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) & [`hasVanishingOrderAt_mul`](lean/MathSpirals/Vol9LanglandsSanctuary.lean)
+
+---
+
+### 38 · Dirichlet Series — The Universal Spiral Engine of L-Functions
+**Peter Gustav Lejeune Dirichlet (1837) & Bernhard Riemann (1859)**
+
+<p align="center"><img src="assets/spirals/38-dirichlet-lseries-engine.svg" width="840" alt="38 Dirichlet Series Universal Spiral Engine"/></p>
+
+<div align="center"><b>L(σ + it, a) = ∑<sub>n=1</sub><sup>∞</sup> a<sub>n</sub> n<sup>−σ</sup> e<sup>−it ln n</sup> &emsp; (f ⍟ g)(n) = ∑<sub>d ∣ n</sub> f(d) g(n/d) &emsp; L(f ⍟ g, s) = L(f, s) · L(g, s)</b></div>
+
+> **Historical Footnote — Arithmetic Characters Conducting a Logarithmic Rotor Symphony:** In 1837 (*"Beweis des Satzes, dass jede unbegrenzte arithmetische Progression..."*), **Peter Gustav Lejeune Dirichlet** shattered a millennial barrier between algebra and analysis: to prove that every coprime progression a + qk harbors infinitely many primes, he attached periodic group characters χ(n) (such as χ<sub>4</sub>(1) = +1, χ<sub>4</sub>(3) = −1) to Euler's harmonic series. Under Bernhard Riemann's complex variable s = σ + it (1859), every positive integer n ≥ 1 becomes a complex rotor of amplitude |a<sub>n</sub>| n<sup>−σ</sup> spinning at **logarithmic angular velocity −ln n**, while multiplication of L-series mirrors **Dirichlet convolution** f ⍟ g (where **August Ferdinand Möbius's** 1832 parity function satisfies μ ⍟ ζ = 1). Swapping the arithmetic score a<sub>n</sub>—from χ<sub>4</sub>(n) to μ(n), elliptic traces a<sub>p</sub>(E), or Ramanujan's τ(n)—turns one universal Dirichlet engine into the entire cosmos of modern L-functions!
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`chi4-periodic-4`](agda/src/Vol9LanglandsSanctuary.agda), [`chi4-even-zero`](agda/src/Vol9LanglandsSanctuary.agda) & [`dirichlet-chord-normSq`](agda/src/Vol9LanglandsSanctuary.agda)
+  - **Lean 4 (Mathlib)** — [`dirichlet_convolution_comm_assoc`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`dirichlet_moebius_zeta_inversion`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) (`μ * ζ = 1`), [`dirichlet_LSeries_convolution_mul`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`dirichlet_LSeries_term_modulus`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) & [`dirichlet_LSeries_term_log_phase`](lean/MathSpirals/Vol9LanglandsSanctuary.lean)
+
+---
+
+### 39 · The Birch and Swinnerton-Dyer Conjecture — Elliptic Curve L(E, s) at the Eye of the Storm
+**Bryan Birch & Peter Swinnerton-Dyer (1965) & Clay Mathematics Institute (2000)**
+
+<p align="center"><img src="assets/spirals/39-bsd-elliptic-storm-eye.svg" width="840" alt="39 Birch and Swinnerton-Dyer Elliptic Curve L-Function at Storm Eye"/></p>
+
+<div align="center"><b>E : y² = x³ − x &emsp; a<sub>p</sub> = p + 1 − #E(𝔽<sub>p</sub>) &emsp; |a<sub>p</sub>| ≤ 2√p &emsp; L(E, s) = c<sub>r</sub> (s − 1)<sup>r</sup> + ⋯ &ensp; ⟺<sup>BSD</sup> &ensp; r = rank E(ℚ)</b></div>
+
+> **Historical Footnote — Midnight Runs on EDSAC 2 & the Calm Eye at s = 1:** During the early 1960s in Cambridge, **Bryan Birch** and **Peter Swinnerton-Dyer** spent nocturnal hours feeding elliptic curves into the vacuum-tube computer **EDSAC 2**, tabulating products of local finite-field densities #E(𝔽<sub>p</sub>) / p across hundreds of primes (*"Notes on elliptic curves. II"*, *Crelle's Journal*, 1965). Plotting their data revealed an astonishing law bridging local modular arithmetic and global Diophantine geometry: when an elliptic curve E / ℚ possesses infinitely many rational points (Mordell–Weil rank r ≥ 1), its Hasse–Weil spiral L(E, 1 + it) is drawn irresistibly into the **eye of the storm L(E, 1) = 0** with exact Taylor vanishing order r = rank E(ℚ); whereas for rank-0 curves such as the congruent-number curve y² = x³ − x (with verified Frobenius traces a<sub>3</sub> = 0, a<sub>5</sub> = −2, a<sub>7</sub> = 0, a<sub>11</sub> = 0, a<sub>13</sub> = +6, a<sub>17</sub> = +2), the spiral clears the origin at a nonzero central value L(E, 1) ≠ 0 (proved for CM rank-0 curves by **Coates & Wiles 1977** and **Gross–Zagier / Kolyvagin 1986–1988**). Formulated here strictly as a pure `Prop` with zero unproved axioms, **BSD** stands among the seven Clay Millennium Prize Problems.
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`congruentCurve-count-F3`](agda/src/Vol9LanglandsSanctuary.agda), [`congruentCurve-count-F5`](agda/src/Vol9LanglandsSanctuary.agda), [`congruentCurve-count-F7`](agda/src/Vol9LanglandsSanctuary.agda), [`congruentCurve-count-F11`](agda/src/Vol9LanglandsSanctuary.agda), [`congruentCurve-count-F13`](agda/src/Vol9LanglandsSanctuary.agda) & [`BSDRankConjectureSpec`](agda/src/Vol9LanglandsSanctuary.agda) (pure record, zero postulates)
+  - **Lean 4 (Mathlib)** — [`congruentCurve_frobenius_traces_small_primes`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) (`a_3=0, a_5=-2, a_7=0, a_11=0, a_13=6, a_17=2`), [`congruentCurve_hasse_bound_small_primes`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) (`a_p² ≤ 4p`), [`BirchSwinnertonDyerRankProp`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) (pure `Prop`), [`bsd_rank_zero_iff_central_nonvanishing`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) & [`bsd_positive_rank_forces_central_zero`](lean/MathSpirals/Vol9LanglandsSanctuary.lean)
+
+---
+
+### 40 · Langlands L-Functions & Modularity — The Grand Unification Horizon
+**Yutaka Taniyama & Goro Shimura (1955), Robert Langlands (1967 / 1970), Andrew Wiles (1995) & Breuil–Conrad–Diamond–Taylor (2001)**
+
+<p align="center"><img src="assets/spirals/40-langlands-grand-unification.svg" width="840" alt="40 Langlands L-Functions and Modularity Grand Unification"/></p>
+
+<div align="center"><b>L<sub>p</sub>(s) = ((1 − α<sub>p</sub> p<sup>−s</sup>)(1 − β<sub>p</sub> p<sup>−s</sup>))<sup>−1</sup> = (1 − a<sub>p</sub> p<sup>−s</sup> + χ(p) p<sup>k−1−2s</sup>)<sup>−1</sup> &emsp; L(ρ<sub>Galois</sub>, s) = L(π<sub>Automorphic</sub>, s)</b></div>
+
+> **Historical Footnote — A Seventeen-Page Letter & Twin Spirals Locking Phase Across Mathematical Universes:** In January 1967, a 30-year-old **Robert Langlands** handed **André Weil** a handwritten 17-page letter (*"If you are willing to read it as pure speculation, I would appreciate that; if not—I am sure you have a waste basket handy"*) that forever redrew the map of mathematics. Langlands proposed that two seemingly alien worlds—the discrete **Galois universe** of algebraic equations, Frobenius traces a<sub>p</sub>, and arithmetic motives, and the continuous **Automorphic universe** of spectral harmonic analysis, modular cusp forms on ℍ / SL(2, ℤ), and Hecke eigenvalues c<sub>p</sub>—are secretly **phase-locked mirrors** sharing identical Euler products L(ρ, s) = L(π, s)! For 2-dimensional Galois representations attached to elliptic curves over ℚ (conjectured by **Yutaka Taniyama & Goro Shimura** in 1955), **Andrew Wiles** (1995, *Annals of Mathematics*, with **Richard Taylor**, completed in full generality by **Breuil, Conrad, Diamond & Taylor** in 2001) proved this exact reciprocity—vanquishing Fermat's Last Theorem along the way and crowning Klein's 1872 Erlangen vision of symmetry with modern mathematics' deepest Grand Unification.
+
+- **Formal Verification:**
+  - **Agda (`--safe`)** — [`satake-local-euler-factorization`](agda/src/Vol9LanglandsSanctuary.agda) & [`LanglandsReciprocitySpec`](agda/src/Vol9LanglandsSanctuary.agda) (pure record, zero postulates)
+  - **Lean 4 (Mathlib)** — [`localEulerPolyGL2_satake_factorization`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`satake_conjugate_ramanujan_bound`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`localEulerFactorGL2_geometric_series`](lean/MathSpirals/Vol9LanglandsSanctuary.lean), [`LanglandsReciprocityProp`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) & [`EllipticModularityProp`](lean/MathSpirals/Vol9LanglandsSanctuary.lean) (pure `Prop`s), and [`langlands_reciprocity_preserves_vanishing_order`](lean/MathSpirals/Vol9LanglandsSanctuary.lean)
+
+---
+
+## Epilogue · Across Twenty-Three Centuries — From Syracuse's Sand to the Langlands Sanctuary
+
+Standing at **Exhibit #40** and looking back across all nine volumes of *Spirals of Erlangen*, a single unbroken golden thread runs through twenty-three centuries of human thought.
+
+It began around **225 BC** with **Conon of Samos** and **Archimedes** tracing kinematic lines in the dust of Syracuse—asking how uniform motion and uniform rotation weave area and tangency. Seventeen centuries later, **René Descartes**, **Evangelista Torricelli**, and **Jacob Bernoulli** looked into the logarithmic spiral and saw eternity in self-similarity: *"Eadem mutata resurgo"* (*Though changed, I arise the same*). In **1872**, a twenty-three-year-old **Felix Klein** stood at Erlangen and gave that insight its true name: every classical spiral—planar, spherical, toroidal, higher-dimensional, or Hilbertian—is the visible orbit γ(t) = exp(tA)v<sub>0</sub> of an invisible **continuous symmetry group**, while **Emmy Noether** (1918) revealed why nature's helical symmetries guard conserved physical currents from waveguides to DNA.
+
+Yet mathematics refused to stop where smooth group symmetry ended. Following the spiral beyond Erlangen led us through **Henri Poincaré's** limit cycles and **William Thurston's** non-abelian Heisenberg *Nil* staircases; past **Kurt Gödel's** rotating time-machine light cones and **Roy Kerr's** frame-dragging black hole ergospheres; into **Kurt Hensel's**, **Leopold Vietoris's**, and **David van Dantzig's** ultrametric p-adic solenoids where every triangle is isosceles and compact threads wind forever without closing; across **Mikhail Suslin's** 1920 set-theoretic horizon where ZFC itself bifurcates; through **Georg Cantor's**, **Kurt Gödel's**, and **William Lawvere's** self-referential Strange Loop; and finally into **Brook Taylor's**, **Lejeune Dirichlet's**, **Bernhard Riemann's**, **Bryan Birch & Peter Swinnerton-Dyer's**, **Yutaka Taniyama's**, **Goro Shimura's**, **Andrew Wiles's**, and **Robert Langlands's** sanctuary—where arithmetic primes and automorphic waves sing the exact same L-function spiral across the complex plane.
+
+To every mathematician named in these forty plaques—those who worked by oil lamp, on naval charts, during wartime captivity, in hospital wards at twenty-five, on vacuum-tube mainframes at midnight, or in quiet attics for seven solitary years—this formal museum is offered in deep gratitude and reverence. By encoding their theorems simultaneously in **Agda 2.8 (`--safe --without-K`)**, **Arend 1.10 (Homotopy Type Theory)**, and **Lean 4.8 (Mathlib)** with **zero `sorry`, zero `postulate`, and zero shortcuts**, and letting verified code breathe directly into living geometric motion, we affirm that their discoveries are neither dusty relics nor fragile approximations: they are timeless, machine-checkable truths—ever spiraling outward, and ever rising unchanged.
+
+---
+
 ## Repository Layout
 
 ```text
@@ -746,7 +825,7 @@ spirals-of-erlangen/
 │   ├── agda.yml                     # Green-light CI #1: Agda 2.8 (--safe) + dynamic SVG regeneration check
 │   ├── arend.yml                    # Green-light CI #2: Arend 1.10 HoTT, Thurston Nil & p-adic Solenoid build
 │   └── lean.yml                     # Green-light CI #3: Lean 4.8 + Mathlib analysis, GR, GL(2,ℤ) & p-adic build
-├── assets/spirals/                  # Animated museum SVGs emitted directly by Agda (00..36 + Vol. VI V & VI)
+├── assets/spirals/                  # Animated museum SVGs emitted directly by Agda (00..40 + Vol. VI V & VI)
 ├── agda/                            # Agda 2.8 (--safe --without-K, zero postulates)
 │   ├── MathSpirals.agda-lib
 │   ├── emit-svgs.js                 # Thin I/O writer outputting Agda's compiled allSvgFiles strings
@@ -761,6 +840,7 @@ spirals-of-erlangen/
 │       ├── Vol7BeyondErlangen.agda  # Exhibits 25–30: Riemann ζ, Curlicue, Sacks, Limit Cycle, Kerr, Beltrami
 │       ├── Vol8ArithmeticHorizons.agda # Exhibits 31–33: Klein Sails GL(2,ℤ), Lamé Lᵖ & Euclid, p-adic tower
 │       ├── Vol8Metamathematics.agda # Exhibits 34–36: Sierpiński L-system, Suslin ccc, Cantor–Gödel–Lawvere
+│       ├── Vol9LanglandsSanctuary.agda # Exhibits 37–40: Taylor 90° arm, Dirichlet χ₄, #E(𝔽_p), Satake GL₂
 │       └── Render/                  # Pure --safe Agda SVG layout, Euler-η, Poincaré disk, RK4 & animations
 ├── arend/                           # Arend 1.10 (pure HoTT, zero external dependencies)
 │   ├── arend.yaml
@@ -786,7 +866,8 @@ spirals-of-erlangen/
         ├── Vol6Unification.lean     # Theorems I–VI incl. Noether HasDerivAt helical conservation & Nil
         ├── Vol7BeyondErlangen.lean  # Exhibits 25–30: riemannZeta, Curlicue, Sacks, Limit Cycle, Kerr, ABC
         ├── Vol8ArithmeticHorizons.lean # Exhibits 31–33: Klein Sails GL(2,ℤ), Lamé fib bound & Lᵖ, Padic ℚ_p
-        └── Vol8Metamathematics.lean # Exhibits 34–36: Lucas mod 2, Suslin Separable→CCC, Cantor–Gödel–Lawvere
+        ├── Vol8Metamathematics.lean # Exhibits 34–36: Lucas mod 2, Suslin Separable→CCC, Cantor–Gödel–Lawvere
+        └── Vol9LanglandsSanctuary.lean # Exhibits 37–40: Taylor HasSum, LSeries, BSD Prop & Langlands Prop
 ```
 
 ---

@@ -17,8 +17,8 @@ const outDir = path.resolve(__dirname, "..", "assets", "spirals");
 fs.mkdirSync(outDir, { recursive: true });
 
 const files = generator.allSvgFiles;
-if (!Array.isArray(files) || files.length < 39) {
-  throw new Error(`Expected at least 39 SVG exhibits from Agda, got ${files ? files.length : 0}`);
+if (!Array.isArray(files) || files.length < 43) {
+  throw new Error(`Expected at least 43 SVG exhibits from Agda, got ${files ? files.length : 0}`);
 }
 
 for (const pair of files) {
