@@ -1759,17 +1759,17 @@ private
          else 0.0
 
   -- Head-to-tail partial-sum polygon for ∑_{n=1}^N a(n) · n^(-σ) · e^(-i t ln n)
+  -- Uses `with` pattern-matching (lazy branch dispatch in Agda JS) instead of strict `if_then_else_`!
   dirichletPolygon : Nat → Nat → (Nat → Float) → Float → Float → Float → Float → Float → List Pt2
   dirichletPolygon zero    _ _     _  _ _ _  _  = []
-  dirichletPolygon (suc f) n coeff sc σ t ax ay =
-    let a = coeff n in
-    if (a <f 0.05) && (negF 0.05 <f a)
-    then dirichletPolygon f (suc n) coeff sc σ t ax ay
-    else advanceVec
-           (ax +f ((sc *f a /f primFloatPow (primNatToFloat n) σ) *f
-                     primFloatCos (negF (t *f primFloatLog (primNatToFloat n)))))
-           (ay +f ((sc *f a /f primFloatPow (primNatToFloat n) σ) *f
-                     primFloatSin (negF (t *f primFloatLog (primNatToFloat n)))))
+  dirichletPolygon (suc f) n coeff sc σ t ax ay with (coeff n <f 0.05) && (negF 0.05 <f coeff n)
+  ... | true  = dirichletPolygon f (suc n) coeff sc σ t ax ay
+  ... | false =
+    advanceVec
+      (ax +f (((sc *f coeff n) /f primFloatPow (primNatToFloat n) σ) *f
+                primFloatCos (negF (t *f primFloatLog (primNatToFloat n)))))
+      (ay +f (((sc *f coeff n) /f primFloatPow (primNatToFloat n) σ) *f
+                primFloatSin (negF (t *f primFloatLog (primNatToFloat n)))))
     where
       advanceVec : Float → Float → List Pt2
       advanceVec nx ny =
