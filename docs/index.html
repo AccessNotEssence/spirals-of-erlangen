@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spirals of Erlangen — Formal Mathematical &amp; Acoustic Exhibition Hall (#01 – #40)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg-deep: #060913;
+      --bg-card: #0d1424;
+      --bg-elev: #131d33;
+      --border: #1e2d4a;
+      --gold: #f59e0b;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #101935 0%, var(--bg-deep) 55%);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2.8rem 1.5rem 1.8rem;
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fde68a, var(--gold), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero .subtitle {
+      max-width: 900px;
+      margin: 0 auto 1.25rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.6rem;
+    }
+    .pill {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .pill strong { color: var(--gold); }
+    .overview-card {
+      max-width: 1120px;
+      margin: 0 auto 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+    .overview-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(6, 9, 19, 0.88);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+    }
+    .toolbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .filter-btn {
+      background: var(--bg-elev);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.38rem 0.72rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      color: #060913;
+      background: var(--cyan);
+      border-color: var(--cyan);
+      font-weight: 600;
+    }
+    .search-input {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.85rem;
+      min-width: 220px;
+    }
+    .gallery-grid {
+      max-width: 1360px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+      gap: 1.6rem;
+    }
+    @media (max-width: 640px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .exhibit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      scroll-margin-top: 4.8rem;
+    }
+    .wing-card {
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+    }
+    .badge-id { background: rgba(245, 158, 11, 0.16); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.38); }
+    .badge-vol { background: rgba(34, 211, 238, 0.13); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.32); }
+    .badge-mode { background: rgba(52, 211, 153, 0.12); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .badge-wing { background: rgba(167, 139, 250, 0.16); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.4); }
+    .badge-proof { background: var(--bg-elev); color: #cbd5e1; border: 1px solid var(--border); }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      color: #f8fafc;
+    }
+    .discoverers {
+      margin: 0.2rem 0 0;
+      font-size: 0.86rem;
+      color: var(--gold);
+    }
+    .svg-frame {
+      background: #050811;
+      border: 1px solid #18243c;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .svg-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .audio-bar {
+      background: var(--bg-elev);
+      border: 1px solid #243556;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .audio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+    }
+    .audio-label { color: var(--gold); font-weight: 600; }
+    .audio-desc { color: #cbd5e1; }
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    audio.spiral-audio {
+      flex: 1 1 260px;
+      height: 36px;
+      border-radius: 8px;
+    }
+    .live-synth-btn {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .live-synth-btn.is-playing {
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+    }
+    .equation-box {
+      background: #070c18;
+      border: 1px solid #1a2742;
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      overflow-x: auto;
+      font-size: 0.94rem;
+    }
+    .history-note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .epilogue {
+      max-width: 980px;
+      margin: 3rem auto 4rem;
+      padding: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .epilogue h2 {
+      margin-top: 0;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Spirals of Erlangen</h1>
+    <p class="subtitle">
+      A Formal &amp; Acoustic Atlas of 40 Mathematical Spirals across Volumes I – IX:
+      From Classical Geometry &amp; Klein's Erlangen Program to Non-Archimedean Solenoids,
+      Metamathematical Strange Loops &amp; the Langlands Sanctuary
+    </p>
+    <div class="hero-pills">
+      <span class="pill"><strong>Agda 2.8</strong> (--safe --without-K · SVG &amp; AudioSynth)</span>
+      <span class="pill"><strong>Arend 1.10</strong> (HoTT · Nil &amp; Solenoid Topology)</span>
+      <span class="pill"><strong>Lean 4.8 + Mathlib</strong> (Analysis, GR, p-adic &amp; L-Series)</span>
+      <span class="pill"><a href="https://github.com/AccessNotEssence/spirals-of-erlangen" target="_blank" rel="noopener">GitHub Repository ↗</a></span>
+    </div>
+    <div class="overview-card">
+      <img src="assets/00-unification-map.svg" alt="Grand Unification Map of 40 Mathematical Spirals (Vol. I – IX)"/>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="toolbar-inner">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Exhibits (40 + Wings)</button>
+        <button class="filter-btn" data-filter="vol1">Vol. I · Planar</button>
+        <button class="filter-btn" data-filter="vol2">Vol. II · 3D Space</button>
+        <button class="filter-btn" data-filter="vol345">Vol. III–V · ℝ²ᵏ / ℋ / GR</button>
+        <button class="filter-btn" data-filter="vol6">Vol. VI · Theorem Wings</button>
+        <button class="filter-btn" data-filter="vol7">Vol. VII · Beyond Erlangen</button>
+        <button class="filter-btn" data-filter="vol8">Vol. VIII · Arithmetic &amp; Meta</button>
+        <button class="filter-btn" data-filter="vol9">Vol. IX · Langlands Sanctuary</button>
+      </div>
+      <input type="search" id="searchBox" class="search-input" placeholder="Search spiral, mathematician, invariant…"/>
+    </div>
+  </nav>
+
+  <main class="gallery-grid" id="galleryGrid">
+
+      <article class="exhibit-card" id="exhibit-01" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #01</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 polar_sweep</span>
+          </div>
+          <h2>Archimedean Spiral</h2>
+          <p class="discoverers">Conon of Samos &amp; Archimedes of Syracuse (c. 225 BC)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/01-archimedean.svg" alt="Exhibit #01 Archimedean Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Uniform linear radial pitch glide &amp; constant-turn harmonic spacing</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-01.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="01" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$r(\theta) = a + b\theta, \qquad r(\theta + 2\pi) - r(\theta) = 2\pi b, \qquad \frac{dr}{d\theta} = b$$
+        </div>
+        <p class="history-note">Proposed by Conon of Samos and solved rigorously by Archimedes in &#x27;On Spirals&#x27; (c. 225 BC) via exhaustion to square the circle and trisect angles.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-02" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #02</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 polar_sweep</span>
+          </div>
+          <h2>Fermat&#x27;s Parabolic Spiral</h2>
+          <p class="discoverers">Pierre de Fermat (1636)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/02-fermat.svg" alt="Exhibit #02 Fermat&#x27;s Parabolic Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Square-root parabolic pitch expansion with golden-angle stereo phyllotaxis</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-02.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="02" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$r^2 = a^2\theta \iff r_{\pm}(\theta) = \pm a\sqrt{\theta}, \qquad \pi r_{k+1}^2 - \pi r_k^2 = 2\pi^2 a^2$$
+        </div>
+        <p class="history-note">Introduced by Fermat in a 1636 letter to Marin Mersenne as the polar analogue of the parabola; later recognized by H. Vogel (1979) in sunflower phyllotaxis.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-03" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #03</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 polar_sweep</span>
+          </div>
+          <h2>Hyperbolic Spiral</h2>
+          <p class="discoverers">Pierre Varignon &amp; Johann Bernoulli (1704)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/03-hyperbolic.svg" alt="Exhibit #03 Hyperbolic Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Hyperbolic reciprocal pitch descent gliding inward from asymptotic overtones</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-03.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="03" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$r(\theta) = \frac{a}{\theta}, \qquad r(\theta)\cdot \theta = a, \qquad \lim_{\theta \to 0^+} a\frac{\sin\theta}{\theta} = a$$
+        </div>
+        <p class="history-note">Studied by Pierre Varignon in 1704 and Johann Bernoulli (1710–1713) as the circle-inversion dual of Archimedes&#x27; spiral, possessing a finite horizontal asymptote y = a.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-04" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #04</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 polar_sweep</span>
+          </div>
+          <h2>Lituus Spiral</h2>
+          <p class="discoverers">Roger Cotes &amp; Colin Maclaurin (1722)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/04-lituus.svg" alt="Exhibit #04 Lituus Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Constant-sector-area inverse-root pitch taper</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-04.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="04" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$r^2\theta = a^2 \iff r(\theta) = \frac{a}{\sqrt{\theta}}, \qquad A_{\text{sector}}(0,\theta) = \tfrac{1}{2}r^2\theta = \tfrac{1}{2}a^2$$
+        </div>
+        <p class="history-note">Discovered by Roger Cotes in &#x27;Harmonia Mensurarum&#x27; (published posthumously 1722) and named &#x27;Lituus&#x27; by Maclaurin after the curved augural staff of ancient Rome.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-05" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #05</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 log_selfsim</span>
+          </div>
+          <h2>Logarithmic Spiral (Spira Mirabilis)</h2>
+          <p class="discoverers">René Descartes, Evangelista Torricelli &amp; Jacob Bernoulli (1638 / 1692)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/05-logarithmic.svg" alt="Exhibit #05 Logarithmic Spiral (Spira Mirabilis)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Equiangular self-similar geometric overtone cascade (Spira Mirabilis)</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-05.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="05" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$r(\theta) = a e^{b\theta}, \qquad \psi = \arctan\!\left(\frac{1}{b}\right) = \text{const}, \qquad s(\theta) = \frac{\sqrt{1+b^2}}{b}\,r(\theta)$$
+        </div>
+        <p class="history-note">First analyzed by Descartes (1638) as an equiangular trajectory and rectified by Torricelli (1645); Jacob Bernoulli (1692) named it Spira Mirabilis (&#x27;Eadem mutata resurgo&#x27;).</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-06" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #06</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 log_selfsim</span>
+          </div>
+          <h2>Golden &amp; Fibonacci Spiral</h2>
+          <p class="discoverers">Leonardo of Pisa (Fibonacci) &amp; Jacques Binet (1202 / 1843)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/06-golden-fibonacci.svg" alt="Exhibit #06 Golden &amp; Fibonacci Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Golden-ratio φ harmonic intervals in self-similar quarter-turn bloom</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-06.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="06" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\varphi = \frac{1+\sqrt{5}}{2}, \qquad \varphi^2 = \varphi + 1, \qquad r\!\left(\theta + \frac{\pi}{2}\right) = \varphi\,r(\theta)$$
+        </div>
+        <p class="history-note">Bridges Fibonacci&#x27;s 1202 &#x27;Liber Abaci&#x27; recurrence with the self-similar logarithmic spiral expanding by the golden ratio φ = (1+√5)/2 every quarter turn.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-07" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #07</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 fresnel_fm</span>
+          </div>
+          <h2>Euler / Cornu Spiral (Clothoid)</h2>
+          <p class="discoverers">Jacob Bernoulli, Leonhard Euler, A.-J. Fresnel &amp; M. A. Cornu (1744 / 1874)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/07-euler-clothoid.svg" alt="Exhibit #07 Euler / Cornu Spiral (Clothoid)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Quadratic Fresnel phase modulation mirroring linear curvature κ(s) = s</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-07.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="07" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$x(s) = \int_0^s \cos\!\left(\tfrac{1}{2}t^2\right)dt, \quad y(s) = \int_0^s \sin\!\left(\tfrac{1}{2}t^2\right)dt, \quad \kappa(s) = s$$
+        </div>
+        <p class="history-note">Posed via elastic-beam bending by Jacob Bernoulli (1694), solved by Euler (1744), rediscovered in optical diffraction by Fresnel (1818), and plotted by Cornu (1874).</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-08" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #08</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 polar_sweep</span>
+          </div>
+          <h2>Cotes&#x27;s Central-Force Spiral</h2>
+          <p class="discoverers">Isaac Newton &amp; Roger Cotes (1687 / 1722)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/08-cotes.svg" alt="Exhibit #08 Cotes&#x27;s Central-Force Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Inverse-cube central-force cosh / exp orbital harmonic triad</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-08.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="08" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$F(r) = -\frac{\mu}{r^3} \implies \frac{d^2 u}{d\theta^2} + k u = 0 \quad \left(u = \frac{1}{r}\right)$$
+        </div>
+        <p class="history-note">Classified by Roger Cotes (1722) extending Newton&#x27;s &#x27;Principia&#x27; Book I Prop. IX: the complete family of particle orbits under an inverse-cube central force F ∝ -1/r³.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-09" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #09</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 discrete_steps</span>
+          </div>
+          <h2>Spiral of Theodorus</h2>
+          <p class="discoverers">Theodorus of Cyrene &amp; Philip J. Davis (c. 5th c. BC)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/09-theodorus.svg" alt="Exhibit #09 Spiral of Theodorus" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Discrete √n Pythagorean triangle crystalline plucks</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-09.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="09" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$r_n = \sqrt{n}, \qquad r_{n+1}^2 = r_n^2 + 1, \qquad \Delta\theta_n = \arctan\!\left(\frac{1}{\sqrt{n}}\right)$$
+        </div>
+        <p class="history-note">Recorded in Plato&#x27;s &#x27;Theaetetus&#x27;: Theodorus proved the irrationality of √3 through √17 by adjoining unit-leg right triangles into a discrete polygonal spiral.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-10" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #10</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 discrete_steps</span>
+          </div>
+          <h2>Ulam Prime Spiral</h2>
+          <p class="discoverers">Stanisław Ulam (1963)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/10-ulam-prime.svg" alt="Exhibit #10 Ulam Prime Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Prime-diagonal crystalline bell accents along Euler&#x27;s k² + k + 41 polynomial</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-10.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="10" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$f(k) = 4k^2 + bk + c, \qquad E(k) = k^2 + k + 41 \quad (0 \le k \le 39 \text{ prime})$$
+        </div>
+        <p class="history-note">Doodled by Stanisław Ulam during a 1963 scientific talk and computed on MANIAC II, revealing striking diagonal alignments of primes along quadratic polynomials.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-11" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #11</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 damped_mobius</span>
+          </div>
+          <h2>Möbius Loxodromic Spiral &amp; Smith Chart</h2>
+          <p class="discoverers">August Ferdinand Möbius &amp; Phillip H. Smith (1855 / 1939)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/11-mobius-smith.svg" alt="Exhibit #11 Möbius Loxodromic Spiral &amp; Smith Chart" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Exponentially damped loxodromic decay with unit-circle reflection echo</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-11.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="11" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\Gamma(z) = \frac{z - 1}{z + 1}, \qquad |\Gamma| \le 1 \iff \operatorname{Re}(z) \ge 0, \qquad \gamma(t) = e^{(-\alpha + i\omega)t}$$
+        </div>
+        <p class="history-note">Unites Möbius&#x27;s 1855 conformal loxodromic transformations on ℂP¹ with Phillip H. Smith&#x27;s 1939 Bell Labs impedance chart where lossy transmission lines spiral to center.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-12" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #12</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 rotary_3d</span>
+          </div>
+          <h2>Circular Helix</h2>
+          <p class="discoverers">Apollonius of Perga, J. F. Frenet &amp; J. A. Serret (c. 200 BC / 1847)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/12-circular-helix.svg" alt="Exhibit #12 Circular Helix" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">3D constant-slope quadrature rotary Doppler helix</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-12.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="12" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\gamma(t) = (R\cos t,\; R\sin t,\; ht), \qquad \kappa = \frac{R}{R^2+h^2}, \qquad \tau = \frac{h}{R^2+h^2}$$
+        </div>
+        <p class="history-note">Investigated by Apollonius in his lost treatise &#x27;On the Cochlias&#x27; for screw mechanisms, and characterized by Frenet (1847) and Serret (1851) via constant κ and τ.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-13" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #13</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 rotary_3d</span>
+          </div>
+          <h2>Generalized Helix (Lancret Curve)</h2>
+          <p class="discoverers">Michel Ange Lancret &amp; Barré de Saint-Venant (1802 / 1845)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/13-lancret-helix.svg" alt="Exhibit #13 Generalized Helix (Lancret Curve)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Constant κ/τ Lancret slope rotary harmonic orbit</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-13.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="13" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\frac{\tau(s)}{\kappa(s)} = \cot\alpha = \text{const} \iff T(s)\cdot \mathbf{u} = \cos\alpha = \text{const}$$
+        </div>
+        <p class="history-note">Presented by Lancret to the French Institute in 1802 and first proved in full rigor by Saint-Venant (1845): constant tangent inclination iff torsion/curvature is constant.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-14" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #14</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 rotary_3d</span>
+          </div>
+          <h2>Spherical Loxodrome (Rhumb Line)</h2>
+          <p class="discoverers">Pedro Nunes &amp; Gerardus Mercator (1537 / 1569)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/14-spherical-loxodrome.svg" alt="Exhibit #14 Spherical Loxodrome (Rhumb Line)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Mercator–Halley tanh latitude climb spiraling toward polar stereo focus</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-14.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="14" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\mathbf{x}(\lambda) = (\operatorname{sech}(m\lambda)\cos\lambda,\; \operatorname{sech}(m\lambda)\sin\lambda,\; \tanh(m\lambda)), \quad m = \tan\alpha$$
+        </div>
+        <p class="history-note">Pedro Nunes discovered in 1537 that sailing at a constant compass bearing spirals infinitely toward the poles rather than following a great circle, inspiring Mercator&#x27;s 1569 map.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-15" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #15</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 polar_sweep</span>
+          </div>
+          <h2>Conical Spiral</h2>
+          <p class="discoverers">Pappus of Alexandria &amp; Evangelista Torricelli (c. 340 AD / 1644)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/15-conical-spiral.svg" alt="Exhibit #15 Conical Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Conical radial-axial pitch expansion with 3D azimuthal panning</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-15.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="15" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\gamma(t) = \bigl(r(t)\sin\alpha\cos t,\; r(t)\sin\alpha\sin t,\; r(t)\cos\alpha\bigr), \qquad \rho^2 \cot^2\alpha = z^2$$
+        </div>
+        <p class="history-note">Lifts planar Archimedean and logarithmic spirals onto a right circular cone, realized in nature by turritellid gastropod shells and wideband conical spiral antennas.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-16" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #16</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 torus_fm</span>
+          </div>
+          <h2>(p, q)-Toroidal Spiral &amp; Torus Knot</h2>
+          <p class="discoverers">Henri Poincaré, Wilhelm Wirtinger &amp; Max Dehn (1895 / 1910)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/16-toroidal-knot.svg" alt="Exhibit #16 (p, q)-Toroidal Spiral &amp; Torus Knot" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">(3, 5)-toroidal winding ratio frequency modulation on T²</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-16.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="16" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\gamma(t) = \bigl((R + r\cos qt)\cos pt,\; (R + r\cos qt)\sin pt,\; r\sin qt\bigr), \quad [\gamma] = (p,q) \in \pi_1(T^2)$$
+        </div>
+        <p class="history-note">Winds p times toroidally and q times poloidally on T²; closed into a torus knot when p/q ∈ ℚ (classified by Dehn 1910) and dense Kronecker foliation when irrational.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-17" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #17</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 dna_duplex</span>
+          </div>
+          <h2>DNA Antiparallel Double Helix</h2>
+          <p class="discoverers">Rosalind Franklin, James Watson &amp; Francis Crick (1953)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/17-dna-double-helix.svg" alt="Exhibit #17 DNA Antiparallel Double Helix" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Antiparallel twin-strand counterpoint (2.40 rad groove offset + 10.5 bp/turn pulse)</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-17.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="17" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\gamma_1(t) = (R\cos t, R\sin t, ht), \quad \gamma_2(t) = (R\cos(t+\Delta\varphi), R\sin(t+\Delta\varphi), ht), \quad \|\gamma_1 - \gamma_2\| = 2R\sin\tfrac{\Delta\varphi}{2}$$
+        </div>
+        <p class="history-note">Decoded in 1953 from Franklin and Gosling&#x27;s X-ray Photo 51: its hallmark helical cross and missing 4th layer line revealed two coaxial strands offset asymmetrically into major/minor grooves.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-18" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #18</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 torus_fm</span>
+          </div>
+          <h2>Superhelix (Coiled Coil)</h2>
+          <p class="discoverers">Francis Crick &amp; Linus Pauling (1953)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/18-superhelix.svg" alt="Exhibit #18 Superhelix (Coiled Coil)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Coiled-coil Crick superhelical heptad FM modulation</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-18.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="18" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\mathbf{r}(t) = \mathbf{C}(t) + r_1\bigl(\cos(\omega t)\,\mathbf{N}(t) + \sin(\omega t)\,\mathbf{B}(t)\bigr)$$
+        </div>
+        <p class="history-note">Independently formulated in 1953 by Francis Crick and Linus Pauling to explain α-keratin diffraction: a secondary helix wound along the Frenet normal-binormal frame of a primary helix.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-19" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #19</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 quasi_chord</span>
+          </div>
+          <h2>Multi-Frequency Lie Orbit Spiral in ℝ²ᵏ</h2>
+          <p class="discoverers">Sophus Lie &amp; Camille Jordan (1870s)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/19-lie-multifrequency.svg" alt="Exhibit #19 Multi-Frequency Lie Orbit Spiral in ℝ²ᵏ" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Incommensurable multi-frequency ℝ²ᵏ Lie torus chord (1 : √2 : φ : √3)</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-19.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="19" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\gamma(t) = \exp(tA)v_0 = \bigoplus_{j=1}^k r_j\bigl(\cos(\omega_j t), \sin(\omega_j t)\bigr) \in \mathbb{R}^{2k}$$
+        </div>
+        <p class="history-note">By Jordan-Chevalley decomposition of Lie algebra generators A ∈ 𝔰𝔬(2k) ⊕ ℝI, generic 1-parameter orbits in 2k dimensions rotate simultaneously in k orthogonal 2-planes.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-20" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #20</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 rotary_3d</span>
+          </div>
+          <h2>Hopf Fibration Spiral on S³ ⊂ ℂ²</h2>
+          <p class="discoverers">Heinz Hopf (1931)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/20-hopf-fibration.svg" alt="Exhibit #20 Hopf Fibration Spiral on S³ ⊂ ℂ²" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">S³ → S² Hopf fiber linked circle quadrature harmonics</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-20.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="20" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\eta(z_1, z_2) = \bigl(2\operatorname{Re}(z_1\bar{z}_2),\; 2\operatorname{Im}(z_1\bar{z}_2),\; |z_1|^2 - |z_2|^2\bigr) \in S^2, \quad \|\eta\|^2 = (|z_1|^2+|z_2|^2)^2$$
+        </div>
+        <p class="history-note">Heinz Hopf stunned topology in 1931 by discovering a non-nullhomotopic map S³ → S² whose fibers are linked great circles; stereographic projection to ℝ³ reveals nested Villarceau-torus spirals.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-21" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #21</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 quasi_chord</span>
+          </div>
+          <h2>Hilbert Space Screw Line (von Neumann–Schoenberg Helix)</h2>
+          <p class="discoverers">Andrey Kolmogorov, John von Neumann &amp; I. J. Schoenberg (1940 / 1941)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/21-hilbert-schoenberg.svg" alt="Exhibit #21 Hilbert Space Screw Line (von Neumann–Schoenberg Helix)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Stationary-increment Hilbert-space screw-line spectral chord</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-21.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="21" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\|x(t) - x(s)\|_{\mathcal{H}} = \psi(|t - s|), \qquad \|x(t)-x(s)\|^2 = \int_{\mathbb{R}} \frac{\sin^2(\omega(t-s)/2)}{\omega^2}\,d\mu(\omega)$$
+        </div>
+        <p class="history-note">In 1940–1941 Kolmogorov, von Neumann, and Schoenberg classified all isometric helices in infinite-dimensional Hilbert space via spectral Bochner measures.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-22" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #22</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 fresnel_fm</span>
+          </div>
+          <h2>Wiener &amp; Fractional Brownian Helix in L²(Ω)</h2>
+          <p class="discoverers">Norbert Wiener, Andrey Kolmogorov &amp; Benoit Mandelbrot (1923 / 1940 / 1968)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/22-brownian-helix.svg" alt="Exhibit #22 Wiener &amp; Fractional Brownian Helix in L²(Ω)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Hurst H = 1/2 fractional Brownian rough harmonic shimmer</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-22.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="22" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\|B_H(t) - B_H(s)\|_{L^2(\Omega)} = |t - s|^H, \qquad \langle W_t - W_s,\; W_v - W_u\rangle_{L^2} = 0 \quad (s \le t \le u \le v)$$
+        </div>
+        <p class="history-note">Kolmogorov realized in 1940 that stochastic Brownian motion is a deterministic geometrical helix in L²(Ω) turning at 90° everywhere; Mandelbrot &amp; Van Ness (1968) generalized it to H ∈ (0,1).</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-23" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #23</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 quasi_chord</span>
+          </div>
+          <h2>Quantum Unitary Evolution Spiral</h2>
+          <p class="discoverers">Erwin Schrödinger &amp; Marshall H. Stone (1926 / 1932)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/23-quantum-unitary.svg" alt="Exhibit #23 Quantum Unitary Evolution Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Norm-preserving unitary Schrödinger eigenmode evolution in ℓ²(ℂ)</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-23.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="23" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\psi(t) = e^{-iHt}\psi_0 = \sum_{n=0}^{\infty} c_n e^{-iE_n t} e_n \in \ell^2(\mathbb{C}), \qquad \|\psi(t)\|_{\ell^2}^2 = \sum_{n=0}^{\infty} |c_n|^2 = 1$$
+        </div>
+        <p class="history-note">By Stone&#x27;s 1932 theorem on 1-parameter unitary groups, Schrödinger&#x27;s time evolution traces an infinite-dimensional quasi-periodic isometric helix on the Hilbert sphere in ℓ².</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-24" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #24</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 ctc_inversion</span>
+          </div>
+          <h2>Gödel Rotating Universe &amp; Closed Timelike Curve (CTC)</h2>
+          <p class="discoverers">Kurt Gödel (1949)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/24-godel-ctc.svg" alt="Exhibit #24 Gödel Rotating Universe &amp; Closed Timelike Curve (CTC)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Gödel light-cone tipping &amp; symmetric closed-timelike-curve time-fold</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-24.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="24" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$ds^2 = -dt^2 + dr^2 + dz^2 + \sinh^2\!\left(\tfrac{\omega r}{2}\right)\!\left(1 - \sinh^2\!\tfrac{\omega r}{2}\right)d\varphi^2 + 2\sqrt{2}\sinh^2\!\left(\tfrac{\omega r}{2}\right)dt\,d\varphi$$
+        </div>
+        <p class="history-note">Presented by Kurt Gödel in 1949 for Albert Einstein&#x27;s 70th-birthday Festschrift: cosmic rotation tilts future light cones outward until, past r_c = (2/ω)ln(1+√2), azimuthal circles become time machines (CTCs).</p>
+      </article>
+
+      <article class="exhibit-card wing-card" id="vol6-noether" data-vol="vol6">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-wing">VOL. VI · THEOREM SET V</span>
+            <span class="badge badge-proof">Lean 4 HasDerivAt · Agda --safe</span>
+          </div>
+          <h2>Emmy Noether's Helical Symmetry–Conservation Theorem</h2>
+          <p class="discoverers">Emmy Noether (1918, Göttinger Nachrichten)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/vol6-thm5-noether-helical.svg" alt="Vol. VI Theorem Set V Emmy Noether Helical Conservation" loading="lazy"/>
+        </div>
+        <div class="equation-box">
+          $$\delta_{\epsilon}(x, y, z) = (-\epsilon y,\; \epsilon x,\; h\epsilon) \implies \frac{d}{dt}\bigl(J_z + h P_z\bigr) = \frac{d}{dt}\bigl((xp_y - yp_x) + h p_z\bigr) = 0$$
+        </div>
+        <p class="history-note">Invariance under a continuous 1-parameter screw-rotation subgroup locks angular momentum and linear momentum into the conserved helical invariant $J_z + h P_z$.</p>
+      </article>
+
+      <article class="exhibit-card wing-card" id="vol6-thurston" data-vol="vol6">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-wing">VOL. VI · THEOREM SET VI</span>
+            <span class="badge badge-proof">Arend 1.10 HoTT · Agda --safe</span>
+          </div>
+          <h2>Poincaré–Thurston Topological Boundary &amp; Heisenberg Nil Helices</h2>
+          <p class="discoverers">Henri Poincaré (1895 / 1904) &amp; William P. Thurston (1982)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/vol6-thm6-thurston-nil.svg" alt="Vol. VI Theorem Set VI Heisenberg Nil Staircase" loading="lazy"/>
+        </div>
+        <div class="equation-box">
+          $$(x_1,y_1,z_1)\star_{\mathrm{Nil}}(x_2,y_2,z_2) = (x_1+x_2,\; y_1+y_2,\; z_1+z_2+x_1 y_2), \qquad [X(u), Y(v)]_{\mathrm{Nil}} = Z(u\cdot v)$$
+        </div>
+        <p class="history-note">Walking a closed horizontal rectangle in Thurston's nilpotent geometry $\mathrm{Nil}$ climbs a vertical commutator staircase $Z(u\cdot v)$, contrasting abelian $T^2$ and simply connected $S^3$.</p>
+      </article>
+
+
+      <article class="exhibit-card" id="exhibit-25" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #25</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 zeta_zeros</span>
+          </div>
+          <h2>Riemann ζ Critical-Line Spiral &amp; Dirichlet Sums</h2>
+          <p class="discoverers">Bernhard Riemann, P. G. L. Dirichlet &amp; C. L. Siegel (1859 / 1932)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/25-riemann-zeta.svg" alt="Exhibit #25 Riemann ζ Critical-Line Spiral &amp; Dirichlet Sums" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">First four Riemann ζ critical-line zeros (γ₁..γ₄) pulsing at zero crossings</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-25.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="25" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\zeta\!\left(\tfrac{1}{2} + it\right) = \frac{1}{1 - 2^{1/2 - it}}\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^{1/2 + it}}, \qquad \gamma_{1..4} \approx 14.135,\; 21.022,\; 25.011,\; 30.425$$
+        </div>
+        <p class="history-note">Riemann&#x27;s 1859 memoir continued ∑ n^(-s) across ℂ; along s = 1/2 + it, Euler-accelerated η(s) spirals pass repeatedly through 0 ∈ ℂ at the non-trivial zeros γ₁ ≈ 14.13, γ₂ ≈ 21.02, γ₃ ≈ 25.01, γ₄ ≈ 30.42.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-26" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #26</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 fresnel_fm</span>
+          </div>
+          <h2>Curlicue Fractal (Incomplete Gauss-Sum Spiral)</h2>
+          <p class="discoverers">G. H. Hardy, J. E. Littlewood, M. V. Berry &amp; J. Goldberg (1914 / 1988)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/26-curlicue-gauss.svg" alt="Exhibit #26 Curlicue Fractal (Incomplete Gauss-Sum Spiral)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Berry–Goldberg golden Gauss-sum quadratic phase renorm FM</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-26.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="26" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$S_N(\tau) = \sum_{n=0}^{N-1} \exp\!\left(i\pi\tau n^2\right), \qquad \Delta\theta_n = 2\pi\tau n + \pi\tau, \qquad \tau = \varphi = \frac{1+\sqrt{5}}{2}$$
+        </div>
+        <p class="history-note">Analyzed by Hardy &amp; Littlewood (1914) for Diophantine Weyl sums and christened the &#x27;Curlicue Fractal&#x27; by Berry &amp; Goldberg (1988): unit steps with linearly growing turn angle self-renormalize under SL(2, ℤ).</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-27" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #27</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 discrete_steps</span>
+          </div>
+          <h2>Sacks Prime Spiral</h2>
+          <p class="discoverers">Robert Sacks &amp; Leonhard Euler (1772 / 2003)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/27-sacks-prime.svg" alt="Exhibit #27 Sacks Prime Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Archimedean √n prime-arc crystalline plucks aligned on square-number rays</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-27.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="27" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$z(n) = \sqrt{n}\,\exp\!\left(2\pi i\sqrt{n}\right), \qquad z(k^2) = (k,\,0) \in \mathbb{R}_{>0}$$
+        </div>
+        <p class="history-note">Devised by software engineer Robert Sacks in 2003: mapping n to polar coordinates (√n, 2π√n) aligns all perfect squares k² on the positive real axis and bends Ulam&#x27;s jagged prime diagonals into smooth quadratic arcs.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-28" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #28</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 limit_cycle</span>
+          </div>
+          <h2>Poincaré–Bendixson Limit-Cycle Spiral</h2>
+          <p class="discoverers">Henri Poincaré, Ivar Bendixson, Lev Landau &amp; J. T. Stuart (1881 / 1901 / 1958)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/28-poincare-limit-cycle.svg" alt="Exhibit #28 Poincaré–Bendixson Limit-Cycle Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Stuart–Landau inner &amp; outer trajectories converging onto stable limit-cycle chord</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-28.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="28" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\frac{dz}{dt} = (\mu + i\omega)z - |z|^2 z \implies \frac{dr}{dt} = r(\mu - r^2), \qquad r(t) \to \sqrt{\mu}$$
+        </div>
+        <p class="history-note">Poincaré (1881) and Bendixson (1901) proved that bounded planar flows free of equilibria must spiral onto closed periodic orbits; the Stuart-Landau equation is the universal normal form of Hopf self-oscillation.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-29" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #29</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 polar_sweep</span>
+          </div>
+          <h2>Kerr Black Hole Ergosphere &amp; Frame-Dragging</h2>
+          <p class="discoverers">Roy P. Kerr, Josef Lense, Hans Thirring &amp; Roger Penrose (1918 / 1963 / 1969)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/29-kerr-ergosphere.svg" alt="Exhibit #29 Kerr Black Hole Ergosphere &amp; Frame-Dragging" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Kerr frame-dragging azimuthal chirp across the ergosphere boundary</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-29.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="29" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$g_{tt}(r,\theta) = -\left(1 - \frac{2Mr}{r^2 + a^2\cos^2\theta}\right) > 0 \quad \text{for } r_+ < r < r_E(\theta) = M + \sqrt{M^2 - a^2\cos^2\theta}$$
+        </div>
+        <p class="history-note">Roy Kerr&#x27;s 1963 exact rotating black hole solution separates the event horizon r_+ from the oblate static limit r_E(θ); inside the ergosphere g_tt &gt; 0 forces every observer to co-rotate and powers Penrose energy extraction.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-30" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #30</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 rotary_3d</span>
+          </div>
+          <h2>Beltrami Helical Flow (ABC Chaotic Streamlines)</h2>
+          <p class="discoverers">Eugenio Beltrami, Vladimir Arnold &amp; Stephen Childress (1889 / 1965 / 1970)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/30-beltrami-abc-flow.svg" alt="Exhibit #30 Beltrami Helical Flow (ABC Chaotic Streamlines)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Beltrami ABC divergence-free three-phase rotary triad</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-30.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="30" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\mathbf{u}(x,y,z) = (A\sin z + C\cos y,\; B\sin x + A\cos z,\; C\sin y + B\cos x), \quad \nabla\cdot\mathbf{u}=0,\quad \nabla\times\mathbf{u}=\mathbf{u}$$
+        </div>
+        <p class="history-note">Beltrami (1889) constructed screw flows whose vorticity parallels velocity everywhere; Arnold (1965) and Childress (1970) showed the 3D ABC eigenfield solves steady Euler dynamics yet exhibits chaotic helical streamlines.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-31" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #31</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 cf_alternating</span>
+          </div>
+          <h2>Klein Sails &amp; Hyperbolic Continued-Fraction Spiral</h2>
+          <p class="discoverers">Felix Klein &amp; Caroline Series (1895 / 1985)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/31-klein-sails-hyperbolic.svg" alt="Exhibit #31 Klein Sails &amp; Hyperbolic Continued-Fraction Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Klein Sails alternating Left/Right Fibonacci convergent dyads locking onto φ</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-31.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="31" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\det\begin{pmatrix} p_n & p_{n-1} \\ q_n & q_{n-1} \end{pmatrix} = (-1)^{n-1}, \qquad \frac{p_{2k}}{q_{2k}} < \varphi < \frac{p_{2k+1}}{q_{2k+1}}$$
+        </div>
+        <p class="history-note">Felix Klein (1895) interpreted continued-fraction convergents as upper and lower convex &#x27;sails&#x27; on ℤ² straddling y = αx; Caroline Series (1985) dualized them into hyperbolic Farey cutting geodesics on ℍ².</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-32" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #32</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 fibonacci_pulse</span>
+          </div>
+          <h2>Lamé&#x27;s Theorem &amp; the Lᵖ Superellipse Spiral</h2>
+          <p class="discoverers">Gabriel Lamé (1818 / 1844)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/32-lame-superellipse-spiral.svg" alt="Exhibit #32 Lamé&#x27;s Theorem &amp; the Lᵖ Superellipse Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Lamé Fibonacci Euclidean division rhythmic pulses + continuous Lᵖ waveshaping morph</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-32.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="32" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\operatorname{steps}_{\gcd}(a,b) = n \implies a \ge F_{n+2} \;\land\; b \ge F_{n+1}, \qquad \left|\frac{x}{a}\right|^p + \left|\frac{y}{b}\right|^p = 1$$
+        </div>
+        <p class="history-note">Unites Gabriel Lamé&#x27;s two immortal gems: his 1818 family of Lᵖ superellipses interpolating astroids, diamonds, ellipses, and squircles, and his 1844 complexity theorem proving Fibonacci pairs maximize Euclidean divisions.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-33" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #33</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 padic_octaves</span>
+          </div>
+          <h2>The p-adic Solenoid &amp; Ultrametric Spiral</h2>
+          <p class="discoverers">Kurt Hensel, Leopold Vietoris &amp; David van Dantzig (1897 / 1927 / 1930)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/33-padic-solenoid.svg" alt="Exhibit #33 The p-adic Solenoid &amp; Ultrametric Spiral" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">p-adic (p = 2) nested octave &amp; sub-octave Cantor-modulated ghost partials</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-33.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="33" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\Sigma_p = \varprojlim_{n} \left(\mathbb{R}/p^n\mathbb{Z},\; \times p\right), \qquad |x + y|_p \le \max(|x|_p, |y|_p), \qquad |x|_p \ne |y|_p \implies |x+y|_p = \max(|x|_p, |y|_p)$$
+        </div>
+        <p class="history-note">Hensel (1897) invented p-adic numbers where every triangle is isosceles; Vietoris (1927) and van Dantzig (1930) built the p-adic solenoid Σ_p—a compact connected space of unclosed nested torus threads without path-connectivity.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-34" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #34</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 mod2_arpeggio</span>
+          </div>
+          <h2>Sierpiński Arrowhead Curve &amp; Pascal&#x27;s Triangle mod 2</h2>
+          <p class="discoverers">Édouard Lucas &amp; Wacław Sierpiński (1878 / 1915)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/34-sierpinski-arrowhead.svg" alt="Exhibit #34 Sierpiński Arrowhead Curve &amp; Pascal&#x27;s Triangle mod 2" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Pascal&#x27;s Triangle mod 2 carry-free 16-step fractal arpeggio (d_H = log₂ 3)</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-34.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="34" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\binom{n}{k} \equiv \prod_{i \ge 0}\binom{n_i}{k_i} \pmod{2}, \qquad d_H = \frac{\ln 3}{\ln 2} = \log_2 3 \approx 1.58496, \qquad 2^{\log_2 3} = 3$$
+        </div>
+        <p class="history-note">By Lucas&#x27;s 1878 theorem, odd entries of Pascal&#x27;s triangle correspond to carry-free binary sums and carve Sierpiński&#x27;s 1915 branching gasket, traced continuously by a single-stroke ±60° arrowhead spiral of dimension log₂ 3.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-35" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #35</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 suslin_aperiodic</span>
+          </div>
+          <h2>Suslin Tree &amp; the Countable Chain Condition (ccc)</h2>
+          <p class="discoverers">Mikhail Suslin, Ronald Jensen, R. Solovay &amp; S. Tennenbaum (1920 / 1968 / 1971)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/35-suslin-tree-ccc.svg" alt="Exhibit #35 Suslin Tree &amp; the Countable Chain Condition (ccc)" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Suslin ω₁ suspended non-periodic overtone cluster + countable antichain chimes</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-35.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="35" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\operatorname{Separable}(L) \implies \operatorname{CCC}(L), \qquad \operatorname{SH} :\iff \forall L,\; (\operatorname{DenseNoEnd}\,\land\,\operatorname{Complete}\,\land\,\operatorname{CCC}) \implies \operatorname{Separable}(L)$$
+        </div>
+        <p class="history-note">Suslin&#x27;s posthumous 1920 Problem 3 asked whether replacing Cantor&#x27;s countable dense set by countable cellularity (ccc) still characterizes ℝ; Jensen (1968, ♢ in L) built Suslin trees while Solovay &amp; Tennenbaum (1971) forced SH.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-36" data-vol="vol345">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #36</span>
+            <span class="badge badge-vol">Vol. V · Gödel GR</span>
+            <span class="badge badge-mode">🎵 shepard_loop</span>
+          </div>
+          <h2>Gödel Numbering, Cantor Pairing &amp; Lawvere Strange Loop</h2>
+          <p class="discoverers">Georg Cantor, Kurt Gödel, F. W. Lawvere &amp; D. Hofstadter (1878 / 1931 / 1969)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/36-godel-cantor-strange-loop.svg" alt="Exhibit #36 Gödel Numbering, Cantor Pairing &amp; Lawvere Strange Loop" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Shepard–Risset 6-octave endless self-referential Strange Loop (t = 6s ≡ t = 0s)</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-36.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="36" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$\pi(x,y) = \frac{(x+y)(x+y+1)}{2} + y : \mathbb{N}\times\mathbb{N} \xrightarrow{\sim} \mathbb{N}, \qquad (\exists g : A \twoheadrightarrow B^A) \implies \forall f : B \to B,\; \exists b,\; f(b) = b$$
+        </div>
+        <p class="history-note">Cantor&#x27;s 1878 diagonal spiral folds ℕ×ℕ into ℕ so Gödel (1931) could arithmetize syntax into numbers; Lawvere (1969) distilled self-reference into one universal fixed-point loop diag(a) = f(g(a)(a)), Hofstadter&#x27;s Strange Loop.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-37" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #37</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 taylor_orthogonal</span>
+          </div>
+          <h2>Taylor Expansion — The Microscopic Spiral Generator</h2>
+          <p class="discoverers">Brook Taylor &amp; Leonhard Euler (1715 / 1748)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/37-taylor-microscopic-spiral.svg" alt="Exhibit #37 Taylor Expansion — The Microscopic Spiral Generator" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">90° (+π/2) orthogonal factorial harmonic convergence chord</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-37.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="37" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$e^{i\theta} = \sum_{n=0}^{\infty}\frac{(i\theta)^n}{n!} = \cos\theta + i\sin\theta, \qquad \left\langle \operatorname{Re}\frac{(i\theta)^n}{n!},\; \operatorname{Im}\frac{(i\theta)^{n+1}}{(n+1)!}\right\rangle = 0$$
+        </div>
+        <p class="history-note">Brook Taylor&#x27;s 1715 finite-difference expansion and Euler&#x27;s 1748 formula reveal e^(iθ) as an infinite 90° orthogonal robotic arm curling straight tangents into circles, while local vanishing order r at s₀ anchors BSD.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-38" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #38</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 dirichlet_log_chord</span>
+          </div>
+          <h2>Dirichlet Series — The Universal L-Function Engine</h2>
+          <p class="discoverers">Peter Gustav Lejeune Dirichlet &amp; Bernhard Riemann (1837 / 1859)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/38-dirichlet-lseries-engine.svg" alt="Exhibit #38 Dirichlet Series — The Universal L-Function Engine" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Logarithmic ln n complex polyphony weaving χ₄(n) Left &amp; Möbius μ(n) Right</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-38.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="38" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$L(\sigma + it, a) = \sum_{n=1}^{\infty} a_n\, n^{-\sigma} e^{-it\ln n}, \qquad L(f * g, s) = L(f, s)\cdot L(g, s), \qquad \mu * \zeta = \delta_1$$
+        </div>
+        <p class="history-note">To prove infinitely many primes populate arithmetic progressions in 1837, Dirichlet twisted Euler&#x27;s harmonic series by group characters χ(n), launching a complex vector engine where every integer rotates at frequency ln n.</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-39" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #39</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 bsd_storm_eye</span>
+          </div>
+          <h2>Birch &amp; Swinnerton-Dyer — L(E, s) at Storm&#x27;s Eye</h2>
+          <p class="discoverers">Bryan Birch &amp; Peter Swinnerton-Dyer (1965 / 2000)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/39-bsd-elliptic-storm-eye.svg" alt="Exhibit #39 Birch &amp; Swinnerton-Dyer — L(E, s) at Storm&#x27;s Eye" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">s = 1 Storm-Eye 55/110 Hz sub-bass resonance + congruent curve y² = x³ − x traces a_p</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-39.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="39" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$E : y^2 = x^3 - x, \quad a_p = p + 1 - \#E(\mathbb{F}_p), \quad L(E, s) = c_r(s-1)^r + O\bigl((s-1)^{r+1}\bigr) \;\stackrel{\text{BSD}}{\Longleftrightarrow}\; r = \operatorname{rank} E(\mathbb{Q})$$
+        </div>
+        <p class="history-note">Computing ∏ (#E(𝔽_p)/p) at night on Cambridge&#x27;s vacuum-tube EDSAC 2 (1960–1965), Birch and Swinnerton-Dyer conjectured that the analytic Taylor vanishing order of L(E, s) at s = 1 equals the rank of rational points E(ℚ).</p>
+      </article>
+
+      <article class="exhibit-card" id="exhibit-40" data-vol="vol1">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">EXHIBIT #40</span>
+            <span class="badge badge-vol">Vol. I · Planar</span>
+            <span class="badge badge-mode">🎵 langlands_phaselock</span>
+          </div>
+          <h2>Langlands L-Functions &amp; Modularity Horizon</h2>
+          <p class="discoverers">R. Langlands, Y. Taniyama, G. Shimura &amp; A. Wiles (1955 / 1967 / 1995)</p>
+        </div>
+        <div class="svg-frame">
+          <img src="assets/40-langlands-grand-unification.svg" alt="Exhibit #40 Langlands L-Functions &amp; Modularity Horizon" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">Stereo Galois Gold (Left) &amp; Automorphic Cyan (Right) beat-locking 4:5:6:8 Just Major Triad</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-40.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="40" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$L_p(s) = \bigl((1-\alpha_p p^{-s})(1-\beta_p p^{-s})\bigr)^{-1}, \qquad L(\rho_{\text{Galois}},\, s) = L(\pi_{\text{Automorphic}},\, s)$$
+        </div>
+        <p class="history-note">Robert Langlands&#x27;s 17-page 1967 letter to André Weil envisioned a grand dictionary uniting number theory and harmonic analysis: Galois Frobenius traces a_p phase-lock with automorphic Hecke eigenvalues, as Wiles proved for E/ℚ in 1995.</p>
+      </article>
+  </main>
+
+  <section class="epilogue">
+    <h2>Epilogue · Across Twenty-Three Centuries — From Syracuse's Sand to the Langlands Sanctuary</h2>
+    <p>
+      From Conon and Archimedes tracing kinematic lines in Syracuse (c. 225 BC) and Felix Klein's 1872 Erlangen symmetry orbits
+      $\gamma(t) = \exp(tA)v_0$ to p-adic solenoids, Suslin's set-theoretic horizon, Lawvere's self-referential Strange Loop,
+      and Robert Langlands's phase-locked Galois &amp; Automorphic L-functions $L(\rho, s) = L(\pi, s)$, every exhibit in this sanctuary
+      unites formal proof, dynamic SVG geometry, and mathematical sound.
+    </p>
+  </section>
+
+  <script src="audio-engine.js"></script>
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll(".filter-btn");
+      const searchBox = document.getElementById("searchBox");
+      const cards = document.querySelectorAll(".exhibit-card");
+      let activeVol = "all";
+
+      function applyFilters() {
+        const q = (searchBox.value || "").trim().toLowerCase();
+        cards.forEach((card) => {
+          const matchVol = activeVol === "all" || card.getAttribute("data-vol") === activeVol;
+          const matchText = !q || card.textContent.toLowerCase().includes(q);
+          card.style.display = matchVol && matchText ? "" : "none";
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeVol = btn.getAttribute("data-filter");
+          applyFilters();
+        });
+      });
+      searchBox.addEventListener("input", applyFilters);
+    })();
+  </script>
+</body>
+</html>

@@ -33,7 +33,8 @@ jobs:
           agda --version
           agda --js --js-cjs --compile-dir=_build src/MathSpirals.agda
 
-      - name: Execute Agda-compiled SVG engine & validate animated SVGs
+      - name: Execute Agda-compiled SVG & AudioSynth engines
         run: |
           node agda/emit-svgs.js
+          node agda/emit-audio-json.js
           test "$(ls -1 assets/spirals/*.svg | wc -l)" -ge 43

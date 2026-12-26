@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 504" width="880" height="504">
+<defs>
+  <radialGradient id="bg-38" cx="32%" cy="50%" r="65%">
+    <stop offset="0%" stop-color="#0f172a"/>
+    <stop offset="100%" stop-color="#050811"/>
+  </radialGradient>
+  <filter id="glow-38" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="2.6" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="stage-clip-38"><rect x="22" y="22" width="488" height="460" rx="14"/></clipPath>
+  <clipPath id="eq-clip-38"><rect x="545" y="216.0" width="294" height="58.0" rx="8"/></clipPath>
+  <style>
+    .spiral-draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw-38 7s ease-in-out infinite; }
+    .pulse-node { animation: pulse-38 2.8s ease-in-out infinite; }
+    @keyframes draw-38 { 0% { stroke-dashoffset: 1000; opacity: 0.35; } 62% { stroke-dashoffset: 0; opacity: 1; } 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.45; } }
+    @keyframes pulse-38 { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  </style>
+</defs>
+<rect width="880" height="504" rx="18" fill="url(#bg-38)" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="22" y="22" width="488" height="460" rx="14" fill="#070b15" stroke="#172033" stroke-width="1"/>
+<g clip-path="url(#stage-clip-38)">
+<circle cx="266.0" cy="242.0" r="45.0" stroke="#1e293b" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="266.0" cy="242.0" r="90.0" stroke="#1e293b" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="266.0" cy="242.0" r="135.0" stroke="#1e293b" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="266.0" cy="242.0" r="180.0" stroke="#1e293b" fill="none" stroke-width="1"/>
+<line x1="66.0" y1="242.0" x2="466.0" y2="242.0" stroke="#1e293b" stroke-width="1"/>
+<line x1="266.0" y1="42.0" x2="266.0" y2="442.0" stroke="#1e293b" stroke-width="1"/>
+<line x1="125.0" y1="101.0" x2="407.0" y2="383.0" stroke="#152033" stroke-width="1"/>
+<line x1="125.0" y1="383.0" x2="407.0" y2="101.0" stroke="#152033" stroke-width="1"/>
+<path d="M 242.62 239.01 L 245.6 236.89 L 248.61 235.37 L 251.53 234.42 L 254.22 233.98 L 256.57 233.94 L 258.51 234.2 L 259.99 234.6 L 261.01 235.02 L 261.59 235.31 L 261.81 235.34 L 261.75 235.01 L 261.55 234.24 L 261.34 233.0 L 261.27 231.27 L 261.49 229.09 L 262.11 226.54 L 263.27 223.71 L 265.04 220.74 L 267.47 217.76 L 270.57 214.95 L 274.33 212.45 L 278.67 210.42 L 283.49 208.99 L 288.68 208.25 L 294.08 208.28 L 299.54 209.12 L 304.88 210.75 L 309.97 213.14 L 314.65 216.21 L 318.81 219.85 L 322.37 223.93 L 325.28 228.32 L 327.53 232.86 L 329.13 237.41 L 330.15 241.86 L 330.67 246.09 L 330.79 250.02 L 330.64 253.62 L 330.34 256.88 L 330.01 259.82 L 329.75 262.51 L 329.65 265.04 L 329.75 267.5 L 330.07 270.03 L 330.61 272.75 L 331.29 275.77 L 332.04 279.2 L 332.73 283.11 L 333.23 287.55 L 333.38 292.53 L 333.03 298.01 L 332.02 303.93 L 330.21 310.18 L 327.5 316.62 L 323.81 323.06 L 319.09 329.34 L 313.36 335.25 L 306.64 340.59 L 299.03 345.18 L 290.65 348.86 L 281.66 351.5 L 272.25 352.99 L 262.59 353.27 L 252.91 352.32 L 243.38 350.18 L 234.21 346.9 L 225.55 342.58 L 217.53 337.34 L 210.25 331.32 L 203.78 324.67 L 198.15 317.54 L 193.35 310.07 L 189.34 302.39 L 186.07 294.59 L 183.47 286.76 L 181.47 278.93 L 179.98 271.12 L 178.94 263.32 L 178.32 255.5 L 178.08 247.61 L 178.23 239.59 L 178.81 231.39 L 179.89 222.96 L 181.54 214.29 L 183.89 205.36 L 187.05 196.23 L 191.15 186.95 L 196.3 177.64 L 202.61 168.43 L 210.16 159.52 L 218.99 151.09 L 229.09 143.39 L 240.42 136.64 L 252.89 131.07 L 266.34 126.91 L 280.6 124.34 L 295.41 123.54 L 310.53 124.62 L 325.66 127.65 L 340.49 132.65 L 354.72 139.57 L 368.06 148.32 L 380.23 158.75 L 391.0 170.66 L 400.17 183.83 L 407.58 197.99 L 413.13 212.87 L 416.77 228.17 L 418.5 243.63 L 418.36 258.98 L 416.44 273.97 L 412.87 288.38 L 407.78 302.05 L 401.33 314.83 L 393.7 326.6 L 385.04 337.3 L 375.52 346.87 L 365.27 355.3 L 354.43 362.58 L 343.1 368.71 L 331.37 373.71 L 319.32 377.56 L 307.01 380.28 L 294.51 381.84 L 281.88 382.22 L 269.19 381.38 L 256.54 379.27 L 244.02 375.84 L 231.76 371.04 L 219.93 364.84 L 208.7 357.22 L 198.28 348.2 L 188.87 337.81 L 180.71 326.16 L 174.02 313.36 L 169.01 299.6 L 165.88 285.12 L 164.77 270.18 L 165.81 255.09 L 169.04 240.2 L 174.46 225.86 L 182.01 212.44 L 191.53 200.3 L 202.83 189.77 L 215.64 181.14 L 229.61 174.68 L 244.4 170.55 L 259.57 168.9 L 274.73 169.75 L 289.42 173.07 L 303.24 178.75 L 315.8 186.61 L 326.75 196.38 L 335.78 207.75 L 342.68 220.37 L 347.27 233.84 L 349.47 247.75 L 349.27 261.69 L 346.72 275.26 L 341.94 288.09 L 335.14 299.82 L 326.53 310.16 L 316.4 318.88 L 305.04 325.76 L 292.79 330.7 L 279.95 333.6 L 266.86 334.44 L 253.81 333.25 L 241.1 330.08 L 228.98 325.05 L 217.7 318.28 L 207.46 309.92 L 198.44 300.13 L 190.8 289.09 L 184.67 276.98 L 180.17 263.99 L 177.39 250.31 L 176.41 236.15 L 177.31 221.7 L 180.14 207.2 L 184.93 192.86 L 191.71 178.92 L 200.46 165.64 L 211.14 153.3 L 223.7 142.16 L 238.02 132.51 L 253.94 124.64 L 271.26 118.82 L 289.72 115.31 L 309.01 114.34 L 328.76 116.08 L 348.59 120.69 L 368.04 128.22 L 386.65 138.68 L 403.95 151.99 L 419.45 167.97 L 432.72 186.38 L 443.32 206.87 L 450.91 229.03 L 455.18 252.37 L 455.93 276.35 L 453.06 300.38 L 446.56 323.87 L 436.53 346.21 L 423.19 366.82 L 406.85 385.15 L 387.94 400.73 L 366.94 413.16 L 344.43 422.13 L 321.0 427.45 L 297.31 429.04 L 273.98 426.93 L 251.64 421.27 L 230.87 412.33 L 212.18 400.46 L 196.01 386.1 L 182.7 369.77 L 172.5 352.02 L 165.54 333.44 L 161.83 314.62 L 161.3 296.13 L 163.76 278.49 L 168.94 262.2 L 176.48 247.67 L 185.98 235.24 L 196.98 225.14 L 209.01 217.55 L 221.57 212.52 L 234.2 210.03 L 246.43 209.97 L 257.87 212.18 L 268.14 216.41 L 276.93 222.36 L 284.0 229.71 L 289.16 238.09 L 292.31 247.14 L 293.38 256.47 L 292.4 265.71 L 289.42 274.5 L 284.58 282.5" fill="none" stroke="#a78bfa" stroke-width="1.35" stroke-opacity="0.50" stroke-dasharray="4 3"/>
+<path d="M 218.0 188.0 L 336.0 188.0 L 399.41 135.55 L 380.05 71.77 L 372.85 21.18 L 334.1 -4.48 L 299.05 20.24 L 272.69 -3.74 L 260.48 27.9 L 241.21 3.5 L 233.36 32.37 L 207.2 44.56 L 218.47 69.14 L 197.39 83.53 L 216.51 98.42 L 224.01 120.85 L 229.44 98.39 L 208.24 93.84 L 207.91 114.33 L 199.27 132.5" fill="none" stroke="#22d3ee" stroke-width="1.65" stroke-opacity="0.82"/>
+<circle cx="218.0" cy="188.0" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="336.0" cy="188.0" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="399.41" cy="135.55" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="380.05" cy="71.77" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="372.85" cy="21.18" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="334.1" cy="-4.48" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="299.05" cy="20.24" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="272.69" cy="-3.74" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="260.48" cy="27.9" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="241.21" cy="3.5" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="233.36" cy="32.37" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="207.2" cy="44.56" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="218.47" cy="69.14" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="197.39" cy="83.53" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="216.51" cy="98.42" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="224.01" cy="120.85" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="229.44" cy="98.39" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="208.24" cy="93.84" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="207.91" cy="114.33" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<circle cx="199.27" cy="132.5" r="2.0" stroke="#22d3ee" fill="#070b15" stroke-width="1.0"/>
+<path d="M 170.0 260.0 L 312.0 260.0 L 341.53 338.43 L 403.2 316.1 L 396.41 371.49 L 359.24 404.11 L 327.04 435.43 L 317.57 475.79 L 342.73 505.21 L 376.96 492.68 L 369.8 458.88 L 337.8 466.65 L 350.31 495.59 L 373.57 476.19 L 347.82 462.45 L 347.26 490.65 L 370.91 476.99 L 346.92 465.72 L 352.68 490.83 L 367.47 470.56 L 343.21 473.73 L 362.36 488.0 L 357.79 465.11 L 346.78 485.12 L 367.4 476.45 L 346.12 471.15 L 360.16 487.45 L 357.66 466.49 L 348.6 485.15" fill="none" stroke="#f59e0b" stroke-width="5.5" stroke-opacity="0.18" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="spiral-draw" pathLength="1000" d="M 170.0 260.0 L 312.0 260.0 L 341.53 338.43 L 403.2 316.1 L 396.41 371.49 L 359.24 404.11 L 327.04 435.43 L 317.57 475.79 L 342.73 505.21 L 376.96 492.68 L 369.8 458.88 L 337.8 466.65 L 350.31 495.59 L 373.57 476.19 L 347.82 462.45 L 347.26 490.65 L 370.91 476.99 L 346.92 465.72 L 352.68 490.83 L 367.47 470.56 L 343.21 473.73 L 362.36 488.0 L 357.79 465.11 L 346.78 485.12 L 367.4 476.45 L 346.12 471.15 L 360.16 487.45 L 357.66 466.49 L 348.6 485.15" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-38)"/>
+<circle r="4.5" fill="#ffffff" stroke="#f59e0b" stroke-width="2" filter="url(#glow-38)"><animateMotion dur="9.5s" repeatCount="indefinite" path="M 170.0 260.0 L 312.0 260.0 L 341.53 338.43 L 403.2 316.1 L 396.41 371.49 L 359.24 404.11 L 327.04 435.43 L 317.57 475.79 L 342.73 505.21 L 376.96 492.68 L 369.8 458.88 L 337.8 466.65 L 350.31 495.59 L 373.57 476.19 L 347.82 462.45 L 347.26 490.65 L 370.91 476.99 L 346.92 465.72 L 352.68 490.83 L 367.47 470.56 L 343.21 473.73 L 362.36 488.0 L 357.79 465.11 L 346.78 485.12 L 367.4 476.45 L 346.12 471.15 L 360.16 487.45 L 357.66 466.49 L 348.6 485.15"/></circle>
+<circle cx="170.0" cy="260.0" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="312.0" cy="260.0" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="341.53" cy="338.43" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="403.2" cy="316.1" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="396.41" cy="371.49" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="359.24" cy="404.11" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="327.04" cy="435.43" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="317.57" cy="475.79" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="342.73" cy="505.21" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="376.96" cy="492.68" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="369.8" cy="458.88" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="337.8" cy="466.65" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="350.31" cy="495.59" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="373.57" cy="476.19" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="347.82" cy="462.45" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="347.26" cy="490.65" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="370.91" cy="476.99" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="346.92" cy="465.72" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="352.68" cy="490.83" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="367.47" cy="470.56" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="343.21" cy="473.73" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="362.36" cy="488.0" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="357.79" cy="465.11" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="346.78" cy="485.12" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="367.4" cy="476.45" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="346.12" cy="471.15" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="360.16" cy="487.45" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="357.66" cy="466.49" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<circle cx="348.6" cy="485.15" r="2.2" stroke="#fde047" fill="#070b15" stroke-width="1.1"/>
+<text x="42" y="48" fill="#fde047" font-size="10.0" font-family="monospace">Gold vectors: Dirichlet L(s, χ₄) = ∑ χ₄(n) n^(-σ-it)</text>
+<text x="42" y="424" fill="#22d3ee" font-size="10.0" font-family="monospace">Cyan vectors: Möbius ∑ μ(n) n^(-s)  (μ * ζ = 1)</text>
+<text x="42" y="440" fill="#f59e0b" font-size="10.3" font-weight="700" font-family="monospace">Logarithmic rotor symphony: phase_n(t) = -t · ln n</text>
+</g>
+<rect x="526" y="22" width="332" height="460" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
+<rect x="526" y="22" width="332" height="5" rx="2.5" fill="#f59e0b"/>
+<rect x="544" y="40" width="266.0" height="24" rx="12" fill="#3b1d06" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1"/>
+<text x="556" y="56" fill="#f59e0b" font-size="10.5" font-weight="700" letter-spacing="0.35" font-family="'Segoe UI', system-ui, sans-serif">Vol. IX · Langlands Sanctuary · #38</text>
+<text x="544.0" y="89.0" fill="#f8fafc" font-size="17.0" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">Dirichlet Series — The</text>
+<text x="544.0" y="110.5" fill="#f8fafc" font-size="17.0" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">Universal L-Function Engine</text>
+<text x="544" y="163.0" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1.1" font-family="'Segoe UI', sans-serif">DISCOVERED BY</text>
+<text x="544.0" y="180.0" fill="#cbd5e1" font-size="11.8" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">Peter Gustav Lejeune Dirichlet &amp; Bernhard</text>
+<text x="544.0" y="195.0" fill="#cbd5e1" font-size="11.8" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">Riemann (1837 / 1859)</text>
+<rect x="544" y="216.0" width="296" height="58.0" rx="8" fill="#060913" stroke="#1e293b" stroke-width="1"/>
+<g clip-path="url(#eq-clip-38)">
+<text x="555" y="230.5" fill="#64748b" font-size="9.5" font-weight="700" letter-spacing="1" font-family="monospace">CANONICAL EQUATION</text>
+<text xml:space="preserve" x="555.0" y="247.5" fill="#f59e0b" font-size="10.8" font-weight="600" font-family="'Consolas', 'Courier New', monospace">L(s, a) = ∑ a_n n^(-σ) exp(-i t ln n)</text>
+<text xml:space="preserve" x="555.0" y="263.0" fill="#f59e0b" font-size="10.8" font-weight="600" font-family="'Consolas', 'Courier New', monospace">L(f ⍟ g, s) = L(f, s) · L(g, s)</text>
+</g>
+<text x="544" y="291.0" fill="#64748b" font-size="10" font-weight="700" letter-spacing="1.1" font-family="'Segoe UI', sans-serif">HISTORICAL FOOTNOTE</text>
+<text x="544.0" y="307.0" fill="#94a3b8" font-size="11.2" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">To prove infinitely many primes populate</text>
+<text x="544.0" y="322.0" fill="#94a3b8" font-size="11.2" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">arithmetic progressions in 1837, Dirichlet</text>
+<text x="544.0" y="337.0" fill="#94a3b8" font-size="11.2" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">twisted Euler's harmonic series by group</text>
+<text x="544.0" y="352.0" fill="#94a3b8" font-size="11.2" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">characters χ(n), launching a complex vector</text>
+<text x="544.0" y="367.0" fill="#94a3b8" font-size="11.2" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">engine where every integer rotates at</text>
+<text x="544.0" y="382.0" fill="#94a3b8" font-size="11.2" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">frequency ln n.</text>
+<line x1="544" y1="446" x2="840" y2="446" stroke="#1e293b" stroke-width="1"/>
+<circle cx="551" cy="463" r="3.5" fill="#22c55e"/>
+<text x="561" y="467" fill="#94a3b8" font-size="10.2" font-family="'Consolas', monospace">Agda 2.8 · Arend 1.10 · Lean 4.8</text>
+</svg>
