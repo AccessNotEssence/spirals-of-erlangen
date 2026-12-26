@@ -14,8 +14,8 @@ const audioSynth = require(path.join(buildDir, "jAgda.AudioSynth.js"));
 const jsonContent = audioSynth.allAudioProfilesJson;
 
 const parsed = JSON.parse(jsonContent);
-if (!parsed.exhibits || parsed.exhibits.length !== 40) {
-  throw new Error(`Expected 40 audio profiles from Agda, got ${parsed.exhibits ? parsed.exhibits.length : 0}`);
+if (!parsed.exhibits || parsed.exhibits.length !== 41) {
+  throw new Error(`Expected 41 audio profiles (#00–#40) from Agda, got ${parsed.exhibits ? parsed.exhibits.length : 0}`);
 }
 
 const outDir = path.resolve(__dirname, "..", "docs");

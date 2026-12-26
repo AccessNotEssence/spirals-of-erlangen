@@ -18,5 +18,6 @@ open import Vol8Metamathematics public
 open import Vol9LanglandsSanctuary public
 open import Vol6Unification public
 open import Render.SvgEngine public
+open import Overture00Leibniz public
 open import Render.GenerateAll public
 open import AudioSynth public

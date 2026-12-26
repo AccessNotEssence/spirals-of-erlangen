@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Spirals of Erlangen — Formal Mathematical &amp; Acoustic Exhibition Hall (#01 – #40)</title>
+  <title>Spirals of Erlangen — Formal Mathematical &amp; Acoustic Exhibition Hall (#00 – #40)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous"/>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
@@ -156,6 +156,22 @@
     .wing-card {
       border-color: rgba(167, 139, 250, 0.45);
     }
+    .overture-card {
+      grid-column: 1 / -1;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, #101932 0%, var(--bg-card) 100%);
+    }
+    .epigraph-quote {
+      margin: 0;
+      padding: 0.85rem 1.15rem;
+      background: rgba(6, 9, 19, 0.72);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+    }
+    .epigraph-quote p { margin: 0 0 0.35rem; }
+    .epigraph-latin { color: #fde68a; font-style: italic; font-size: 0.96rem; }
+    .epigraph-eng { color: #f8fafc; font-size: 0.98rem; }
+    .epigraph-quote footer { color: var(--muted); font-size: 0.84rem; }
     .badge-row {
       display: flex;
       flex-wrap: wrap;
@@ -286,7 +302,8 @@
   <nav class="toolbar">
     <div class="toolbar-inner">
       <div class="filter-tabs">
-        <button class="filter-btn active" data-filter="all">All Exhibits (40 + Wings)</button>
+        <button class="filter-btn active" data-filter="all">All (Overture #00 + 40 Exhibits + Wings)</button>
+        <button class="filter-btn" data-filter="overture">Overture #00</button>
         <button class="filter-btn" data-filter="vol1">Vol. I · Planar</button>
         <button class="filter-btn" data-filter="vol2">Vol. II · 3D Space</button>
         <button class="filter-btn" data-filter="vol345">Vol. III–V · ℝ²ᵏ / ℋ / GR</button>
@@ -301,6 +318,40 @@
 
   <main class="gallery-grid" id="galleryGrid">
 
+      <article class="exhibit-card overture-card" id="exhibit-00" data-vol="overture">
+        <div class="card-header">
+          <div class="badge-row">
+            <span class="badge badge-id">OVERTURE #00</span>
+            <span class="badge badge-vol">Overture #00 · Epigraph</span>
+            <span class="badge badge-mode">🎵 leibniz_fourier</span>
+          </div>
+          <h2>Leibniz&#x27;s Hidden Arithmetic Fourier Overture</h2>
+          <p class="discoverers">Gottfried Wilhelm Leibniz &amp; Jean-Baptiste Joseph Fourier (1712 / 1822)</p>
+        </div>
+        <blockquote class="epigraph-quote">
+          <p class="epigraph-latin">“Musica est exercitium arithmeticae occultum nescientis se numerare animi.”</p>
+          <p class="epigraph-eng"><strong>“Music is a hidden arithmetic exercise of the soul, which does not know that it is counting.”</strong></p>
+          <footer>— Gottfried Wilhelm Leibniz, letter to Christian Goldbach (April 17, 1712)</footer>
+        </blockquote>
+        <div class="svg-frame">
+          <img src="assets/00-leibniz-overture.svg" alt="OVERTURE #00 Leibniz&#x27;s Hidden Arithmetic Fourier Overture" loading="lazy"/>
+        </div>
+        <div class="audio-bar">
+          <div class="audio-meta">
+            <span class="audio-label">🔊 Mathematical Sonification:</span>
+            <span class="audio-desc">91-character ASCII sequence &amp; Discrete Fourier Transform epicycle overtone chord of Leibniz&#x27;s 1712 epigraph</span>
+          </div>
+          <div class="audio-controls-row">
+            <audio class="spiral-audio" controls preload="none" src="media/spiral-00.mp3"></audio>
+            <button type="button" class="live-synth-btn" data-exhibit-id="00" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
+          </div>
+        </div>
+        <div class="equation-box">
+          $$z_j = r\bigl(\operatorname{ord}(S[j]),\, j\bigr)\,e^{i(\pi/2 - 2\pi j/91)}, \qquad X_k = \frac{1}{91}\sum_{j=0}^{90} z_j\,e^{-2\pi i k j/91}, \qquad \gamma(t) = \sum_{|k|\le 22} X_k\,e^{2\pi i k t}$$
+        </div>
+        <p class="history-note">In his April 17, 1712 letter to Christian Goldbach, Leibniz defined music as an unconscious arithmetic exercise of the soul. Encoding all 91 characters of his sentence into complex Discrete Fourier Transform epicycles turns his words directly into orbital geometry and harmonic sound.</p>
+      </article>
+
       <article class="exhibit-card" id="exhibit-01" data-vol="vol1">
         <div class="card-header">
           <div class="badge-row">
@@ -312,7 +363,7 @@
           <p class="discoverers">Conon of Samos &amp; Archimedes of Syracuse (c. 225 BC)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/01-archimedean.svg" alt="Exhibit #01 Archimedean Spiral" loading="lazy"/>
+          <img src="assets/01-archimedean.svg" alt="EXHIBIT #01 Archimedean Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -341,7 +392,7 @@
           <p class="discoverers">Pierre de Fermat (1636)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/02-fermat.svg" alt="Exhibit #02 Fermat&#x27;s Parabolic Spiral" loading="lazy"/>
+          <img src="assets/02-fermat.svg" alt="EXHIBIT #02 Fermat&#x27;s Parabolic Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -370,7 +421,7 @@
           <p class="discoverers">Pierre Varignon &amp; Johann Bernoulli (1704)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/03-hyperbolic.svg" alt="Exhibit #03 Hyperbolic Spiral" loading="lazy"/>
+          <img src="assets/03-hyperbolic.svg" alt="EXHIBIT #03 Hyperbolic Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -399,7 +450,7 @@
           <p class="discoverers">Roger Cotes &amp; Colin Maclaurin (1722)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/04-lituus.svg" alt="Exhibit #04 Lituus Spiral" loading="lazy"/>
+          <img src="assets/04-lituus.svg" alt="EXHIBIT #04 Lituus Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -428,7 +479,7 @@
           <p class="discoverers">René Descartes, Evangelista Torricelli &amp; Jacob Bernoulli (1638 / 1692)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/05-logarithmic.svg" alt="Exhibit #05 Logarithmic Spiral (Spira Mirabilis)" loading="lazy"/>
+          <img src="assets/05-logarithmic.svg" alt="EXHIBIT #05 Logarithmic Spiral (Spira Mirabilis)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -457,7 +508,7 @@
           <p class="discoverers">Leonardo of Pisa (Fibonacci) &amp; Jacques Binet (1202 / 1843)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/06-golden-fibonacci.svg" alt="Exhibit #06 Golden &amp; Fibonacci Spiral" loading="lazy"/>
+          <img src="assets/06-golden-fibonacci.svg" alt="EXHIBIT #06 Golden &amp; Fibonacci Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -486,7 +537,7 @@
           <p class="discoverers">Jacob Bernoulli, Leonhard Euler, A.-J. Fresnel &amp; M. A. Cornu (1744 / 1874)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/07-euler-clothoid.svg" alt="Exhibit #07 Euler / Cornu Spiral (Clothoid)" loading="lazy"/>
+          <img src="assets/07-euler-clothoid.svg" alt="EXHIBIT #07 Euler / Cornu Spiral (Clothoid)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -515,7 +566,7 @@
           <p class="discoverers">Isaac Newton &amp; Roger Cotes (1687 / 1722)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/08-cotes.svg" alt="Exhibit #08 Cotes&#x27;s Central-Force Spiral" loading="lazy"/>
+          <img src="assets/08-cotes.svg" alt="EXHIBIT #08 Cotes&#x27;s Central-Force Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -544,7 +595,7 @@
           <p class="discoverers">Theodorus of Cyrene &amp; Philip J. Davis (c. 5th c. BC)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/09-theodorus.svg" alt="Exhibit #09 Spiral of Theodorus" loading="lazy"/>
+          <img src="assets/09-theodorus.svg" alt="EXHIBIT #09 Spiral of Theodorus" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -573,7 +624,7 @@
           <p class="discoverers">Stanisław Ulam (1963)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/10-ulam-prime.svg" alt="Exhibit #10 Ulam Prime Spiral" loading="lazy"/>
+          <img src="assets/10-ulam-prime.svg" alt="EXHIBIT #10 Ulam Prime Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -602,7 +653,7 @@
           <p class="discoverers">August Ferdinand Möbius &amp; Phillip H. Smith (1855 / 1939)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/11-mobius-smith.svg" alt="Exhibit #11 Möbius Loxodromic Spiral &amp; Smith Chart" loading="lazy"/>
+          <img src="assets/11-mobius-smith.svg" alt="EXHIBIT #11 Möbius Loxodromic Spiral &amp; Smith Chart" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -631,7 +682,7 @@
           <p class="discoverers">Apollonius of Perga, J. F. Frenet &amp; J. A. Serret (c. 200 BC / 1847)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/12-circular-helix.svg" alt="Exhibit #12 Circular Helix" loading="lazy"/>
+          <img src="assets/12-circular-helix.svg" alt="EXHIBIT #12 Circular Helix" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -660,7 +711,7 @@
           <p class="discoverers">Michel Ange Lancret &amp; Barré de Saint-Venant (1802 / 1845)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/13-lancret-helix.svg" alt="Exhibit #13 Generalized Helix (Lancret Curve)" loading="lazy"/>
+          <img src="assets/13-lancret-helix.svg" alt="EXHIBIT #13 Generalized Helix (Lancret Curve)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -689,7 +740,7 @@
           <p class="discoverers">Pedro Nunes &amp; Gerardus Mercator (1537 / 1569)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/14-spherical-loxodrome.svg" alt="Exhibit #14 Spherical Loxodrome (Rhumb Line)" loading="lazy"/>
+          <img src="assets/14-spherical-loxodrome.svg" alt="EXHIBIT #14 Spherical Loxodrome (Rhumb Line)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -718,7 +769,7 @@
           <p class="discoverers">Pappus of Alexandria &amp; Evangelista Torricelli (c. 340 AD / 1644)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/15-conical-spiral.svg" alt="Exhibit #15 Conical Spiral" loading="lazy"/>
+          <img src="assets/15-conical-spiral.svg" alt="EXHIBIT #15 Conical Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -747,7 +798,7 @@
           <p class="discoverers">Henri Poincaré, Wilhelm Wirtinger &amp; Max Dehn (1895 / 1910)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/16-toroidal-knot.svg" alt="Exhibit #16 (p, q)-Toroidal Spiral &amp; Torus Knot" loading="lazy"/>
+          <img src="assets/16-toroidal-knot.svg" alt="EXHIBIT #16 (p, q)-Toroidal Spiral &amp; Torus Knot" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -776,7 +827,7 @@
           <p class="discoverers">Rosalind Franklin, James Watson &amp; Francis Crick (1953)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/17-dna-double-helix.svg" alt="Exhibit #17 DNA Antiparallel Double Helix" loading="lazy"/>
+          <img src="assets/17-dna-double-helix.svg" alt="EXHIBIT #17 DNA Antiparallel Double Helix" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -805,7 +856,7 @@
           <p class="discoverers">Francis Crick &amp; Linus Pauling (1953)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/18-superhelix.svg" alt="Exhibit #18 Superhelix (Coiled Coil)" loading="lazy"/>
+          <img src="assets/18-superhelix.svg" alt="EXHIBIT #18 Superhelix (Coiled Coil)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -834,7 +885,7 @@
           <p class="discoverers">Sophus Lie &amp; Camille Jordan (1870s)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/19-lie-multifrequency.svg" alt="Exhibit #19 Multi-Frequency Lie Orbit Spiral in ℝ²ᵏ" loading="lazy"/>
+          <img src="assets/19-lie-multifrequency.svg" alt="EXHIBIT #19 Multi-Frequency Lie Orbit Spiral in ℝ²ᵏ" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -863,7 +914,7 @@
           <p class="discoverers">Heinz Hopf (1931)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/20-hopf-fibration.svg" alt="Exhibit #20 Hopf Fibration Spiral on S³ ⊂ ℂ²" loading="lazy"/>
+          <img src="assets/20-hopf-fibration.svg" alt="EXHIBIT #20 Hopf Fibration Spiral on S³ ⊂ ℂ²" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -892,7 +943,7 @@
           <p class="discoverers">Andrey Kolmogorov, John von Neumann &amp; I. J. Schoenberg (1940 / 1941)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/21-hilbert-schoenberg.svg" alt="Exhibit #21 Hilbert Space Screw Line (von Neumann–Schoenberg Helix)" loading="lazy"/>
+          <img src="assets/21-hilbert-schoenberg.svg" alt="EXHIBIT #21 Hilbert Space Screw Line (von Neumann–Schoenberg Helix)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -921,7 +972,7 @@
           <p class="discoverers">Norbert Wiener, Andrey Kolmogorov &amp; Benoit Mandelbrot (1923 / 1940 / 1968)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/22-brownian-helix.svg" alt="Exhibit #22 Wiener &amp; Fractional Brownian Helix in L²(Ω)" loading="lazy"/>
+          <img src="assets/22-brownian-helix.svg" alt="EXHIBIT #22 Wiener &amp; Fractional Brownian Helix in L²(Ω)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -950,7 +1001,7 @@
           <p class="discoverers">Erwin Schrödinger &amp; Marshall H. Stone (1926 / 1932)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/23-quantum-unitary.svg" alt="Exhibit #23 Quantum Unitary Evolution Spiral" loading="lazy"/>
+          <img src="assets/23-quantum-unitary.svg" alt="EXHIBIT #23 Quantum Unitary Evolution Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -979,7 +1030,7 @@
           <p class="discoverers">Kurt Gödel (1949)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/24-godel-ctc.svg" alt="Exhibit #24 Gödel Rotating Universe &amp; Closed Timelike Curve (CTC)" loading="lazy"/>
+          <img src="assets/24-godel-ctc.svg" alt="EXHIBIT #24 Gödel Rotating Universe &amp; Closed Timelike Curve (CTC)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1045,7 +1096,7 @@
           <p class="discoverers">Bernhard Riemann, P. G. L. Dirichlet &amp; C. L. Siegel (1859 / 1932)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/25-riemann-zeta.svg" alt="Exhibit #25 Riemann ζ Critical-Line Spiral &amp; Dirichlet Sums" loading="lazy"/>
+          <img src="assets/25-riemann-zeta.svg" alt="EXHIBIT #25 Riemann ζ Critical-Line Spiral &amp; Dirichlet Sums" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1074,7 +1125,7 @@
           <p class="discoverers">G. H. Hardy, J. E. Littlewood, M. V. Berry &amp; J. Goldberg (1914 / 1988)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/26-curlicue-gauss.svg" alt="Exhibit #26 Curlicue Fractal (Incomplete Gauss-Sum Spiral)" loading="lazy"/>
+          <img src="assets/26-curlicue-gauss.svg" alt="EXHIBIT #26 Curlicue Fractal (Incomplete Gauss-Sum Spiral)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1103,7 +1154,7 @@
           <p class="discoverers">Robert Sacks &amp; Leonhard Euler (1772 / 2003)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/27-sacks-prime.svg" alt="Exhibit #27 Sacks Prime Spiral" loading="lazy"/>
+          <img src="assets/27-sacks-prime.svg" alt="EXHIBIT #27 Sacks Prime Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1132,7 +1183,7 @@
           <p class="discoverers">Henri Poincaré, Ivar Bendixson, Lev Landau &amp; J. T. Stuart (1881 / 1901 / 1958)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/28-poincare-limit-cycle.svg" alt="Exhibit #28 Poincaré–Bendixson Limit-Cycle Spiral" loading="lazy"/>
+          <img src="assets/28-poincare-limit-cycle.svg" alt="EXHIBIT #28 Poincaré–Bendixson Limit-Cycle Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1161,7 +1212,7 @@
           <p class="discoverers">Roy P. Kerr, Josef Lense, Hans Thirring &amp; Roger Penrose (1918 / 1963 / 1969)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/29-kerr-ergosphere.svg" alt="Exhibit #29 Kerr Black Hole Ergosphere &amp; Frame-Dragging" loading="lazy"/>
+          <img src="assets/29-kerr-ergosphere.svg" alt="EXHIBIT #29 Kerr Black Hole Ergosphere &amp; Frame-Dragging" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1190,7 +1241,7 @@
           <p class="discoverers">Eugenio Beltrami, Vladimir Arnold &amp; Stephen Childress (1889 / 1965 / 1970)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/30-beltrami-abc-flow.svg" alt="Exhibit #30 Beltrami Helical Flow (ABC Chaotic Streamlines)" loading="lazy"/>
+          <img src="assets/30-beltrami-abc-flow.svg" alt="EXHIBIT #30 Beltrami Helical Flow (ABC Chaotic Streamlines)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1219,7 +1270,7 @@
           <p class="discoverers">Felix Klein &amp; Caroline Series (1895 / 1985)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/31-klein-sails-hyperbolic.svg" alt="Exhibit #31 Klein Sails &amp; Hyperbolic Continued-Fraction Spiral" loading="lazy"/>
+          <img src="assets/31-klein-sails-hyperbolic.svg" alt="EXHIBIT #31 Klein Sails &amp; Hyperbolic Continued-Fraction Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1248,7 +1299,7 @@
           <p class="discoverers">Gabriel Lamé (1818 / 1844)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/32-lame-superellipse-spiral.svg" alt="Exhibit #32 Lamé&#x27;s Theorem &amp; the Lᵖ Superellipse Spiral" loading="lazy"/>
+          <img src="assets/32-lame-superellipse-spiral.svg" alt="EXHIBIT #32 Lamé&#x27;s Theorem &amp; the Lᵖ Superellipse Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1277,7 +1328,7 @@
           <p class="discoverers">Kurt Hensel, Leopold Vietoris &amp; David van Dantzig (1897 / 1927 / 1930)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/33-padic-solenoid.svg" alt="Exhibit #33 The p-adic Solenoid &amp; Ultrametric Spiral" loading="lazy"/>
+          <img src="assets/33-padic-solenoid.svg" alt="EXHIBIT #33 The p-adic Solenoid &amp; Ultrametric Spiral" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1306,7 +1357,7 @@
           <p class="discoverers">Édouard Lucas &amp; Wacław Sierpiński (1878 / 1915)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/34-sierpinski-arrowhead.svg" alt="Exhibit #34 Sierpiński Arrowhead Curve &amp; Pascal&#x27;s Triangle mod 2" loading="lazy"/>
+          <img src="assets/34-sierpinski-arrowhead.svg" alt="EXHIBIT #34 Sierpiński Arrowhead Curve &amp; Pascal&#x27;s Triangle mod 2" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1335,7 +1386,7 @@
           <p class="discoverers">Mikhail Suslin, Ronald Jensen, R. Solovay &amp; S. Tennenbaum (1920 / 1968 / 1971)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/35-suslin-tree-ccc.svg" alt="Exhibit #35 Suslin Tree &amp; the Countable Chain Condition (ccc)" loading="lazy"/>
+          <img src="assets/35-suslin-tree-ccc.svg" alt="EXHIBIT #35 Suslin Tree &amp; the Countable Chain Condition (ccc)" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1364,7 +1415,7 @@
           <p class="discoverers">Georg Cantor, Kurt Gödel, F. W. Lawvere &amp; D. Hofstadter (1878 / 1931 / 1969)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/36-godel-cantor-strange-loop.svg" alt="Exhibit #36 Gödel Numbering, Cantor Pairing &amp; Lawvere Strange Loop" loading="lazy"/>
+          <img src="assets/36-godel-cantor-strange-loop.svg" alt="EXHIBIT #36 Gödel Numbering, Cantor Pairing &amp; Lawvere Strange Loop" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1393,7 +1444,7 @@
           <p class="discoverers">Brook Taylor &amp; Leonhard Euler (1715 / 1748)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/37-taylor-microscopic-spiral.svg" alt="Exhibit #37 Taylor Expansion — The Microscopic Spiral Generator" loading="lazy"/>
+          <img src="assets/37-taylor-microscopic-spiral.svg" alt="EXHIBIT #37 Taylor Expansion — The Microscopic Spiral Generator" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1422,7 +1473,7 @@
           <p class="discoverers">Peter Gustav Lejeune Dirichlet &amp; Bernhard Riemann (1837 / 1859)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/38-dirichlet-lseries-engine.svg" alt="Exhibit #38 Dirichlet Series — The Universal L-Function Engine" loading="lazy"/>
+          <img src="assets/38-dirichlet-lseries-engine.svg" alt="EXHIBIT #38 Dirichlet Series — The Universal L-Function Engine" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1451,7 +1502,7 @@
           <p class="discoverers">Bryan Birch &amp; Peter Swinnerton-Dyer (1965 / 2000)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/39-bsd-elliptic-storm-eye.svg" alt="Exhibit #39 Birch &amp; Swinnerton-Dyer — L(E, s) at Storm&#x27;s Eye" loading="lazy"/>
+          <img src="assets/39-bsd-elliptic-storm-eye.svg" alt="EXHIBIT #39 Birch &amp; Swinnerton-Dyer — L(E, s) at Storm&#x27;s Eye" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">
@@ -1480,7 +1531,7 @@
           <p class="discoverers">R. Langlands, Y. Taniyama, G. Shimura &amp; A. Wiles (1955 / 1967 / 1995)</p>
         </div>
         <div class="svg-frame">
-          <img src="assets/40-langlands-grand-unification.svg" alt="Exhibit #40 Langlands L-Functions &amp; Modularity Horizon" loading="lazy"/>
+          <img src="assets/40-langlands-grand-unification.svg" alt="EXHIBIT #40 Langlands L-Functions &amp; Modularity Horizon" loading="lazy"/>
         </div>
         <div class="audio-bar">
           <div class="audio-meta">

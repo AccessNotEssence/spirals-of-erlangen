@@ -20,6 +20,7 @@ open import Vol8Metamathematics
 open import Vol9LanglandsSanctuary
 open import Vol6Unification
 open import Render.SvgEngine
+open import Overture00Leibniz
 
 -- ============================================================================
 -- Helper Geometry Combinators
@@ -2074,7 +2075,8 @@ svg00-UnificationMap =
 
 allSvgFiles : List (String × String)
 allSvgFiles =
-    ("00-unification-map.svg"             , svg00-UnificationMap)
+    ("00-leibniz-overture.svg"            , svg00-LeibnizOverture)
+  ∷ ("00-unification-map.svg"             , svg00-UnificationMap)
   ∷ ("01-archimedean.svg"                 , svg01-Archimedean)
   ∷ ("02-fermat.svg"                      , svg02-Fermat)
   ∷ ("03-hyperbolic.svg"                  , svg03-Hyperbolic)

@@ -136,7 +136,57 @@ def synthesize_exhibit(profile: Dict, sr: int = 44100) -> np.ndarray:
     right = np.zeros(n_samples, dtype=np.float64)
     two_pi = 2.0 * math.pi
 
-    if mode == "langlands_phaselock":
+    if mode == "leibniz_fourier":
+        # #00 Leibniz 1712 Epigraph Overture:
+        # "Music is a hidden arithmetic exercise of the soul, which does not know that it is counting."
+        # Combines Agda's exact 12 complex DFT harmonic voices (weighted by |X_k| and arg(X_k))
+        # with a delicate 91-character hidden-counting C-Lydian celestial harp pausing on every space!
+        epigraph = "Music is a hidden arithmetic exercise of the soul, which does not know that it is counting."
+        for idx, v in enumerate(voices):
+            f0 = float(v["freqHz"])
+            amp = float(v["amp"])
+            ph0 = float(v["phaseRad"])
+            pan0 = float(v["pan"])
+            k_num = float(v["modParam"])
+
+            onset = 0.032 * idx
+            gate = 0.5 * (1.0 + np.tanh((u - onset) / 0.04))
+            shimmer = 0.78 + 0.22 * np.cos(two_pi * (0.25 * k_num) * u + ph0)
+            sig = amp * gate * shimmer * (
+                np.sin(two_pi * f0 * t + ph0) + 0.14 * np.sin(two_pi * 2.0 * f0 * t + ph0)
+            )
+            pan_t = pan0 * np.cos(two_pi * 0.5 * u + 0.3 * idx)
+            gl, gr = equal_power_pan(pan_t)
+            left += gl * sig
+            right += gr * sig
+
+        # Warm C2 (65.41 Hz) + G2 (98.00 Hz) deep-space pedal
+        pedal = 0.30 * np.sin(two_pi * 65.4064 * t) + 0.18 * np.sin(two_pi * 98.1096 * t)
+        left += pedal
+        right += pedal
+
+        # 91-character hidden arithmetic counting harp (pausing on the 16 word-dividing spaces)
+        lydian_notes = [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25, 587.33, 659.25]
+        n_chars = len(epigraph)
+        span_start, span_dur = 0.18, dur - 0.58
+        for j, ch in enumerate(epigraph):
+            code = ord(ch)
+            if code <= 46:
+                continue  # Word spaces, comma, and period act as musical rests
+            t0 = span_start + (j / float(n_chars)) * span_dur
+            dt = t - t0
+            mask = (dt >= 0.0) & (dt < 0.32)
+            if not np.any(mask):
+                continue
+            note_f = lydian_notes[(code - 65) % len(lydian_notes)]
+            env = (1.0 - np.exp(-dt[mask] / 0.004)) * np.exp(-dt[mask] / 0.075)
+            pluck = 0.15 * env * np.sin(two_pi * note_f * t[mask])
+            theta_j = (0.5 * math.pi) - (two_pi * j / float(n_chars))
+            gl, gr = equal_power_pan(0.75 * math.cos(theta_j))
+            left[mask] += gl * pluck
+            right[mask] += gr * pluck
+
+    elif mode == "langlands_phaselock":
         # #40 Langlands Grand Unification:
         # Left = Galois Gold (+Δf), Right = Automorphic Cyan (-Δf), 4:5:6:8 Just Major Triad.
         # During u in [0, 0.68], arithmetic & automorphic frequencies attract cubically and

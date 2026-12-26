@@ -47,6 +47,7 @@ open import Vol7BeyondErlangen
 open import Vol8ArithmeticHorizons
 open import Vol8Metamathematics
 open import Vol9LanglandsSanctuary
+open import Overture00Leibniz
 
 -- ============================================================================
 -- 1. Precision JSON Formatting & Escaping (Zero Postulates, --safe)
@@ -169,6 +170,23 @@ private
   factFloat : Nat → Float
   factFloat zero    = 1.0
   factFloat (suc k) = primNatToFloat (suc k) *f factFloat k
+
+  -- #00 Leibniz 1712 Epigraph Overture: Exact Agda DFT harmonics (k = ±1 .. ±12) on C2=65.41 Hz overtone series
+  leibnizOvertureVoices : List AudioVoice
+  leibnizOvertureVoices =
+    mapList
+      (λ i →
+        let kNat  = suc i
+            kF    = primNatToFloat kNat
+            mPos  = computeDFTMode kF
+            mNeg  = computeDFTMode (negF kF)
+            rawA  = 0.14 +f (0.018 *f (DFTMode.mag mPos +f (0.28 *f DFTMode.mag mNeg)))
+            amp   = if 0.66 <f rawA then 0.66 else rawA
+            freq  = 65.4064 *f (1.0 +f kF)   -- Natural harmonic overtones 2..13 of C2 (C3=130.81 Hz ..)
+            ph    = DFTMode.phase mPos
+            pan   = 0.74 *f primFloatSin ((kF *f 0.85) +f ph)
+        in mkVoice freq amp ph pan kF)
+      (sampleIndices 11)
 
   -- #31 Klein Sails alternating Fibonacci continued-fraction convergents p_n / q_n → φ
   kleinConvergentVoices : List AudioVoice
@@ -302,8 +320,11 @@ private
 
 all40AudioProfiles : List AudioProfile
 all40AudioProfiles =
+    -- Overture #00: Leibniz's 1712 Epigraph Fourier Spiral & Overtone Chord
+    mkAudioProfile meta00-LeibnizOverture "leibniz_fourier" 6.0 130.81 1.618 91.0 leibnizOvertureVoices
+
     -- Volume I: Planar & Complex Spirals (#01 – #11)
-    mkAudioProfile meta01-Archimedean "polar_sweep" 6.0 196.0 2.00 1.00 (powerLawVoices 196.0 1.00 0.55 5)
+  ∷ mkAudioProfile meta01-Archimedean "polar_sweep" 6.0 196.0 2.00 1.00 (powerLawVoices 196.0 1.00 0.55 5)
   ∷ mkAudioProfile meta02-Fermat      "polar_sweep" 6.0 220.0 1.73 0.50 (powerLawVoices 220.0 0.50 0.85 5)
   ∷ mkAudioProfile meta03-Hyperbolic  "polar_sweep" 6.0 440.0 0.45 -1.0 (powerLawVoices 440.0 -0.65 0.60 5)
   ∷ mkAudioProfile meta04-Lituus      "polar_sweep" 6.0 392.0 0.55 -0.5 (powerLawVoices 392.0 -0.50 0.65 5)

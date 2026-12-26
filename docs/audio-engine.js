@@ -76,13 +76,50 @@
     const timbre = prof.timbreParam || 1.0;
     const voices = prof.voices || [];
 
+    const epigraph =
+      "Music is a hidden arithmetic exercise of the soul, which does not know that it is counting.";
+    const lydianNotes = [261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25, 587.33, 659.25];
+
     for (let i = 0; i < n; i++) {
       const t = i / sr;
       const u = t / dur;
       let sL = 0;
       let sR = 0;
 
-      if (mode === "langlands_phaselock") {
+      if (mode === "leibniz_fourier") {
+        for (let k = 0; k < voices.length; k++) {
+          const v = voices[k];
+          const onset = 0.032 * k;
+          const gate = 0.5 * (1 + Math.tanh((u - onset) / 0.04));
+          const shimmer = 0.78 + 0.22 * Math.cos(twoPi * 0.25 * v.modParam * u + v.phaseRad);
+          const ph = twoPi * v.freqHz * t + v.phaseRad;
+          const sig = v.amp * gate * shimmer * (Math.sin(ph) + 0.14 * Math.sin(2 * ph));
+          const [gL, gR] = equalPowerPan(v.pan * Math.cos(twoPi * 0.5 * u + 0.3 * k));
+          sL += gL * sig;
+          sR += gR * sig;
+        }
+        const pedal = 0.3 * Math.sin(twoPi * 65.4064 * t) + 0.18 * Math.sin(twoPi * 98.1096 * t);
+        sL += pedal;
+        sR += pedal;
+        if (t >= 0.18 && t < dur - 0.35) {
+          const span = dur - 0.58;
+          const pos = ((t - 0.18) / span) * epigraph.length;
+          const j = Math.floor(pos);
+          if (j >= 0 && j < epigraph.length) {
+            const code = epigraph.charCodeAt(j);
+            if (code > 46) {
+              const dt = t - (0.18 + (j / epigraph.length) * span);
+              const env = (1 - Math.exp(-dt / 0.004)) * Math.exp(-dt / 0.065);
+              const noteF = lydianNotes[(code - 65) % lydianNotes.length];
+              const pluck = 0.15 * env * Math.sin(twoPi * noteF * t);
+              const thetaJ = 0.5 * Math.PI - (twoPi * j) / epigraph.length;
+              const [gL, gR] = equalPowerPan(0.75 * Math.cos(thetaJ));
+              sL += gL * pluck;
+              sR += gR * pluck;
+            }
+          }
+        }
+      } else if (mode === "langlands_phaselock") {
         const uLock = Math.min(1, u / 0.68);
         const remInt = (0.68 * dur * (1 - Math.pow(1 - uLock, 4))) / 4;
         const lockGlow = 0.22 * uLock * uLock;
