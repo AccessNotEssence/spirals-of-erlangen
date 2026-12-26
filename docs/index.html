@@ -152,6 +152,11 @@
       gap: 0.95rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       scroll-margin-top: 4.8rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .exhibit-card:target {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35), 0 16px 40px rgba(0, 0, 0, 0.55);
     }
     .wing-card {
       border-color: rgba(167, 139, 250, 0.45);
@@ -238,6 +243,22 @@
       flex: 1 1 260px;
       height: 36px;
       border-radius: 8px;
+    }
+    .play-toggle-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #060913;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 88px;
+    }
+    .play-toggle-btn.is-playing {
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #060913;
     }
     .live-synth-btn {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
@@ -342,7 +363,8 @@
             <span class="audio-desc">91-character ASCII sequence &amp; Discrete Fourier Transform epicycle overtone chord of Leibniz&#x27;s 1712 epigraph</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-00.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="00">▶ Play</button>
+            <audio class="spiral-audio" id="audio-00" data-exhibit-id="00" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-00.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="00" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -371,7 +393,8 @@
             <span class="audio-desc">Uniform linear radial pitch glide &amp; constant-turn harmonic spacing</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-01.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="01">▶ Play</button>
+            <audio class="spiral-audio" id="audio-01" data-exhibit-id="01" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-01.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="01" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -400,7 +423,8 @@
             <span class="audio-desc">Square-root parabolic pitch expansion with golden-angle stereo phyllotaxis</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-02.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="02">▶ Play</button>
+            <audio class="spiral-audio" id="audio-02" data-exhibit-id="02" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-02.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="02" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -429,7 +453,8 @@
             <span class="audio-desc">Hyperbolic reciprocal pitch descent gliding inward from asymptotic overtones</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-03.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="03">▶ Play</button>
+            <audio class="spiral-audio" id="audio-03" data-exhibit-id="03" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-03.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="03" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -458,7 +483,8 @@
             <span class="audio-desc">Constant-sector-area inverse-root pitch taper</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-04.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="04">▶ Play</button>
+            <audio class="spiral-audio" id="audio-04" data-exhibit-id="04" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-04.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="04" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -487,7 +513,8 @@
             <span class="audio-desc">Equiangular self-similar geometric overtone cascade (Spira Mirabilis)</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-05.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="05">▶ Play</button>
+            <audio class="spiral-audio" id="audio-05" data-exhibit-id="05" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-05.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="05" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -516,7 +543,8 @@
             <span class="audio-desc">Golden-ratio φ harmonic intervals in self-similar quarter-turn bloom</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-06.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="06">▶ Play</button>
+            <audio class="spiral-audio" id="audio-06" data-exhibit-id="06" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-06.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="06" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -545,7 +573,8 @@
             <span class="audio-desc">Quadratic Fresnel phase modulation mirroring linear curvature κ(s) = s</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-07.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="07">▶ Play</button>
+            <audio class="spiral-audio" id="audio-07" data-exhibit-id="07" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-07.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="07" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -574,7 +603,8 @@
             <span class="audio-desc">Inverse-cube central-force cosh / exp orbital harmonic triad</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-08.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="08">▶ Play</button>
+            <audio class="spiral-audio" id="audio-08" data-exhibit-id="08" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-08.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="08" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -603,7 +633,8 @@
             <span class="audio-desc">Discrete √n Pythagorean triangle crystalline plucks</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-09.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="09">▶ Play</button>
+            <audio class="spiral-audio" id="audio-09" data-exhibit-id="09" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-09.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="09" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -632,7 +663,8 @@
             <span class="audio-desc">Prime-diagonal crystalline bell accents along Euler&#x27;s k² + k + 41 polynomial</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-10.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="10">▶ Play</button>
+            <audio class="spiral-audio" id="audio-10" data-exhibit-id="10" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-10.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="10" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -661,7 +693,8 @@
             <span class="audio-desc">Exponentially damped loxodromic decay with unit-circle reflection echo</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-11.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="11">▶ Play</button>
+            <audio class="spiral-audio" id="audio-11" data-exhibit-id="11" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-11.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="11" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -690,7 +723,8 @@
             <span class="audio-desc">3D constant-slope quadrature rotary Doppler helix</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-12.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="12">▶ Play</button>
+            <audio class="spiral-audio" id="audio-12" data-exhibit-id="12" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-12.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="12" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -719,7 +753,8 @@
             <span class="audio-desc">Constant κ/τ Lancret slope rotary harmonic orbit</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-13.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="13">▶ Play</button>
+            <audio class="spiral-audio" id="audio-13" data-exhibit-id="13" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-13.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="13" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -748,7 +783,8 @@
             <span class="audio-desc">Mercator–Halley tanh latitude climb spiraling toward polar stereo focus</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-14.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="14">▶ Play</button>
+            <audio class="spiral-audio" id="audio-14" data-exhibit-id="14" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-14.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="14" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -777,7 +813,8 @@
             <span class="audio-desc">Conical radial-axial pitch expansion with 3D azimuthal panning</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-15.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="15">▶ Play</button>
+            <audio class="spiral-audio" id="audio-15" data-exhibit-id="15" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-15.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="15" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -806,7 +843,8 @@
             <span class="audio-desc">(3, 5)-toroidal winding ratio frequency modulation on T²</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-16.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="16">▶ Play</button>
+            <audio class="spiral-audio" id="audio-16" data-exhibit-id="16" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-16.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="16" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -835,7 +873,8 @@
             <span class="audio-desc">Antiparallel twin-strand counterpoint (2.40 rad groove offset + 10.5 bp/turn pulse)</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-17.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="17">▶ Play</button>
+            <audio class="spiral-audio" id="audio-17" data-exhibit-id="17" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-17.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="17" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -864,7 +903,8 @@
             <span class="audio-desc">Coiled-coil Crick superhelical heptad FM modulation</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-18.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="18">▶ Play</button>
+            <audio class="spiral-audio" id="audio-18" data-exhibit-id="18" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-18.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="18" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -893,7 +933,8 @@
             <span class="audio-desc">Incommensurable multi-frequency ℝ²ᵏ Lie torus chord (1 : √2 : φ : √3)</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-19.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="19">▶ Play</button>
+            <audio class="spiral-audio" id="audio-19" data-exhibit-id="19" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-19.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="19" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -922,7 +963,8 @@
             <span class="audio-desc">S³ → S² Hopf fiber linked circle quadrature harmonics</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-20.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="20">▶ Play</button>
+            <audio class="spiral-audio" id="audio-20" data-exhibit-id="20" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-20.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="20" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -951,7 +993,8 @@
             <span class="audio-desc">Stationary-increment Hilbert-space screw-line spectral chord</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-21.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="21">▶ Play</button>
+            <audio class="spiral-audio" id="audio-21" data-exhibit-id="21" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-21.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="21" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -980,7 +1023,8 @@
             <span class="audio-desc">Hurst H = 1/2 fractional Brownian rough harmonic shimmer</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-22.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="22">▶ Play</button>
+            <audio class="spiral-audio" id="audio-22" data-exhibit-id="22" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-22.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="22" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1009,7 +1053,8 @@
             <span class="audio-desc">Norm-preserving unitary Schrödinger eigenmode evolution in ℓ²(ℂ)</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-23.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="23">▶ Play</button>
+            <audio class="spiral-audio" id="audio-23" data-exhibit-id="23" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-23.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="23" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1038,7 +1083,8 @@
             <span class="audio-desc">Gödel light-cone tipping &amp; symmetric closed-timelike-curve time-fold</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-24.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="24">▶ Play</button>
+            <audio class="spiral-audio" id="audio-24" data-exhibit-id="24" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-24.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="24" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1104,7 +1150,8 @@
             <span class="audio-desc">First four Riemann ζ critical-line zeros (γ₁..γ₄) pulsing at zero crossings</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-25.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="25">▶ Play</button>
+            <audio class="spiral-audio" id="audio-25" data-exhibit-id="25" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-25.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="25" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1133,7 +1180,8 @@
             <span class="audio-desc">Berry–Goldberg golden Gauss-sum quadratic phase renorm FM</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-26.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="26">▶ Play</button>
+            <audio class="spiral-audio" id="audio-26" data-exhibit-id="26" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-26.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="26" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1162,7 +1210,8 @@
             <span class="audio-desc">Archimedean √n prime-arc crystalline plucks aligned on square-number rays</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-27.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="27">▶ Play</button>
+            <audio class="spiral-audio" id="audio-27" data-exhibit-id="27" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-27.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="27" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1191,7 +1240,8 @@
             <span class="audio-desc">Stuart–Landau inner &amp; outer trajectories converging onto stable limit-cycle chord</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-28.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="28">▶ Play</button>
+            <audio class="spiral-audio" id="audio-28" data-exhibit-id="28" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-28.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="28" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1220,7 +1270,8 @@
             <span class="audio-desc">Kerr frame-dragging azimuthal chirp across the ergosphere boundary</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-29.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="29">▶ Play</button>
+            <audio class="spiral-audio" id="audio-29" data-exhibit-id="29" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-29.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="29" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1249,7 +1300,8 @@
             <span class="audio-desc">Beltrami ABC divergence-free three-phase rotary triad</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-30.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="30">▶ Play</button>
+            <audio class="spiral-audio" id="audio-30" data-exhibit-id="30" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-30.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="30" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1278,7 +1330,8 @@
             <span class="audio-desc">Klein Sails alternating Left/Right Fibonacci convergent dyads locking onto φ</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-31.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="31">▶ Play</button>
+            <audio class="spiral-audio" id="audio-31" data-exhibit-id="31" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-31.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="31" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1307,7 +1360,8 @@
             <span class="audio-desc">Lamé Fibonacci Euclidean division rhythmic pulses + continuous Lᵖ waveshaping morph</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-32.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="32">▶ Play</button>
+            <audio class="spiral-audio" id="audio-32" data-exhibit-id="32" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-32.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="32" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1336,7 +1390,8 @@
             <span class="audio-desc">p-adic (p = 2) nested octave &amp; sub-octave Cantor-modulated ghost partials</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-33.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="33">▶ Play</button>
+            <audio class="spiral-audio" id="audio-33" data-exhibit-id="33" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-33.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="33" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1365,7 +1420,8 @@
             <span class="audio-desc">Pascal&#x27;s Triangle mod 2 carry-free 16-step fractal arpeggio (d_H = log₂ 3)</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-34.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="34">▶ Play</button>
+            <audio class="spiral-audio" id="audio-34" data-exhibit-id="34" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-34.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="34" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1394,7 +1450,8 @@
             <span class="audio-desc">Suslin ω₁ suspended non-periodic overtone cluster + countable antichain chimes</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-35.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="35">▶ Play</button>
+            <audio class="spiral-audio" id="audio-35" data-exhibit-id="35" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-35.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="35" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1423,7 +1480,8 @@
             <span class="audio-desc">Shepard–Risset 6-octave endless self-referential Strange Loop (t = 6s ≡ t = 0s)</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-36.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="36">▶ Play</button>
+            <audio class="spiral-audio" id="audio-36" data-exhibit-id="36" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-36.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="36" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1452,7 +1510,8 @@
             <span class="audio-desc">90° (+π/2) orthogonal factorial harmonic convergence chord</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-37.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="37">▶ Play</button>
+            <audio class="spiral-audio" id="audio-37" data-exhibit-id="37" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-37.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="37" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1481,7 +1540,8 @@
             <span class="audio-desc">Logarithmic ln n complex polyphony weaving χ₄(n) Left &amp; Möbius μ(n) Right</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-38.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="38">▶ Play</button>
+            <audio class="spiral-audio" id="audio-38" data-exhibit-id="38" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-38.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="38" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1510,7 +1570,8 @@
             <span class="audio-desc">s = 1 Storm-Eye 55/110 Hz sub-bass resonance + congruent curve y² = x³ − x traces a_p</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-39.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="39">▶ Play</button>
+            <audio class="spiral-audio" id="audio-39" data-exhibit-id="39" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-39.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="39" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>
@@ -1539,7 +1600,8 @@
             <span class="audio-desc">Stereo Galois Gold (Left) &amp; Automorphic Cyan (Right) beat-locking 4:5:6:8 Just Major Triad</span>
           </div>
           <div class="audio-controls-row">
-            <audio class="spiral-audio" controls preload="none" src="media/spiral-40.mp3"></audio>
+            <button type="button" class="play-toggle-btn" data-exhibit-id="40">▶ Play</button>
+            <audio class="spiral-audio" id="audio-40" data-exhibit-id="40" controls controlsList="nodownload noplaybackrate" preload="none" src="media/spiral-40.mp3"></audio>
             <button type="button" class="live-synth-btn" data-exhibit-id="40" title="Synthesize live in browser via WebAudio from Agda's AudioSynth JSON">⚡ Live Synth</button>
           </div>
         </div>

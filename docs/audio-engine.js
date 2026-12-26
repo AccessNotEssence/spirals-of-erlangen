@@ -350,11 +350,53 @@
     }, 15);
   }
 
+  function syncPlayButton(audioEl, playing) {
+    const id = audioEl.getAttribute("data-exhibit-id");
+    if (!id) return;
+    const btn = document.querySelector('button.play-toggle-btn[data-exhibit-id="' + id + '"]');
+    if (!btn) return;
+    if (playing) {
+      btn.classList.add("is-playing");
+      btn.textContent = "⏸ Pause";
+    } else {
+      btn.classList.remove("is-playing");
+      btn.textContent = "▶ Play";
+    }
+  }
+
   function initGalleryAudio() {
     document.querySelectorAll("audio.spiral-audio").forEach((audioEl) => {
+      audioEl.addEventListener("contextmenu", (e) => e.preventDefault());
       audioEl.addEventListener("play", () => {
         stopWebSynth();
         pauseAllNativeAudio(audioEl);
+        syncPlayButton(audioEl, true);
+      });
+      audioEl.addEventListener("pause", () => {
+        syncPlayButton(audioEl, false);
+      });
+      audioEl.addEventListener("ended", () => {
+        syncPlayButton(audioEl, false);
+      });
+    });
+
+    document.querySelectorAll("button.play-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-exhibit-id");
+        const audioEl = document.getElementById("audio-" + id);
+        if (!audioEl) return;
+        if (audioEl.paused) {
+          stopWebSynth();
+          pauseAllNativeAudio(audioEl);
+          audioEl.play().catch(() => {
+            const synthBtn = document.querySelector(
+              'button.live-synth-btn[data-exhibit-id="' + id + '"]'
+            );
+            if (synthBtn) toggleLiveSynth(id, synthBtn);
+          });
+        } else {
+          audioEl.pause();
+        }
       });
     });
 

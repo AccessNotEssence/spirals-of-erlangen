@@ -16,7 +16,7 @@
 
 <p align="center"><img src="assets/spirals/00-leibniz-overture.svg" width="960" alt="Overture 00 — Leibniz Epigraph Discrete Fourier Transform Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-00"><b>🔊 Listen (Overture #00)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-00.mp3"><code>spiral-00.mp3</code></a> &ensp;—&ensp; <i>91-character ASCII sequence &amp; Discrete Fourier Transform epicycle overtone chord of Leibniz's 1712 epigraph</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-00"><b>🔊 Listen (Overture #00)</b></a> &ensp;—&ensp; <i>91-character ASCII sequence &amp; Discrete Fourier Transform epicycle overtone chord of Leibniz's 1712 epigraph</i></p>
 
 <p align="center"><img src="assets/spirals/00-unification-map.svg" width="960" alt="Grand Unification of Mathematical Spirals (Vol. I – IX)"/></p>
 
@@ -74,7 +74,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/01-archimedean.svg" width="840" alt="01 Archimedean Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-01"><b>🔊 Listen (#01)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-01.mp3"><code>spiral-01.mp3</code></a> &ensp;—&ensp; <i>Uniform linear radial pitch glide & constant-turn harmonic spacing</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-01"><b>🔊 Listen (#01)</b></a> &ensp;—&ensp; <i>Uniform linear radial pitch glide & constant-turn harmonic spacing</i></p>
+
 
 
 <div align="center"><b>r(θ) = a + bθ &emsp; r(θ + 2π) − r(θ) = 2πb &emsp; dr / dθ = b</b></div>
@@ -92,7 +93,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/02-fermat.svg" width="840" alt="02 Fermat's Parabolic Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-02"><b>🔊 Listen (#02)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-02.mp3"><code>spiral-02.mp3</code></a> &ensp;—&ensp; <i>Square-root parabolic pitch expansion with golden-angle stereo phyllotaxis</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-02"><b>🔊 Listen (#02)</b></a> &ensp;—&ensp; <i>Square-root parabolic pitch expansion with golden-angle stereo phyllotaxis</i></p>
+
 
 
 <div align="center"><b>r² = a²θ &emsp; ⟺ &emsp; r<sub>±</sub>(θ) = ±a√θ &emsp; r²(θ + Δθ) − r²(θ) = a²Δθ</b></div>
@@ -110,7 +112,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/03-hyperbolic.svg" width="840" alt="03 Hyperbolic Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-03"><b>🔊 Listen (#03)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-03.mp3"><code>spiral-03.mp3</code></a> &ensp;—&ensp; <i>Hyperbolic reciprocal pitch descent gliding inward from asymptotic overtones</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-03"><b>🔊 Listen (#03)</b></a> &ensp;—&ensp; <i>Hyperbolic reciprocal pitch descent gliding inward from asymptotic overtones</i></p>
+
 
 
 <div align="center"><b>r(θ) = a / θ &emsp; r(θ)·θ = a &emsp; lim<sub>θ → 0⁺</sub> y(θ) = lim<sub>θ → 0⁺</sub> a·(sin θ / θ) = a</b></div>
@@ -128,7 +131,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/04-lituus.svg" width="840" alt="04 Lituus Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-04"><b>🔊 Listen (#04)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-04.mp3"><code>spiral-04.mp3</code></a> &ensp;—&ensp; <i>Constant-sector-area inverse-root pitch taper</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-04"><b>🔊 Listen (#04)</b></a> &ensp;—&ensp; <i>Constant-sector-area inverse-root pitch taper</i></p>
+
 
 
 <div align="center"><b>r²θ = a² &emsp; ⟺ &emsp; r(θ) = a / √θ &emsp; Sector Area(0, θ) = (1/2) r²θ = a² / 2</b></div>
@@ -146,7 +150,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/05-logarithmic.svg" width="840" alt="05 Logarithmic Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-05"><b>🔊 Listen (#05)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-05.mp3"><code>spiral-05.mp3</code></a> &ensp;—&ensp; <i>Equiangular self-similar geometric overtone cascade (Spira Mirabilis)</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-05"><b>🔊 Listen (#05)</b></a> &ensp;—&ensp; <i>Equiangular self-similar geometric overtone cascade (Spira Mirabilis)</i></p>
+
 
 
 <div align="center"><b>r(θ) = a e<sup>bθ</sup> &emsp; r(θ + α) = e<sup>bα</sup> r(θ) &emsp; r'(θ) / r(θ) = b = cot ψ</b></div>
@@ -164,7 +169,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/06-golden-fibonacci.svg" width="840" alt="06 Golden and Fibonacci Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-06"><b>🔊 Listen (#06)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-06.mp3"><code>spiral-06.mp3</code></a> &ensp;—&ensp; <i>Golden-ratio φ harmonic intervals in self-similar quarter-turn bloom</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-06"><b>🔊 Listen (#06)</b></a> &ensp;—&ensp; <i>Golden-ratio φ harmonic intervals in self-similar quarter-turn bloom</i></p>
+
 
 
 <div align="center"><b>F<sub>n+2</sub> = F<sub>n+1</sub> + F<sub>n</sub> &emsp; φ = (1 + √5) / 2 &emsp; φ² = φ + 1 &emsp; r(θ + π/2) = φ · r(θ)</b></div>
@@ -182,7 +188,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/07-euler-clothoid.svg" width="840" alt="07 Euler Cornu Clothoid"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-07"><b>🔊 Listen (#07)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-07.mp3"><code>spiral-07.mp3</code></a> &ensp;—&ensp; <i>Quadratic Fresnel phase modulation mirroring linear curvature κ(s) = s</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-07"><b>🔊 Listen (#07)</b></a> &ensp;—&ensp; <i>Quadratic Fresnel phase modulation mirroring linear curvature κ(s) = s</i></p>
+
 
 
 <div align="center"><b>(C(s), S(s)) = (∫<sub>0</sub><sup>s</sup> cos(a t² / 2) dt, ∫<sub>0</sub><sup>s</sup> sin(a t² / 2) dt) &emsp; κ(s) = dψ / ds = a · s</b></div>
@@ -200,7 +207,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/08-cotes.svg" width="840" alt="08 Cotes's Central-Force Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-08"><b>🔊 Listen (#08)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-08.mp3"><code>spiral-08.mp3</code></a> &ensp;—&ensp; <i>Inverse-cube central-force cosh / exp orbital harmonic triad</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-08"><b>🔊 Listen (#08)</b></a> &ensp;—&ensp; <i>Inverse-cube central-force cosh / exp orbital harmonic triad</i></p>
+
 
 
 <div align="center"><b>F(r) = −μ / r³ &emsp; ⟹ &emsp; d²u / dθ² + (1 − k²) u = 0 &emsp; (u = 1 / r)</b></div>
@@ -218,7 +226,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/09-theodorus.svg" width="840" alt="09 Spiral of Theodorus"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-09"><b>🔊 Listen (#09)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-09.mp3"><code>spiral-09.mp3</code></a> &ensp;—&ensp; <i>Discrete √n Pythagorean triangle crystalline plucks</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-09"><b>🔊 Listen (#09)</b></a> &ensp;—&ensp; <i>Discrete √n Pythagorean triangle crystalline plucks</i></p>
+
 
 
 <div align="center"><b>r<sub>1</sub> = 1 &emsp; r<sub>n+1</sub>² = r<sub>n</sub>² + 1 ⟹ r<sub>n</sub> = √n &emsp; θ<sub>n</sub> = ∑<sub>k=1</sub><sup>n−1</sup> arctan(1 / √k)</b></div>
@@ -236,7 +245,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/10-ulam-prime.svg" width="840" alt="10 Ulam Prime Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-10"><b>🔊 Listen (#10)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-10.mp3"><code>spiral-10.mp3</code></a> &ensp;—&ensp; <i>Prime-diagonal crystalline bell accents along Euler's k² + k + 41 polynomial</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-10"><b>🔊 Listen (#10)</b></a> &ensp;—&ensp; <i>Prime-diagonal crystalline bell accents along Euler's k² + k + 41 polynomial</i></p>
+
 
 
 <div align="center"><b>Φ<sub>Ulam</sub> : ℕ<sub>≥1</sub> ≃ ℤ² &emsp; Shell<sub>k</sub> corner = (2k + 1)² &emsp; f(n) = 4n² + bn + c</b></div>
@@ -254,7 +264,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/11-mobius-smith.svg" width="840" alt="11 Mobius Loxodromic Spiral and Smith Chart"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-11"><b>🔊 Listen (#11)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-11.mp3"><code>spiral-11.mp3</code></a> &ensp;—&ensp; <i>Exponentially damped loxodromic decay with unit-circle reflection echo</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-11"><b>🔊 Listen (#11)</b></a> &ensp;—&ensp; <i>Exponentially damped loxodromic decay with unit-circle reflection echo</i></p>
+
 
 
 <div align="center"><b>Γ(z) = (z − 1) / (z + 1) &emsp; |z + 1|² − |z − 1|² = 4 Re(z) &emsp; Re(z) &gt; 0 ⟺ |Γ(z)| &lt; 1</b></div>
@@ -274,7 +285,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/12-circular-helix.svg" width="840" alt="12 Circular Helix"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-12"><b>🔊 Listen (#12)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-12.mp3"><code>spiral-12.mp3</code></a> &ensp;—&ensp; <i>3D constant-slope quadrature rotary Doppler helix</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-12"><b>🔊 Listen (#12)</b></a> &ensp;—&ensp; <i>3D constant-slope quadrature rotary Doppler helix</i></p>
+
 
 
 <div align="center"><b>γ(t) = (R cos t, R sin t, h t) &emsp; ‖γ'(t)‖² = R² + h² &emsp; κ = R / (R² + h²) &emsp; τ = h / (R² + h²)</b></div>
@@ -293,7 +305,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/13-lancret-helix.svg" width="840" alt="13 Generalized Helix (Lancret Curve)"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-13"><b>🔊 Listen (#13)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-13.mp3"><code>spiral-13.mp3</code></a> &ensp;—&ensp; <i>Constant κ/τ Lancret slope rotary harmonic orbit</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-13"><b>🔊 Listen (#13)</b></a> &ensp;—&ensp; <i>Constant κ/τ Lancret slope rotary harmonic orbit</i></p>
+
 
 
 <div align="center"><b>⟨T(s), u⟩ = cos α = const &emsp; ⟹ &emsp; ⟨N(s), u⟩ = 0 &emsp; ⟺ &emsp; τ(s) / κ(s) = cot α</b></div>
@@ -311,7 +324,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/14-spherical-loxodrome.svg" width="840" alt="14 Spherical Loxodrome"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-14"><b>🔊 Listen (#14)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-14.mp3"><code>spiral-14.mp3</code></a> &ensp;—&ensp; <i>Mercator–Halley tanh latitude climb spiraling toward polar stereo focus</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-14"><b>🔊 Listen (#14)</b></a> &ensp;—&ensp; <i>Mercator–Halley tanh latitude climb spiraling toward polar stereo focus</i></p>
+
 
 
 <div align="center"><b>γ(θ) = (sech(kθ) cos θ, sech(kθ) sin θ, tanh(kθ)) ∈ S² &emsp; k = cot β</b></div>
@@ -329,7 +343,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/15-conical-spiral.svg" width="840" alt="15 Conical Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-15"><b>🔊 Listen (#15)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-15.mp3"><code>spiral-15.mp3</code></a> &ensp;—&ensp; <i>Conical radial-axial pitch expansion with 3D azimuthal panning</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-15"><b>🔊 Listen (#15)</b></a> &ensp;—&ensp; <i>Conical radial-axial pitch expansion with 3D azimuthal panning</i></p>
+
 
 
 <div align="center"><b>γ(θ) = (r(θ) cos θ, r(θ) sin θ, c · r(θ)) &emsp; c²(x² + y²) = z²</b></div>
@@ -347,7 +362,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/16-toroidal-knot.svg" width="840" alt="16 Toroidal Spiral and Torus Knot"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-16"><b>🔊 Listen (#16)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-16.mp3"><code>spiral-16.mp3</code></a> &ensp;—&ensp; <i>(3, 5)-toroidal winding ratio frequency modulation on T²</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-16"><b>🔊 Listen (#16)</b></a> &ensp;—&ensp; <i>(3, 5)-toroidal winding ratio frequency modulation on T²</i></p>
+
 
 
 <div align="center"><b>γ(t) = ((R + r cos qt) cos pt, (R + r cos qt) sin pt, r sin qt) ∈ T² &emsp; [γ] = (p, q) ∈ π<sub>1</sub>(T²) ≅ ℤ × ℤ</b></div>
@@ -366,7 +382,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/17-dna-double-helix.svg" width="840" alt="17 DNA Antiparallel Double Helix"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-17"><b>🔊 Listen (#17)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-17.mp3"><code>spiral-17.mp3</code></a> &ensp;—&ensp; <i>Antiparallel twin-strand counterpoint (2.40 rad groove offset + 10.5 bp/turn pulse)</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-17"><b>🔊 Listen (#17)</b></a> &ensp;—&ensp; <i>Antiparallel twin-strand counterpoint (2.40 rad groove offset + 10.5 bp/turn pulse)</i></p>
+
 
 
 <div align="center"><b>γ<sub>1</sub>(t) = (R cos t, R sin t, h t) &emsp; γ<sub>2</sub>(t) = (R cos(t + Δφ), R sin(t + Δφ), h t) &emsp; ‖γ<sub>2</sub>(t) − γ<sub>1</sub>(t)‖² = 2R²(1 − cos Δφ)</b></div>
@@ -384,7 +401,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/18-superhelix.svg" width="840" alt="18 Superhelix Coiled Coil"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-18"><b>🔊 Listen (#18)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-18.mp3"><code>spiral-18.mp3</code></a> &ensp;—&ensp; <i>Coiled-coil Crick superhelical heptad FM modulation</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-18"><b>🔊 Listen (#18)</b></a> &ensp;—&ensp; <i>Coiled-coil Crick superhelical heptad FM modulation</i></p>
+
 
 
 <div align="center"><b>γ<sub>super</sub>(t) = γ<sub>0</sub>(t) + a (cos(ωt) N(t) + sin(ωt) B(t)) &emsp; ‖γ<sub>super</sub>(t) − γ<sub>0</sub>(t)‖² = a²</b></div>
@@ -404,7 +422,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/19-lie-multifrequency.svg" width="840" alt="19 Multi-Frequency Lie Orbit Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-19"><b>🔊 Listen (#19)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-19.mp3"><code>spiral-19.mp3</code></a> &ensp;—&ensp; <i>Incommensurable multi-frequency ℝ²ᵏ Lie torus chord (1 : √2 : φ : √3)</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-19"><b>🔊 Listen (#19)</b></a> &ensp;—&ensp; <i>Incommensurable multi-frequency ℝ²ᵏ Lie torus chord (1 : √2 : φ : √3)</i></p>
+
 
 
 <div align="center"><b>γ(t) = exp(tA) v<sub>0</sub> = ⨁<sub>j=1</sub><sup>k</sup> e<sup>α<sub>j</sub> t</sup> R(ω<sub>j</sub> t) v<sub>0,j</sub> ∈ ℝ<sup>2k</sup> &emsp; Φ(t + s) = Φ(t) ∘ Φ(s)</b></div>
@@ -422,7 +441,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/20-hopf-fibration.svg" width="840" alt="20 Hopf Fibration Spiral on S3"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-20"><b>🔊 Listen (#20)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-20.mp3"><code>spiral-20.mp3</code></a> &ensp;—&ensp; <i>S³ → S² Hopf fiber linked circle quadrature harmonics</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-20"><b>🔊 Listen (#20)</b></a> &ensp;—&ensp; <i>S³ → S² Hopf fiber linked circle quadrature harmonics</i></p>
+
 
 
 <div align="center"><b>γ(t) = (cos η · e<sup>iω<sub>1</sub> t</sup>, sin η · e<sup>iω<sub>2</sub> t</sup>) ∈ S³ ⊂ ℂ² &emsp; π<sub>Hopf</sub>(z<sub>1</sub>, z<sub>2</sub>) = (2 Re(z<sub>1</sub> z̄<sub>2</sub>), 2 Im(z<sub>1</sub> z̄<sub>2</sub>), |z<sub>1</sub>|² − |z<sub>2</sub>|²) ∈ S²</b></div>
@@ -443,7 +463,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/21-hilbert-schoenberg.svg" width="840" alt="21 Hilbert Space Screw Line"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-21"><b>🔊 Listen (#21)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-21.mp3"><code>spiral-21.mp3</code></a> &ensp;—&ensp; <i>Stationary-increment Hilbert-space screw-line spectral chord</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-21"><b>🔊 Listen (#21)</b></a> &ensp;—&ensp; <i>Stationary-increment Hilbert-space screw-line spectral chord</i></p>
+
 
 
 <div align="center"><b>‖f(t + h) − f(s + h)‖<sub>ℋ</sub> = ‖f(t) − f(s)‖<sub>ℋ</sub> &emsp; ‖f(t) − f(s)‖<sub>ℋ</sub>² = ∫<sub>0</sub><sup>∞</sup> (sin²(λ(t − s)/2) / λ²) dμ(λ) + c²(t − s)²</b></div>
@@ -462,7 +483,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/22-brownian-helix.svg" width="840" alt="22 Wiener and Fractional Brownian Helix"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-22"><b>🔊 Listen (#22)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-22.mp3"><code>spiral-22.mp3</code></a> &ensp;—&ensp; <i>Hurst H = 1/2 fractional Brownian rough harmonic shimmer</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-22"><b>🔊 Listen (#22)</b></a> &ensp;—&ensp; <i>Hurst H = 1/2 fractional Brownian rough harmonic shimmer</i></p>
+
 
 
 <div align="center"><b>‖B<sub>H</sub>(t) − B<sub>H</sub>(s)‖<sub>L²(Ω, ℙ)</sub> = |t − s|<sup>H</sup> &emsp; (0 &lt; H &lt; 1) &emsp; H = 1/2 ⟹ ⟨B(t) − B(s), B(s) − B(r)⟩<sub>L²</sub> = 0</b></div>
@@ -480,7 +502,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/23-quantum-unitary.svg" width="840" alt="23 Quantum Unitary Evolution Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-23"><b>🔊 Listen (#23)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-23.mp3"><code>spiral-23.mp3</code></a> &ensp;—&ensp; <i>Norm-preserving unitary Schrödinger eigenmode evolution in ℓ²(ℂ)</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-23"><b>🔊 Listen (#23)</b></a> &ensp;—&ensp; <i>Norm-preserving unitary Schrödinger eigenmode evolution in ℓ²(ℂ)</i></p>
+
 
 
 <div align="center"><b>|ψ(t)⟩ = e<sup>−iHt/ℏ</sup> |ψ<sub>0</sub>⟩ = ∑<sub>n=0</sub><sup>∞</sup> c<sub>n</sub> e<sup>−i E<sub>n</sub> t / ℏ</sup> |n⟩ ∈ ℓ²(ℕ) &emsp; ‖ψ(t)‖<sub>ℓ²</sub>² = ∑<sub>n=0</sub><sup>∞</sup> |c<sub>n</sub>|²</b></div>
@@ -500,7 +523,8 @@ This repository is a zero-frontend, self-contained **formal museum of canonical 
 
 <p align="center"><img src="assets/spirals/24-godel-ctc.svg" width="840" alt="24 Godel Rotating Universe and Closed Timelike Curve"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-24"><b>🔊 Listen (#24)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-24.mp3"><code>spiral-24.mp3</code></a> &ensp;—&ensp; <i>Gödel light-cone tipping & symmetric closed-timelike-curve time-fold</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-24"><b>🔊 Listen (#24)</b></a> &ensp;—&ensp; <i>Gödel light-cone tipping & symmetric closed-timelike-curve time-fold</i></p>
+
 
 
 <div align="center"><b>ds² = −dt² − (4/ω) sinh²(ωr/2) dt dφ + dr² + (2/ω²) sinh²(ωr/2)(1 − sinh²(ωr/2)) dφ² + dz²</b></div>
@@ -632,7 +656,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/25-riemann-zeta.svg" width="840" alt="25 Riemann Zeta Critical-Line Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-25"><b>🔊 Listen (#25)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-25.mp3"><code>spiral-25.mp3</code></a> &ensp;—&ensp; <i>First four Riemann ζ critical-line zeros (γ₁..γ₄) pulsing at zero crossings</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-25"><b>🔊 Listen (#25)</b></a> &ensp;—&ensp; <i>First four Riemann ζ critical-line zeros (γ₁..γ₄) pulsing at zero crossings</i></p>
+
 
 
 <div align="center"><b>ζ(1/2 + it) = (1 − 2<sup>1/2 − it</sup>)⁻¹ η(1/2 + it) &emsp; η(s) = ∑<sub>n=1</sub><sup>∞</sup> (−1)<sup>n−1</sup> / n<sup>s</sup> &emsp; γ<sub>1..4</sub> ≈ 14.135, 21.022, 25.011, 30.425</b></div>
@@ -650,7 +675,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/26-curlicue-gauss.svg" width="840" alt="26 Curlicue Incomplete Gauss-Sum Fractal"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-26"><b>🔊 Listen (#26)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-26.mp3"><code>spiral-26.mp3</code></a> &ensp;—&ensp; <i>Berry–Goldberg golden Gauss-sum quadratic phase renorm FM</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-26"><b>🔊 Listen (#26)</b></a> &ensp;—&ensp; <i>Berry–Goldberg golden Gauss-sum quadratic phase renorm FM</i></p>
+
 
 
 <div align="center"><b>S<sub>N</sub>(τ) = ∑<sub>n=0</sub><sup>N−1</sup> exp(iπτ n²) &emsp; Δφ<sub>n</sub> = φ<sub>n+1</sub> − φ<sub>n</sub> = πτ(2n + 1) &emsp; S<sub>N</sub>(τ + 2) = S<sub>N</sub>(τ)</b></div>
@@ -668,7 +694,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/27-sacks-prime.svg" width="840" alt="27 Sacks Prime Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-27"><b>🔊 Listen (#27)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-27.mp3"><code>spiral-27.mp3</code></a> &ensp;—&ensp; <i>Archimedean √n prime-arc crystalline plucks aligned on square-number rays</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-27"><b>🔊 Listen (#27)</b></a> &ensp;—&ensp; <i>Archimedean √n prime-arc crystalline plucks aligned on square-number rays</i></p>
+
 
 
 <div align="center"><b>Φ<sub>Sacks</sub>(n) = (√n cos(2π√n), √n sin(2π√n)) &emsp; Φ<sub>Sacks</sub>(k²) = (k, 0) ∈ ℝ<sub>≥0</sub> × {0}</b></div>
@@ -686,7 +713,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/28-poincare-limit-cycle.svg" width="840" alt="28 Poincare-Bendixson Limit-Cycle Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-28"><b>🔊 Listen (#28)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-28.mp3"><code>spiral-28.mp3</code></a> &ensp;—&ensp; <i>Stuart–Landau inner & outer trajectories converging onto stable limit-cycle chord</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-28"><b>🔊 Listen (#28)</b></a> &ensp;—&ensp; <i>Stuart–Landau inner & outer trajectories converging onto stable limit-cycle chord</i></p>
+
 
 
 <div align="center"><b>dr / dt = r(μ − r²), &ensp; dθ / dt = ω &ensp; (μ &gt; 0) &emsp; ⟹ &emsp; r(t) = √μ r<sub>0</sub> / √(r<sub>0</sub>² + (μ − r<sub>0</sub>²) e<sup>−2μt</sup>) ⟶ √μ</b></div>
@@ -704,7 +732,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/29-kerr-ergosphere.svg" width="840" alt="29 Kerr Black Hole Ergosphere and Frame-Dragging"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-29"><b>🔊 Listen (#29)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-29.mp3"><code>spiral-29.mp3</code></a> &ensp;—&ensp; <i>Kerr frame-dragging azimuthal chirp across the ergosphere boundary</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-29"><b>🔊 Listen (#29)</b></a> &ensp;—&ensp; <i>Kerr frame-dragging azimuthal chirp across the ergosphere boundary</i></p>
+
 
 
 <div align="center"><b>r<sub>+</sub> = M + √(M² − a²) &lt; r &lt; r<sub>E</sub>(θ) = M + √(M² − a² cos²θ) &emsp; ⟹ &emsp; g<sub>tt</sub>(r, θ) = −(1 − 2Mr / (r² + a² cos²θ)) &gt; 0</b></div>
@@ -729,7 +758,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/30-beltrami-abc-flow.svg" width="840" alt="30 Beltrami Helical Flow ABC Streamlines"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-30"><b>🔊 Listen (#30)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-30.mp3"><code>spiral-30.mp3</code></a> &ensp;—&ensp; <i>Beltrami ABC divergence-free three-phase rotary triad</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-30"><b>🔊 Listen (#30)</b></a> &ensp;—&ensp; <i>Beltrami ABC divergence-free three-phase rotary triad</i></p>
+
 
 
 <div align="center"><b>u(x, y, z) = (A sin z + C cos y, B sin x + A cos z, C sin y + B cos x) &emsp; ⟹ &emsp; ∇ · u = 0, &ensp; ∇ × u = u</b></div>
@@ -751,7 +781,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/31-klein-sails-hyperbolic.svg" width="840" alt="31 Klein Sails and Hyperbolic Continued-Fraction Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-31"><b>🔊 Listen (#31)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-31.mp3"><code>spiral-31.mp3</code></a> &ensp;—&ensp; <i>Klein Sails alternating Left/Right Fibonacci convergent dyads locking onto φ</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-31"><b>🔊 Listen (#31)</b></a> &ensp;—&ensp; <i>Klein Sails alternating Left/Right Fibonacci convergent dyads locking onto φ</i></p>
+
 
 
 <div align="center"><b>C<sub>n</sub> = ∏<sub>k=0</sub><sup>n</sup> [[a<sub>k</sub>, 1], [1, 0]] ∈ GL(2, ℤ) &emsp; |p<sub>n</sub> q<sub>n−1</sub> − p<sub>n−1</sub> q<sub>n</sub>| = 1 &emsp; p<sub>2k</sub> / q<sub>2k</sub> &lt; α &lt; p<sub>2k+1</sub> / q<sub>2k+1</sub></b></div>
@@ -769,7 +800,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/32-lame-superellipse-spiral.svg" width="840" alt="32 Lame Theorem and Lp Superellipse Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-32"><b>🔊 Listen (#32)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-32.mp3"><code>spiral-32.mp3</code></a> &ensp;—&ensp; <i>Lamé Fibonacci Euclidean division rhythmic pulses + continuous Lᵖ waveshaping morph</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-32"><b>🔊 Listen (#32)</b></a> &ensp;—&ensp; <i>Lamé Fibonacci Euclidean division rhythmic pulses + continuous Lᵖ waveshaping morph</i></p>
+
 
 
 <div align="center"><b>euclidSteps(a, b) = n &ensp; (a &gt; b &gt; 0) &emsp; ⟹ &emsp; a ≥ F<sub>n+2</sub>, &ensp; b ≥ F<sub>n+1</sub> &emsp; | &emsp; |x / a|<sup>p</sup> + |y / b|<sup>p</sup> = 1</b></div>
@@ -787,7 +819,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/33-padic-solenoid.svg" width="840" alt="33 The p-adic Solenoid and Ultrametric Spiral"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-33"><b>🔊 Listen (#33)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-33.mp3"><code>spiral-33.mp3</code></a> &ensp;—&ensp; <i>p-adic (p = 2) nested octave & sub-octave Cantor-modulated ghost partials</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-33"><b>🔊 Listen (#33)</b></a> &ensp;—&ensp; <i>p-adic (p = 2) nested octave & sub-octave Cantor-modulated ghost partials</i></p>
+
 
 
 <div align="center"><b>|x + y|<sub>p</sub> ≤ max(|x|<sub>p</sub>, |y|<sub>p</sub>) &emsp; Σ<sub>p</sub> = lim<sub>←</sub> (… ⟶<sub>×p</sub> ℝ / p<sup>n</sup>ℤ ⟶<sub>×p</sub> S¹) &emsp; |p<sup>n</sup>|<sub>p</sub> = p<sup>−n</sup> ⟶ 0</b></div>
@@ -806,7 +839,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/34-sierpinski-arrowhead.svg" width="840" alt="34 Sierpinski Arrowhead Curve and Pascal Triangle mod 2"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-34"><b>🔊 Listen (#34)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-34.mp3"><code>spiral-34.mp3</code></a> &ensp;—&ensp; <i>Pascal's Triangle mod 2 carry-free 16-step fractal arpeggio (d_H = log₂ 3)</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-34"><b>🔊 Listen (#34)</b></a> &ensp;—&ensp; <i>Pascal's Triangle mod 2 carry-free 16-step fractal arpeggio (d_H = log₂ 3)</i></p>
+
 
 
 <div align="center"><b>C(a + b, a) ≡ 1 (mod 2) &ensp; ⟺ &ensp; (a &amp; b) = 0 &emsp; ∑<sub>n, k &lt; 2<sup>m</sup></sub> (C(n, k) mod 2) = 3<sup>m</sup> &emsp; 2<sup>d<sub>H</sub></sup> = 3 &ensp; (d<sub>H</sub> = log<sub>2</sub> 3)</b></div>
@@ -824,7 +858,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/35-suslin-tree-ccc.svg" width="840" alt="35 Suslin Tree and the Countable Chain Condition Horizon"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-35"><b>🔊 Listen (#35)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-35.mp3"><code>spiral-35.mp3</code></a> &ensp;—&ensp; <i>Suslin ω₁ suspended non-periodic overtone cluster + countable antichain chimes</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-35"><b>🔊 Listen (#35)</b></a> &ensp;—&ensp; <i>Suslin ω₁ suspended non-periodic overtone cluster + countable antichain chimes</i></p>
+
 
 
 <div align="center"><b>OrderSeparable(L) &ensp; ⟹ &ensp; OrderCCC(L) &ensp; [ZFC Theorem] &emsp; | &emsp; OrderCCC(L) &ensp; ⟹? &ensp; OrderSeparable(L) &ensp; [ZFC Independent]</b></div>
@@ -842,7 +877,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/36-godel-cantor-strange-loop.svg" width="840" alt="36 Godel Numbering Cantor Pairing and Lawvere Strange Loop"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-36"><b>🔊 Listen (#36)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-36.mp3"><code>spiral-36.mp3</code></a> &ensp;—&ensp; <i>Shepard–Risset 6-octave endless self-referential Strange Loop (t = 6s ≡ t = 0s)</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-36"><b>🔊 Listen (#36)</b></a> &ensp;—&ensp; <i>Shepard–Risset 6-octave endless self-referential Strange Loop (t = 6s ≡ t = 0s)</i></p>
+
 
 
 <div align="center"><b>π(x, y) = (x + y)(x + y + 1)/2 + y : ℕ × ℕ ≃ ℕ &emsp; g : A ↠ (A → B) &ensp; ⟹ &ensp; ∀ f : B → B, &ensp; ∃ b = g(a<sub>0</sub>)(a<sub>0</sub>) = f(b)</b></div>
@@ -864,7 +900,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/37-taylor-microscopic-spiral.svg" width="840" alt="37 Taylor Expansion Microscopic Spiral Generator"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-37"><b>🔊 Listen (#37)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-37.mp3"><code>spiral-37.mp3</code></a> &ensp;—&ensp; <i>90° (+π/2) orthogonal factorial harmonic convergence chord</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-37"><b>🔊 Listen (#37)</b></a> &ensp;—&ensp; <i>90° (+π/2) orthogonal factorial harmonic convergence chord</i></p>
+
 
 
 <div align="center"><b>e<sup>iθ</sup> = ∑<sub>n=0</sub><sup>∞</sup> (iθ)<sup>n</sup> / n! = cos θ + i sin θ &emsp; c<sub>n+1</sub> = i · (θ / (n + 1)) · c<sub>n</sub> &emsp; f(s) = c<sub>r</sub> (s − s<sub>0</sub>)<sup>r</sup> + ⋯ &ensp; (c<sub>r</sub> ≠ 0)</b></div>
@@ -882,7 +919,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/38-dirichlet-lseries-engine.svg" width="840" alt="38 Dirichlet Series Universal Spiral Engine"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-38"><b>🔊 Listen (#38)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-38.mp3"><code>spiral-38.mp3</code></a> &ensp;—&ensp; <i>Logarithmic ln n complex polyphony weaving χ₄(n) Left & Möbius μ(n) Right</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-38"><b>🔊 Listen (#38)</b></a> &ensp;—&ensp; <i>Logarithmic ln n complex polyphony weaving χ₄(n) Left & Möbius μ(n) Right</i></p>
+
 
 
 <div align="center"><b>L(σ + it, a) = ∑<sub>n=1</sub><sup>∞</sup> a<sub>n</sub> n<sup>−σ</sup> e<sup>−it ln n</sup> &emsp; (f ⍟ g)(n) = ∑<sub>d ∣ n</sub> f(d) g(n/d) &emsp; L(f ⍟ g, s) = L(f, s) · L(g, s)</b></div>
@@ -900,7 +938,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/39-bsd-elliptic-storm-eye.svg" width="840" alt="39 Birch and Swinnerton-Dyer Elliptic Curve L-Function at Storm Eye"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-39"><b>🔊 Listen (#39)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-39.mp3"><code>spiral-39.mp3</code></a> &ensp;—&ensp; <i>s = 1 Storm-Eye 55/110 Hz sub-bass resonance + congruent curve y² = x³ − x traces a_p</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-39"><b>🔊 Listen (#39)</b></a> &ensp;—&ensp; <i>s = 1 Storm-Eye 55/110 Hz sub-bass resonance + congruent curve y² = x³ − x traces a_p</i></p>
+
 
 
 <div align="center"><b>E : y² = x³ − x &emsp; a<sub>p</sub> = p + 1 − #E(𝔽<sub>p</sub>) &emsp; |a<sub>p</sub>| ≤ 2√p &emsp; L(E, s) = c<sub>r</sub> (s − 1)<sup>r</sup> + ⋯ &ensp; ⟺<sup>BSD</sup> &ensp; r = rank E(ℚ)</b></div>
@@ -918,7 +957,8 @@ While the structural unification of geometric spirals belongs directly to **Feli
 
 <p align="center"><img src="assets/spirals/40-langlands-grand-unification.svg" width="840" alt="40 Langlands L-Functions and Modularity Grand Unification"/></p>
 
-<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-40"><b>🔊 Listen (#40)</b></a> &ensp;·&ensp; <a href="docs/media/spiral-40.mp3"><code>spiral-40.mp3</code></a> &ensp;—&ensp; <i>Stereo Galois Gold (Left) & Automorphic Cyan (Right) beat-locking 4:5:6:8 Just Major Triad</i></p>
+<p align="center"><a href="https://accessnotessence.github.io/spirals-of-erlangen/#exhibit-40"><b>🔊 Listen (#40)</b></a> &ensp;—&ensp; <i>Stereo Galois Gold (Left) & Automorphic Cyan (Right) beat-locking 4:5:6:8 Just Major Triad</i></p>
+
 
 
 <div align="center"><b>L<sub>p</sub>(s) = ((1 − α<sub>p</sub> p<sup>−s</sup>)(1 − β<sub>p</sub> p<sup>−s</sup>))<sup>−1</sup> = (1 − a<sub>p</sub> p<sup>−s</sup> + χ(p) p<sup>k−1−2s</sup>)<sup>−1</sup> &emsp; L(ρ<sub>Galois</sub>, s) = L(π<sub>Automorphic</sub>, s)</b></div>
